@@ -1,0 +1,32 @@
+# Linked Open Exhibition {.unnumbered} 
+
+Linked Open Exhibition (LOE) is a framework for creating publicly accessible records of art exhibitions.
+
+LOE is being used to make a record for the exhibition __Shelf Life: Launching the Mute Magazine Archive__.
+
+Records are deposited on [Wikidata](https://www.wikidata.org/) using the Creative Commons Zero (CC0) licensed data making them free to use by anyone.
+
+Keeping public open data records of exhibitions has been overlooked by curators and is not common practice. To address this oversight LOE makes use of the art history ontologies [CIDOC](https://cidoc-crm.org/) and [Linked Art](https://linked.art/) to connect information about exhibitions, artworks, and related entities.
+
+All that is needed to record exhibitions for properity is to add one relationship between artworks and exhibitions, in the artwork's __Exhibition History__ property.
+
+For example:
+
+ - __Artwork (or item):__ Mute Vol 1, No. 0 - Can Art Survive the 20th Century?
+ - __Exhibition History [Exhibited in]:__ Shelf Life
+
+
+```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryBorderColor": "#000000", "primaryTextColor": "#000000", "lineColor": "#000000"}, "flowchart": {"padding": 40}, "themeCSS": ".marker { overflow: visible; } .arrowMarkerPath { transform: translate(10px, 5px) scale(2.5) translate(-10px, -5px); }"}}%%
+flowchart LR
+    A((Artwork)) ====> B((Exhibited in)) ====> C((Exhibition))
+    classDef bw fill:none,stroke:#000,stroke-width:4px,color:#000,font-weight:bold,font-size:18px
+    class A,B,C bw
+    linkStyle 0,1 stroke:#000,stroke-width:4px
+```
+
+
+
+
+
+

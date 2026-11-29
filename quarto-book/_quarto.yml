@@ -15,20 +15,29 @@ book:
     - index.qmd
     - catalogue.ipynb
     - biographies.qmd
+    - loe.qmd
     - references.qmd
 
 bibliography: references.bib
+nocite: |
+  @mutecorpus, @mutemagazine, @thoburn2016antibook, @stallabrass2012digital,
+  @cidoccrm, @linkedart, @wikidata
 
 format:
   html:
+    toc: false
     theme:
       light: zephyr
       dark: darkly
   pdf:
     documentclass: scrbook
+    classoption:
+      - oneside
+      - openany
     papersize: a5
     fontsize: 10pt
     pdf-engine: xelatex
+    toc-depth: 1
     filters:
       - bare-urls-as-href.lua
     include-in-header:
