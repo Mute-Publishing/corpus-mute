@@ -11,6 +11,8 @@ book:
   repo-url: https://github.com/Mute-Publishing/corpus-mute/
   repo-subdir: quarto-book
   repo-branch: main
+  page-footer:
+    center: "Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
   chapters:
     - index.qmd
     - catalogue.ipynb
@@ -19,6 +21,7 @@ book:
     - references.qmd
 
 bibliography: references.bib
+license: "CC BY-SA"
 nocite: |
   @mutecorpus, @mutemagazine, @thoburn2016antibook, @stallabrass2012digital,
   @cidoccrm, @linkedart, @wikidata
@@ -61,6 +64,7 @@ format:
         \setulcolor{black!40}
         \newcommand{\greyul}[1]{\ul{#1}}
         \AtBeginDocument{%
+          \pagestyle{plain}%
           \hypersetup{hidelinks}%
           \let\origHref\href
           \renewcommand{\href}[2]{\origHref{#1}{\greyul{#2}}}%
