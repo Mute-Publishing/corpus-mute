@@ -1,3 +1,17 @@
-# Preface {.unnumbered}
+# The Display (Exhibition) {.unnumbered} 
 
-This book is a catalogue of Mute magazine issues. All content in the next chapter is produced by SPARQL queries run against the Mute Corpus Wikibase at <https://corpus.metamute.org/> each time the book is rendered.
+A full run of Mute magazine, issue 0 to 50 (51 Issue).
+
+UCL East - One Pool Street<br>
+Slade Studio, Ground Floor<br>
+1 Pool Street London E20 2AF, UK
+
+‘The Art & Technology Newspaper’, as Mute was named at launch in 1994, had an anchor in visual arts, but soon developed a broader editorial remit including topics such as media activism, urban gentrification, anti-copyright and peak oil. Editors understood the internet, and the general drive towards digitisation, as sociotechnical forces which restructured global capitalism, resource economies and the conditions for life. Themed issues such as The Digital Commons? (2001), The Precarious Issue (2005), The Creative City in Ruins (2009), and Slave to the Algorithm (2013) explored the underbelly of the ‘information revolution’ and ‘knowledge economy’ and historicised their claims and purported novelty. Rhetorics of dematerialisation and democratisation were challenged through materials and design, too, with Financial Times paper-stock analogising digital culture with speculative finance, and the publication’s name, ‘Mute’, refusing any immediate bestowal of voice, or rights, by new media. Its strapline, ‘proud to be flesh’, lampooned the transhumanist dream of escaping the body.
+
+Founded by Slade alumnus Simon Worthington and Pauline van Mourik Broekman (now Lecturer at the Slade), and developed with a large editorial group over more than two decades, the magazine built a unique archive and community, including through offshoots such as OpenMute, Fallout Radio, Digital Art of London, and TheKnowledge.
+
+The event will also include a conversation between Mute's co-founders and internet art historian, Cadence Kinsey. The displays will also include copies of the Slade-published predecessor to and namesake of Mute from UCL Special Collections Little Magazines Collection, kindly on loan for the exhibition.
+
+__The organisers would like to thank Lily Chasioti and Amin Haghpanah for their expert help in designing and installing the Mute shelf, as well as the Bartlett Print Room for support with printing.__
+
+__*This event is generously supported by [UCL School for the Creative and Cultural Industries](https://www.ucl.ac.uk/creative-industries) and [UCL Centre for the Study of Contemporary Art](https://www.ucl.ac.uk/arts-and-humanities/research/centre-study-contemporary-art).__

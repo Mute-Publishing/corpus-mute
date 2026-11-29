@@ -3,10 +3,10 @@ project:
   output-dir: _book
 
 book:
-  title: "Mute Magazine Catalogue"
-  subtitle: "Generated live from the Mute Corpus Wikibase"
-  author: "Mute Publishing"
-  date: today
+  title: "Shelf Life"
+  subtitle: "Launching the Mute Magazine Archive"
+  author: "Slade School of Fine Art"
+  date: 2026-11-30
   downloads: [pdf, docx, epub]
   repo-url: https://github.com/Mute-Publishing/corpus-mute/
   repo-subdir: quarto-book
@@ -14,6 +14,7 @@ book:
   chapters:
     - index.qmd
     - catalogue.ipynb
+    - biographies.qmd
     - references.qmd
 
 bibliography: references.bib
@@ -44,6 +45,7 @@ format:
           ItalicFont = Inter-Italic.ttf,
           BoldItalicFont = Inter-BoldItalic.ttf]
         \usepackage{etoolbox}
+        \usepackage{longtable,booktabs,array}
         \usepackage{xcolor}
         \usepackage{soul}
         \setul{0.6ex}{0.4pt}

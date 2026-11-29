@@ -1,0 +1,420 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  a5paper,
+]{scrbook}
+\usepackage{xcolor}
+\usepackage[inner=10mm,outer=10mm,top=10mm,bottom=10mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{fontspec}
+\setmainfont{Inter-Regular.ttf}[
+  Path = ../fonts/inter/,
+  BoldFont = Inter-Bold.ttf,
+  ItalicFont = Inter-Italic.ttf,
+  BoldItalicFont = Inter-BoldItalic.ttf]
+\setsansfont{Inter-Regular.ttf}[
+  Path = ../fonts/inter/,
+  BoldFont = Inter-Bold.ttf,
+  ItalicFont = Inter-Italic.ttf,
+  BoldItalicFont = Inter-BoldItalic.ttf]
+\usepackage{etoolbox}
+\usepackage{longtable,booktabs,array}
+\usepackage{xcolor}
+\usepackage{soul}
+\setul{0.6ex}{0.4pt}
+\setulcolor{black!40}
+\newcommand{\greyul}[1]{\ul{#1}}
+\AtBeginDocument{%
+  \hypersetup{hidelinks}%
+  \let\origHref\href
+  \renewcommand{\href}[2]{\origHref{#1}{\greyul{#2}}}%
+}
+\AtBeginEnvironment{longtable}{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\greyul}[1]{#1}}
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Mute Magazine Catalogue},
+  pdfauthor={Mute Publishing},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Mute Magazine Catalogue}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Generated live from the Mute Corpus Wikibase}
+\author{Mute Publishing}
+\date{2026-11-29}
+\begin{document}
+\frontmatter
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\mainmatter
+\bookmarksetup{startatroot}
+
+\chapter*{Preface}\label{preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+\markboth{Preface}{Preface}
+
+This book is a catalogue of Mute magazine issues. All content in the
+next chapter is produced by SPARQL queries run against the Mute Corpus
+Wikibase at
+\href{https://corpus.metamute.org/}{https://\allowbreak corpus.metamute.org/}
+each time the book is rendered.
+
+\bookmarksetup{startatroot}
+
+\chapter{Catalogue of Mute issues}\label{catalogue-of-mute-issues}
+
+Issues are retrieved from the \href{https://corpus.metamute.org/}{Corpus
+Mute} online catalogue.
+
+See: \href{https://corpus.metamute.org/}{corpus.metamute.org/}
+
+\section{All issues, chronologically}\label{all-issues-chronologically}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\greyul}[1]{#1}
+\newlength{\issuew}\newlength{\datew}\newlength{\catw}\newlength{\tmpw}
+\settowidth{\tmpw}{1994-11}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1995-05}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1995-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1995-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1995-12}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1996-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1996-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1996-11}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1997-08}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1997-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1998-04}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1998-08}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1999-01}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1999-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{1999-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2000-01}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2000-05}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2000-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2000-11}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2001-04}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2001-07}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2001-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2001-12}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2002-03}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2002-05}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2002-11}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2003-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2003-11}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2004-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2005-02}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2005-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2005-12}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2006-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2006-10}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2007-01}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2007-04}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2007-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2008-01}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2008-04}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2008-07}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2008-10}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2009-03}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2009-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2009-09}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2009-12}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2010-04}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2010-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2011-06}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2012-02}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2012-08}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{2013-04}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\settowidth{\tmpw}{Date}\ifdim\tmpw>\datew\setlength{\datew}{\tmpw}\fi
+\addtolength{\datew}{1pt}
+\settowidth{\tmpw}{Cat.}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI001}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI002}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI003}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI004}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI005}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI006}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI007}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI008}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI009}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI010}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI011}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI012}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI013}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI014}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI015}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI016}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI017}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI018}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI019}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI020}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI021}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI022}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI023}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI024}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI025}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI026}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI027}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI028}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI029}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI030}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI031}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI032}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI033}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI034}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI035}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI036}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI037}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI038}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI039}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI040}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI041}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI042}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI043}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI044}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI045}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI046}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI047}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI048}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI049}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI050}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\settowidth{\tmpw}{MI051}\ifdim\tmpw>\catw\setlength{\catw}{\tmpw}\fi
+\addtolength{\catw}{1pt}
+\setlength{\issuew}{\dimexpr\linewidth-\datew-\catw-4\tabcolsep\relax}
+\begin{longtable*}[]{@{}>{\raggedright\arraybackslash}p{\issuew}>{\raggedright\arraybackslash}p{\datew}>{\raggedright\arraybackslash}p{\catw}@{}}
+\toprule\noalign{}
+Issue & Date & Cat. \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-0-can-art-survive-20th-century.html}{Mute Vol 1, No. 0 - Can Art Survive the 20th Century?} & 1994-11 & \href{https://corpus.metamute.org/wiki/Item:Q4}{MI001} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-1-homo-ludens.html}{Mute Vol 1, No. 1 - Homo Ludens} & 1995-05 & \href{https://corpus.metamute.org/wiki/Item:Q5}{MI002} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-2-chocolate-covered-highway.html}{Mute Vol 1, No. 2 - The Chocolate Covered Highway} & 1995-06 & \href{https://corpus.metamute.org/wiki/Item:Q6}{MI003} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-3-code.html}{Mute Vol 1, No. 3 - CODE} & 1995-09 & \href{https://corpus.metamute.org/wiki/Item:Q7}{MI004} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-4-analogue-city.html}{Mute Vol 1, No. 4 - Analogue City} & 1995-12 & \href{https://corpus.metamute.org/wiki/Item:Q8}{MI005} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-5.html}{Mute Vol 1, No. 5} & 1996-06 & \href{https://corpus.metamute.org/wiki/Item:Q9}{MI006} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-6.html}{Mute Vol 1, No. 6} & 1996-09 & \href{https://corpus.metamute.org/wiki/Item:Q10}{MI007} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-7.html}{Mute Vol 1, No. 7} & 1996-11 & \href{https://corpus.metamute.org/wiki/Item:Q11}{MI008} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-8-\%E2\%80\%93-cyberfeminism.html}{Mute Vol 1, No. 8 - Cyberfeminism} & 1997-08 & \href{https://corpus.metamute.org/wiki/Item:Q12}{MI009} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-9-0.html}{Mute Vol 1, No. 9} & 1997-09 & \href{https://corpus.metamute.org/wiki/Item:Q13}{MI010} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.10-\%E2\%80\%93-mongrel-culture.html}{Mute Vol 1, No. 10 - Mongrel Culture} & 1998-04 & \href{https://corpus.metamute.org/wiki/Item:Q14}{MI011} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-11-\%E2\%80\%93-vote-now-net.-sex-net.-money-net.-work.html}{Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work} & 1998-08 & \href{https://corpus.metamute.org/wiki/Item:Q15}{MI012} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-12-\%E2\%80\%93-bringing-it-all-back-home.html}{Mute Vol 1, No. 12 - Bringing It All Back Home} & 1999-01 & \href{https://corpus.metamute.org/wiki/Item:Q16}{MI013} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-13-\%E2\%80\%93-next-five-minutes-tactical-media.html}{Mute Vol 1, No. 13 - Next Five Minutes: Tactical Media} & 1999-06 & \href{https://corpus.metamute.org/wiki/Item:Q17}{MI014} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-14-\%E2\%80\%93-space-intergalactic-overdrive.html}{Mute Vol 1, No. 14 - Space: Intergalactic Overdrive} & 1999-09 & \href{https://corpus.metamute.org/wiki/Item:Q18}{MI015} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-15-\%E2\%80\%93-y2k-positive-bring-your-own-media.html}{Mute Vol 1, No. 15 - Y2K Positive: Bring Your Own Media} & 2000-01 & \href{https://corpus.metamute.org/wiki/Item:Q19}{MI016} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-16-\%E2\%80\%93-art-wars.html}{Mute Vol 1, No. 16 - Art Wars} & 2000-05 & \href{https://corpus.metamute.org/wiki/Item:Q20}{MI017} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-17-\%E2\%80\%93-europe-undone.html}{Mute Vol 1, No. 17 - Europe Undone} & 2000-06 & \href{https://corpus.metamute.org/wiki/Item:Q21}{MI018} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-18-\%E2\%80\%93-i-am-network.html}{Mute Vol 1, No. 18 - I Am The Network} & 2000-11 & \href{https://corpus.metamute.org/wiki/Item:Q22}{MI019} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-19-\%E2\%80\%93-global-systems-meltdown.html}{Mute Vol 1, No. 19 - Global Systems Meltdown} & 2001-04 & \href{https://corpus.metamute.org/wiki/Item:Q23}{MI020} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-20-\%E2\%80\%93-digital-commons.html}{Mute Vol 1, No. 20 - Digital Commons?} & 2001-07 & \href{https://corpus.metamute.org/wiki/Item:Q24}{MI021} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-21-\%E2\%80\%93-total-paranoia-metamap.html}{Mute Vol 1, No. 21 - Total Paranoia} & 2001-09 & \href{https://corpus.metamute.org/wiki/Item:Q25}{MI022} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-22-\%E2\%80\%93-art-issue.html}{Mute Vol 1, No. 22 - The Art Issue} & 2001-12 & \href{https://corpus.metamute.org/wiki/Item:Q26}{MI023} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-23-\%E2\%80\%93-info-war-v.2.0.html}{Mute Vol 1, No. 23 - Info-War V.2.0} & 2002-03 & \href{https://corpus.metamute.org/wiki/Item:Q27}{MI024} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-24-\%E2\%80\%93-beach-or-border.html}{Mute Vol 1, No. 24 - Beach or Border?} & 2002-05 & \href{https://corpus.metamute.org/wiki/Item:Q28}{MI025} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-25-winterspring-2003.html}{Mute Vol 1, No. 25 - (Winter/Spring 2003)} & 2002-11 & \href{https://corpus.metamute.org/wiki/Item:Q29}{MI026} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-26-summerautumn-2003.html}{Mute Vol 1, No. 26 - (Summer/Autumn 2003)} & 2003-06 & \href{https://corpus.metamute.org/wiki/Item:Q30}{MI027} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-27-winterspring-2004.html}{Mute Vol 1, No. 27 - (Winter/Spring 2004)} & 2003-11 & \href{https://corpus.metamute.org/wiki/Item:Q31}{MI028} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-28-summerautumn-2004.html}{Mute Vol 1, No. 28 - (Summer/Autumn 2004)} & 2004-06 & \href{https://corpus.metamute.org/wiki/Item:Q32}{MI029} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-1-no.-29-\%E2\%80\%93-precarious-issue.html}{Mute Vol 1, No. 29 - The Precarious Issue} & 2005-02 & \href{https://corpus.metamute.org/wiki/Item:Q33}{MI030} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-0-\%E2\%88\%92-precarious-reader.html}{Mute Vol 2, No. 0 - Precarious Reader} & 2005-09 & \href{https://corpus.metamute.org/wiki/Item:Q34}{MI031} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-1-\%E2\%88\%92-underneath-knowledge-commons.html}{Mute Vol 2, No. 1 - Underneath The Knowledge Commons} & 2005-12 & \href{https://corpus.metamute.org/wiki/Item:Q35}{MI032} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-2-\%E2\%88\%92-dis-integrating-multiculturalism.html}{Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism} & 2006-06 & \href{https://corpus.metamute.org/wiki/Item:Q36}{MI033} \\
+\href{https://www.metamute.org/editorial/magazine/mute-vol-2-no.-3--naked-cities-struggle-global-slums.html}{Mute Vol 2, No. 3 - Naked Cities: Struggle in the Global Slums} & 2006-10 & \href{https://corpus.metamute.org/wiki/Item:Q37}{MI034} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-4-\%E2\%88\%92-web-2.0-mans-best-friendster.html}{Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster} & 2007-01 & \href{https://corpus.metamute.org/wiki/Item:Q38}{MI035} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-5-\%E2\%88\%92-its-not-easy-being-green-climate-change-issue.html}{Mute Vol 2, No. 5 - It's Not Easy being Green: The Climate Change Issue} & 2007-04 & \href{https://corpus.metamute.org/wiki/Item:Q39}{MI036} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-6-\%E2\%88\%92-living-bubble-credit-debt-crisis.html}{Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt \& Crisis} & 2007-09 & \href{https://corpus.metamute.org/wiki/Item:Q40}{MI037} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-7-\%E2\%88\%92-show-invisibles-migrationdatawork.html}{Mute Vol 2, No. 7 - Show Invisibles? Migration/Data/Work} & 2008-01 & \href{https://corpus.metamute.org/wiki/Item:Q41}{MI038} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-8-\%E2\%88\%92-zero-critical-contentno-added-aesthetics.html}{Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics} & 2008-04 & \href{https://corpus.metamute.org/wiki/Item:Q42}{MI039} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-9-\%E2\%88\%92-your-five-day.html}{Mute Vol 2, No. 9 - Your Five A Day} & 2008-07 & \href{https://corpus.metamute.org/wiki/Item:Q43}{MI040} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-10-\%E2\%88\%92-we-dont-need-another-hero.html}{Mute Vol 2, No. 10 - We Don't Need Another Hero} & 2008-10 & \href{https://corpus.metamute.org/wiki/Item:Q44}{MI041} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-11-\%E2\%88\%92-exhuming-human.html}{Mute Vol 2, No. 11 - Exhuming The Human} & 2009-03 & \href{https://corpus.metamute.org/wiki/Item:Q45}{MI042} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-12-\%E2\%88\%92-creative-city-ruins.html}{Mute Vol 2, No. 12 - The Creative City in Ruins} & 2009-06 & \href{https://corpus.metamute.org/wiki/Item:Q46}{MI043} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-13-\%E2\%88\%92-out-time.html}{Mute Vol 2, No. 13 - Out of Time} & 2009-09 & \href{https://corpus.metamute.org/wiki/Item:Q47}{MI044} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-14-\%E2\%88\%92-disordercolonycollapse.html}{Mute Vol 2, No. 14 - Disorder/Colony/Collapse} & 2009-12 & \href{https://corpus.metamute.org/wiki/Item:Q48}{MI045} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-15-\%E2\%88\%92-grey-goo-grimoire.html}{Mute Vol 2, No. 15 - Grey Goo Grimoire} & 2010-04 & \href{https://corpus.metamute.org/wiki/Item:Q49}{MI046} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol-2-no.-16-\%E2\%88\%92-real-life-training.html}{Mute Vol 2, No. 16 - Real Life Training} & 2010-06 & \href{https://corpus.metamute.org/wiki/Item:Q50}{MI047} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol.-3-no.-1-double-negative-feedback.html}{Mute Vol 3, No. 1 - Double Negative Feedback} & 2011-06 & \href{https://corpus.metamute.org/wiki/Item:Q51}{MI048} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol.-3-no.-2-politics-my-arse.html}{Mute Vol 3, No. 2 - Politics my Arse} & 2012-02 & \href{https://corpus.metamute.org/wiki/Item:Q52}{MI049} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol.-3-no.-3-becoming-impersonal.html}{Mute Vol 3, No. 3 - Becoming Impersonal} & 2012-08 & \href{https://corpus.metamute.org/wiki/Item:Q53}{MI050} \\
+\href{http://www.metamute.org/editorial/magazine/mute-vol.-3-no.-4-slave-to-algorithm.html}{Mute Vol 3, No. 4 - Slave to the Algorithm} & 2013-04 & \href{https://corpus.metamute.org/wiki/Item:Q54}{MI051} \\
+\end{longtable*}
+\endgroup
+
+\bookmarksetup{startatroot}
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\markboth{References}{References}
+
+\protect\phantomsection\label{refs}
+
+
+\backmatter
+
+
+\end{document}

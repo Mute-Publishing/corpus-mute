@@ -1,3 +1,8 @@
+---
+nocite: |
+  @mutecorpus, @mutemagazine, @thoburn2016antibook, @stallabrass2012digital
+---
+
 # References {.unnumbered}
 
 ::: {#refs}
