@@ -63,6 +63,7 @@ format:
         \setul{0.6ex}{0.4pt}
         \setulcolor{black!40}
         \newcommand{\greyul}[1]{\ul{#1}}
+        \publishers{\footnotesize Licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}}
         \AtBeginDocument{%
           \pagestyle{plain}%
           \hypersetup{hidelinks}%
