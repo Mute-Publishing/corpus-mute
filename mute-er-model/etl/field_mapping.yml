@@ -97,3 +97,23 @@ qa_flags:
   - qa_needs_language_check
   - qa_possible_duplicate
   - qa_sort_key_collision
+
+cover_images:
+  description: >
+    One cover scan per issue, read from images/mute-covers/ (gitignored, about 700 MB) and described in
+    output/cover_images.csv by etl/make_cover_images_csv.py. csv_to_xml.py adds <cover_image> to each issue.
+  match: 'file name "Mute Vol {volume}, No. {number}[ - title].jpg" -> issues_normalized.csv (volume, number)'
+  file_name: the file name equals the issue label with ":" -> " -" and "/" -> "-", "?" removed
+  license: CC-BY-SA-4.0
+  commons_categories:
+    - Mute (magazine) covers
+    - Mute (magazine)
+    - CC-BY-SA-4.0
+  author:
+    - {name: Mrchristian, url: 'https://commons.wikimedia.org/wiki/User:Mrchristian'}
+    - {name: Mute magazine}
+  wikibase_properties:
+    image: {datatype: localMedia, wikidata: P18}
+    license: {datatype: wikibase-item, wikidata: P275, used_as: qualifier, value_item: CC BY-SA 4.0 (Wikidata Q18199165)}
+    commons_category: {datatype: string, wikidata: P373, used_as: qualifier}
+    creator: {datatype: wikibase-item, wikidata: P170, used_as: qualifier, values: 'Q56 Mrchristian, Q2 Mute'}

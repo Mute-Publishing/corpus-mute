@@ -143,9 +143,16 @@ A fresh local stack is empty. `local-load.ps1` does what the production data loa
 `wikibase-suite\.env` into the process only, never printed):
 
 ```powershell
-.\scripts\local-load.ps1 -Mode all          # bootstrap schema (once) + import issues + SPARQL examples page
+.\scripts\local-load.ps1 -Mode all          # bootstrap schema (once) + import issues + covers + SPARQL examples page
+.\scripts\local-load.ps1 -Mode extend       # add properties/items created after the bootstrap (image P21, license P22, Commons category P23, creator P24, Q55, Q56 Mrchristian)
+.\scripts\local-load.ps1 -Mode images       # upload images\mute-covers\*.jpg (idempotent, compares SHA-1) + the 3 Category pages
+.\scripts\local-load.ps1 -Mode covers       # image statement on each issue (qualifiers: license, creator x2, Commons categories)
 .\scripts\local-load.ps1 -Mode import -Dry # preview only
 ```
+
+Cover images (local, 2026-12-17): Wikibase Local Media (`localMedia` datatype) is bundled. The scans reach 320 megapixels,
+so `mute-local-settings.php` sets `$wgMaxImageArea = false` and raises the ImageMagick shell limits; without it no
+thumbnail is generated. Checked: 51 files, 51 `P21` statements (SPARQL count 51), thumbnails render for the largest files.
 
 The import is idempotent (skips issues whose `Mute issue ID` exists). Local was loaded on 2026-11-20: P1-P20,
 Q1-Q3, 51 issues Q4-Q54, `Project:SPARQL/examples`. Uses python 3 stdlib only.
@@ -219,7 +226,7 @@ Windows-side scripts (run from `wikibase-deploy`, not copied to the server):
 | Script | Purpose |
 |---|---|
 | `new-local-env.ps1` | create `wikibase-suite\.env` for the local stack from `.env.example` with random passwords; never overwrites an existing file |
-| `local-load.ps1` | load the Mute data into the local wiki (`-Mode bootstrap\|import\|pages\|all`, `-Dry` to preview); local counterpart of `server-load.sh` + `load-wiki-pages.sh` |
+| `local-load.ps1` | load the Mute data into the local wiki (`-Mode bootstrap\|extend\|import\|images\|covers\|pages\|all`, `-Dry` to preview); local counterpart of `server-load.sh` + `load-wiki-pages.sh` |
 | `sync-env.ps1` | operator sync of wiki content between local and production (`-Direction LocalToProd\|ProdToLocal`, `-DryRun`); see "Syncing local <-> production" |
 | `push.ps1` | upload one file to the server by scp, with timeout (normalises `.sh` to LF) |
 | `pull.ps1` | download one file from the server by scp, with timeout |

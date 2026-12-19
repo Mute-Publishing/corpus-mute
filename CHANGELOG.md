@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-17
+
+### Cover images for the 51 issues (local)
+
+- New Wikibase properties `image` (P21, `localMedia`, aligned to Wikidata P18), `copyright license` (P22, P275) and
+  `Commons category` (P23, P373); new item Q55 `CC BY-SA 4.0` (Wikidata Q18199165). Created with the new
+  `upload_to_wikibase.py extend` step.
+- New steps `images` (uploads `images/mute-covers/*.jpg` with a file page: issue link, source, licence, categories; creates
+  Category pages) and `covers` (image statement on every issue with licence and the three Commons categories as qualifiers).
+  Both idempotent. `local-load.ps1` has the modes `extend`, `images`, `covers`.
+- New `etl/make_cover_images_csv.py` -> `output/cover_images.csv`; DTD and `csv_to_xml.py` gain `<cover_image>`;
+  `xml/mute-issues.xml` has 51 `<cover_image>` blocks (DTD valid).
+- `mute-local-settings.php`: `$wgMaxImageArea = false` and larger ImageMagick shell limits (covers up to 320 MP).
+- Cover files are renamed to the issue label and gitignored (`/images/mute-covers/`).
+- Verified locally: 51 files, 51 image statements, SPARQL `wdt:P21` count 51, thumbnails of the largest covers render.
+- Fixed: `output/issues_normalized.csv` had Excel-mangled ISBNs (21 rows, `9.78096E+12`) and lost leading zeros in
+  `issue_identifier_local` (9 rows). Regenerated with `normalize_issues.py`; `csv_to_xml.py` now reproduces the XML unchanged
+  (only the `generated` date differs). Remaining source-data ISBN problems (truncated, bad check digit, duplicates, insert)
+  are listed in `docs/isbn-issues.md`.
+- Authors added: `Mrchristian` (Commons user page URL) and `Mute magazine`. New property `creator` (P24, Wikidata P170),
+  new item Q56 `Mrchristian` (series item Q2 is reused for Mute magazine). `cover_images.csv` gains `author_urls`; the DTD
+  has `author+` with an optional `url`; the XML has 102 `<author>` elements (patched in place). Creator qualifiers set on all
+  51 image statements (SPARQL: 51) and an Author line on the 51 file pages.
+- Commons upload prepared (not uploaded): `etl/make_commons_upload.py` writes `output/commons_upload.csv` (file name, wikitext
+  with `{{Information}}` and `{{Cc-by-sa-4.0|Mrchristian, Mute magazine}}`, categories, comment, sha1). Read-only check: no name or content clash on Commons.
+- Not done yet: production load (server in maintenance), Wikimedia Commons upload.
+
 ## 2026-11-22
 
 ### English always shown, whatever the browser language (production)

@@ -14,6 +14,19 @@ Two-step pattern (same idea as the ClimateKG authors uploader):
               Idempotent: an item is skipped if one already carries the same
               Mute local ID (looked up through the API search + claim check).
 
+Cover images (need the Wikibase Local Media extension, which provides the
+"localMedia" datatype; it ships with the Wikibase image):
+
+  extend      Create properties/items that were added to PROPERTIES / ITEMS after
+              the bootstrap (image, copyright license, Commons category, the
+              CC BY-SA 4.0 item) and record them in bootstrap.<target>.json.
+              Idempotent.
+  images      Upload the cover files (images/mute-covers/) to the wiki, with a
+              description page (licence, categories), and create the category
+              pages. Skips files already uploaded with the same SHA-1.
+  covers      Add the "image" statement (qualifiers: copyright license, Commons
+              category) to every issue item that has a <cover_image>. Idempotent.
+
 Environment variables
   WB_TARGET      local | prod                 (default: local)
   WB_API         MediaWiki API URL            (default by target)
@@ -21,15 +34,20 @@ Environment variables
   WB_PASSWORD    password                     (required; never printed)
   DRY_RUN        true -> print only
   LIMIT, OFFSET  process a slice of the issues
+  COVERS_DIR     folder with the cover files (default: <repo>/images/mute-covers)
 
 Usage
   $env:WB_PASSWORD = "..."          # type it yourself, do not paste into chat
   python mute-er-model/etl/upload_to_wikibase.py bootstrap
   python mute-er-model/etl/upload_to_wikibase.py import
+  python mute-er-model/etl/upload_to_wikibase.py extend
+  python mute-er-model/etl/upload_to_wikibase.py images
+  python mute-er-model/etl/upload_to_wikibase.py covers
 """
 
 from __future__ import annotations
 
+import hashlib
 import http.cookiejar
 import json
 import os
@@ -38,10 +56,12 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+COVERS_DIR = Path(os.getenv("COVERS_DIR", str(ROOT.parent / "images" / "mute-covers")))
 XML_PATH = ROOT / "xml" / "mute-issues.xml"
 TARGET = os.getenv("WB_TARGET", "local")
 STATE_PATH = ROOT / "output" / f"bootstrap.{TARGET}.json"
@@ -83,6 +103,11 @@ PROPERTIES: dict[str, tuple[str, str, str, str]] = {
     "label_raw":        ("source issue string", "Original issue string from the source spreadsheet", "string", ""),
     "wikidata_equiv":   ("Wikidata equivalent", "URL of the equivalent Wikidata property or item", "url", ""),
     "wikidata_item":    ("Wikidata item", "URL of the matching Wikidata item for this entity", "url", ""),
+    # Added with the cover images (run 'extend' on a wiki that was bootstrapped before).
+    "image":            ("image", "Cover image of the issue (file uploaded to this wiki)", "localMedia", "P18"),
+    "license":          ("copyright license", "Copyright license of the work or file", "wikibase-item", "P275"),
+    "commons_category": ("Commons category", "Name of the Wikimedia Commons category, without the Category: prefix", "string", "P373"),
+    "creator":          ("creator", "Maker of the work or file (person, group or organisation)", "wikibase-item", "P170"),
 }
 
 # Items created at bootstrap: key -> (label, description, wikidata equivalent)
@@ -90,7 +115,22 @@ ITEMS: dict[str, tuple[str, str, str]] = {
     "class_issue":   ("Issue", "An issue of a periodical (Mute)", "http://www.wikidata.org/entity/Q28869365"),
     "series_mute":   ("Mute", "Mute magazine (periodical)", "http://www.wikidata.org/entity/Q6943763"),
     "lang_en":       ("English", "English language", "http://www.wikidata.org/entity/Q1860"),
+    "license_cc_by_sa_4": ("CC BY-SA 4.0", "Creative Commons Attribution-ShareAlike 4.0 International licence",
+                           "http://www.wikidata.org/entity/Q18199165"),
+    "author_mrchristian": ("Mrchristian", "Wikimedia Commons user; credited author of the Mute cover images", ""),
 }
+
+# Extra statements for items created above: key -> [(property key, datatype, value)]
+ITEM_CLAIMS = {
+    "author_mrchristian": [("source_url", "url", "https://commons.wikimedia.org/wiki/User:Mrchristian")],
+}
+
+# Author name used in the XML (<author>) -> key in ITEMS. "Mute magazine" is the series item.
+AUTHOR_ITEMS = {"Mrchristian": "author_mrchristian", "Mute magazine": "series_mute"}
+
+# Licence code used in the XML (<license>) -> key in ITEMS, and the licence page for the file description.
+LICENSE_ITEMS = {"CC-BY-SA-4.0": "license_cc_by_sa_4"}
+LICENSE_URLS = {"CC-BY-SA-4.0": "https://creativecommons.org/licenses/by-sa/4.0/"}
 
 
 # ---------------------------------------------------------------------------
@@ -148,13 +188,34 @@ class Api:
                 raise
         raise RuntimeError("unreachable")
 
+    def upload_file(self, name: str, path: Path, text: str, comment: str) -> dict:
+        """action=upload with the file as multipart/form-data (files are up to ~55 MB)."""
+        boundary = uuid.uuid4().hex
+        fields = {"action": "upload", "format": "json", "filename": name, "text": text,
+                  "comment": comment, "token": self.csrf, "ignorewarnings": "1"}
+        parts = []
+        for k, v in fields.items():
+            parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+        parts.append((f'--{boundary}\r\nContent-Disposition: form-data; name="file"; '
+                      f'filename="upload.jpg"\r\nContent-Type: application/octet-stream\r\n\r\n').encode())
+        parts.append(path.read_bytes())
+        parts.append(f"\r\n--{boundary}--\r\n".encode())
+        req = urllib.request.Request(self.url, data=b"".join(parts))
+        req.add_header("Content-Type", f"multipart/form-data; boundary={boundary}")
+        req.add_header("User-Agent", "corpus-mute-uploader/0.1 (Mute Publishing)")
+        with self.opener.open(req, timeout=900) as r:
+            out = json.load(r)
+        if "error" in out:
+            raise RuntimeError(f"API error: {out['error']}")
+        return out
+
 
 # ---------------------------------------------------------------------------
 # Snak builders
 # ---------------------------------------------------------------------------
 def snak(pid: str, datatype: str, value) -> dict:
     base = {"snaktype": "value", "property": pid}
-    if datatype in ("string", "external-id", "url"):
+    if datatype in ("string", "external-id", "url", "localMedia"):
         base.update(datatype=datatype, datavalue={"value": value, "type": "string"})
     elif datatype == "wikibase-item":
         base.update(datatype=datatype, datavalue={
@@ -186,9 +247,33 @@ def bootstrap(api: Api) -> None:
     if STATE_PATH.exists():
         sys.exit(f"{STATE_PATH} exists - bootstrap already done for '{TARGET}'. Delete it only if the wiki was reset.")
     state: dict = {"target": TARGET, "api": API, "properties": {}, "items": {}}
+    create_missing(api, state)
+    if not DRY_RUN:
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        print(f"\nSaved {STATE_PATH}")
+
+
+def extend(api: Api) -> None:
+    """Create the properties/items in PROPERTIES / ITEMS that the state file does not know yet."""
+    if not STATE_PATH.exists():
+        sys.exit(f"{STATE_PATH} missing - run 'bootstrap' first.")
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    create_missing(api, state)
+    if not DRY_RUN:
+        STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        print(f"\nSaved {STATE_PATH}")
+
+
+def create_missing(api: Api, state: dict) -> None:
+    new_props = {k: v for k, v in PROPERTIES.items() if k not in state["properties"]}
+    new_items = {k: v for k, v in ITEMS.items() if k not in state["items"]}
+    if not new_props and not new_items:
+        print("Nothing to create: every property and item is already in the state file.")
+        return
 
     # 1. Properties (labels/descriptions only first, so equivalence can refer to them)
-    for key, (label, desc, dtype, _wd) in PROPERTIES.items():
+    for key, (label, desc, dtype, _wd) in new_props.items():
         data = {"labels": {"en": {"language": "en", "value": label}},
                 "descriptions": {"en": {"language": "en", "value": desc}},
                 "datatype": dtype}
@@ -201,7 +286,7 @@ def bootstrap(api: Api) -> None:
         print(f"property {key:18} {res['entity']['id']:6} {label}")
 
     # 2. Items
-    for key, (label, desc, _wd) in ITEMS.items():
+    for key, (label, desc, _wd) in new_items.items():
         data = {"labels": {"en": {"language": "en", "value": label}},
                 "descriptions": {"en": {"language": "en", "value": desc}}}
         if DRY_RUN:
@@ -215,17 +300,15 @@ def bootstrap(api: Api) -> None:
     # 3. Alignment statements: property/item -> Wikidata equivalent URL
     if not DRY_RUN:
         eq = state["properties"]["wikidata_equiv"]
-        for key, (_l, _d, _t, wd) in PROPERTIES.items():
+        for key, (_l, _d, _t, wd) in new_props.items():
             if wd:
                 _add_claim(api, state["properties"][key],
                            claim(eq, "url", f"http://www.wikidata.org/entity/{wd}"))
-        for key, (_l, _d, wd) in ITEMS.items():
-            _add_claim(api, state["items"][key], claim(eq, "url", wd))
-
-    if not DRY_RUN:
-        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
-        print(f"\nSaved {STATE_PATH}")
+        for key, (_l, _d, wd) in new_items.items():
+            if wd:
+                _add_claim(api, state["items"][key], claim(eq, "url", wd))
+            for pkey, dtype, value in ITEM_CLAIMS.get(key, []):
+                _add_claim(api, state["items"][key], claim(state["properties"][pkey], dtype, value))
 
 
 def _add_claim(api: Api, entity_id: str, cl: dict) -> None:
@@ -240,8 +323,15 @@ def parse_issues() -> list[dict]:
     root = ET.parse(XML_PATH).getroot()
     issues = []
     for i in root.findall("issue"):
-        d = {c.tag: (c.text or "").strip() for c in i}
+        d = {c.tag: (c.text or "").strip() for c in i if c.tag != "cover_image"}
         d["title_lang"] = (i.find("title").get("lang", "en") if i.find("title") is not None else "en")
+        cov = i.find("cover_image")
+        if cov is not None:
+            d["cover"] = {"file_name": cov.findtext("file_name", "").strip(),
+                          "license": cov.findtext("license", "").strip(),
+                          "authors": [{"name": (a.text or "").strip(), "url": a.get("url", "")}
+                                      for a in cov.findall("author")],
+                          "categories": [(c.text or "").strip() for c in cov.findall("commons_category")]}
         issues.append(d)
     return issues
 
@@ -332,8 +422,173 @@ def do_import(api: Api) -> None:
     print(f"\nCreated {created}  skipped {skipped}  errors {errors}")
 
 
+def file_sha1(api: Api, name: str) -> str | None:
+    """SHA-1 (hex) of File:<name> on the wiki, or None if the file does not exist."""
+    res = api.call({"action": "query", "titles": f"File:{name}", "prop": "imageinfo", "iiprop": "sha1"})
+    for page in res["query"]["pages"].values():
+        if "imageinfo" in page:
+            return page["imageinfo"][0]["sha1"]
+    return None
+
+
+def file_text(api: Api, name: str) -> str | None:
+    """Current wikitext of File:<name>, or None."""
+    res = api.call({"action": "query", "titles": f"File:{name}", "prop": "revisions",
+                    "rvprop": "content", "rvslots": "main"})
+    for page in res["query"]["pages"].values():
+        if "revisions" in page:
+            return page["revisions"][0]["slots"]["main"]["*"]
+    return None
+
+
+def file_description(d: dict, qid: str) -> str:
+    cov = d["cover"]
+    lic_url = LICENSE_URLS.get(cov["license"], "")
+    lines = [
+        "== Summary ==",
+        f"Cover of [[Item:{qid}|{d['label']}]] (Mute magazine), published {d['publication_date']}.",
+        "",
+        f"* Source: {d['source_url']}",
+        f"* Licence: [{lic_url} {cov['license']}]",
+        "* Author: " + ", ".join(f"[{a['url']} {a['name']}]" if a["url"] else a["name"] for a in cov["authors"]),
+        "",
+    ]
+    lines += [f"[[Category:{c}]]" for c in cov["categories"]]
+    return "\n".join(lines) + "\n"
+
+
+def load_state_and_issues() -> tuple[dict, dict, list[dict]]:
+    if not STATE_PATH.exists():
+        sys.exit(f"{STATE_PATH} missing - run 'bootstrap' first.")
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    if "image" not in state["properties"]:
+        sys.exit("State file has no 'image' property - run 'extend' first.")
+    issues = [d for d in parse_issues() if d.get("cover")]
+    if OFFSET:
+        issues = issues[OFFSET:]
+    if LIMIT:
+        issues = issues[:LIMIT]
+    return state["properties"], state["items"], issues
+
+
+def do_images(api: Api) -> None:
+    P, _I, issues = load_state_and_issues()
+    qids = {} if DRY_RUN else existing_ids(api, P["local_id"])
+    print(f"{len(issues)} cover files to process from {COVERS_DIR}")
+
+    # Category pages (createonly: never overwrite an existing page)
+    cats = sorted({c for d in issues for c in d["cover"]["categories"]})
+    for c in cats:
+        if DRY_RUN:
+            print(f"[dry] Category:{c}")
+            continue
+        try:
+            api.call({"action": "edit", "title": f"Category:{c}", "createonly": "1", "token": api.csrf,
+                      "text": f"Cover images of Mute magazine. Category name matches the Wikimedia Commons category '{c}'.",
+                      "summary": "Create category for cover images"}, post=True)
+            print(f"category {c} created")
+        except RuntimeError as exc:
+            if "articleexists" not in str(exc):
+                raise
+            print(f"category {c} exists")
+
+    up = skipped = errors = 0
+    for n, d in enumerate(issues, 1):
+        name = d["cover"]["file_name"]
+        path = COVERS_DIR / name
+        if not path.exists():
+            print(f"[{n}] {d['local_id']} MISSING FILE {path}")
+            errors += 1
+            continue
+        if DRY_RUN:
+            print(f"[{n}] [dry] {d['local_id']} upload {name} ({path.stat().st_size / 1e6:.1f} MB)")
+            continue
+        local_sha1 = hashlib.sha1(path.read_bytes()).hexdigest()
+        qid = qids.get(d["local_id"])
+        if not qid:
+            print(f"[{n}] {d['local_id']} has no item yet - run 'import' first")
+            errors += 1
+            continue
+        if file_sha1(api, name) == local_sha1:
+            wanted = file_description(d, qid)
+            if (file_text(api, name) or "").strip() != wanted.strip():
+                api.call({"action": "edit", "title": f"File:{name}", "text": wanted, "token": api.csrf,
+                          "summary": "Update file description", "nocreate": "1"}, post=True)
+                print(f"[{n}] {d['local_id']} {name} already uploaded - description updated")
+            else:
+                print(f"[{n}] {d['local_id']} {name} already uploaded - skipped")
+            skipped += 1
+            continue
+        try:
+            res = api.upload_file(name, path, file_description(d, qid), "Upload Mute magazine cover")
+            print(f"[{n}] {d['local_id']} {name} -> {res['upload'].get('result')}")
+            up += 1
+        except Exception as exc:  # noqa: BLE001
+            print(f"[{n}] {d['local_id']} ERROR {exc}")
+            errors += 1
+    print(f"\nUploaded {up}  skipped {skipped}  errors {errors}")
+
+
+def do_covers(api: Api) -> None:
+    P, I, issues = load_state_and_issues()
+    qids = {} if DRY_RUN else existing_ids(api, P["local_id"])
+    added = skipped = errors = 0
+    for n, d in enumerate(issues, 1):
+        cov = d["cover"]
+        if DRY_RUN:
+            print(f"[{n}] [dry] {d['local_id']} image = {cov['file_name']}, license {cov['license']}, "
+                  f"{len(cov['categories'])} categories")
+            continue
+        qid = qids.get(d["local_id"])
+        if not qid:
+            print(f"[{n}] {d['local_id']} has no item - run 'import' first")
+            errors += 1
+            continue
+        have = api.call({"action": "wbgetclaims", "entity": qid, "property": P["image"]}).get("claims", {})
+        authors = [I[AUTHOR_ITEMS[a["name"]]] for a in cov["authors"]]
+        if have.get(P["image"]):
+            existing = have[P["image"]][0]
+            if authors and P["creator"] not in existing.get("qualifiers", {}):
+                for item_id in authors:
+                    api.call({"action": "wbsetqualifier", "claim": existing["id"], "property": P["creator"],
+                              "snaktype": "value", "token": api.csrf, "bot": "1",
+                              "value": json.dumps({"entity-type": "item", "numeric-id": int(item_id[1:])})},
+                             post=True)
+                print(f"[{n}] {d['local_id']} {qid} image exists - creator qualifiers added")
+                added += 1
+            else:
+                print(f"[{n}] {d['local_id']} {qid} already has an image - skipped")
+                skipped += 1
+            continue
+        if file_sha1(api, cov["file_name"]) is None:
+            print(f"[{n}] {d['local_id']} File:{cov['file_name']} not on the wiki - run 'images' first")
+            errors += 1
+            continue
+        lic_key = LICENSE_ITEMS.get(cov["license"])
+        if not lic_key:
+            print(f"[{n}] {d['local_id']} unknown license {cov['license']!r}")
+            errors += 1
+            continue
+        cl = claim(P["image"], "localMedia", cov["file_name"])
+        cl["qualifiers"] = {
+            P["license"]: [snak(P["license"], "wikibase-item", I[lic_key])],
+            P["creator"]: [snak(P["creator"], "wikibase-item", a) for a in authors],
+            P["commons_category"]: [snak(P["commons_category"], "string", c) for c in cov["categories"]],
+        }
+        cl["qualifiers-order"] = [P["license"], P["creator"], P["commons_category"]]
+        try:
+            _add_claim(api, qid, cl)
+            print(f"[{n}] {d['local_id']} {qid} image added")
+            added += 1
+        except Exception as exc:  # noqa: BLE001
+            print(f"[{n}] {d['local_id']} {qid} ERROR {exc}")
+            errors += 1
+    print(f"\nAdded {added}  skipped {skipped}  errors {errors}")
+
+
 def main() -> int:
-    if len(sys.argv) != 2 or sys.argv[1] not in ("bootstrap", "import"):
+    steps = ("bootstrap", "extend", "import", "images", "covers")
+    if len(sys.argv) != 2 or sys.argv[1] not in steps:
         print(__doc__)
         return 2
     api = Api(API)
@@ -341,7 +596,8 @@ def main() -> int:
         if not PASSWORD:
             sys.exit("WB_PASSWORD is not set (set it in your shell; never paste it into chat).")
         api.login(USER, PASSWORD)
-    bootstrap(api) if sys.argv[1] == "bootstrap" else do_import(api)
+    {"bootstrap": bootstrap, "extend": extend, "import": do_import,
+     "images": do_images, "covers": do_covers}[sys.argv[1]](api)
     return 0
 
 

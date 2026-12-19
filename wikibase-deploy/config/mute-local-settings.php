@@ -138,3 +138,10 @@ $wgHooks['BeforePageDisplay'][] = static function ( $out ): void {
 		'.wb-ui-in-more-languages-expandable{display:none!important}'
 	);
 };
+
+# Cover images (Wikibase Local Media). The scans are up to ~320 megapixels and ~55 MB, far above the
+# default $wgMaxImageArea (12.5 MP), so thumbnails would fail.
+$wgMaxImageArea = false;
+$wgMaxShellMemory = 4194304; # KB (4 GB) for ImageMagick when it scales the very large JPEGs
+$wgMaxShellFileSize = 4194304; # KB
+$wgMaxShellTime = 300;

@@ -23,7 +23,8 @@
 <!ELEMENT issue (local_id, label, series_title, title?, volume, number,
                  publication_date, issn_print, issn_issue_token,
                  isbn13?, isbn_raw?, source_url, language,
-                 edition_note?, insert_note?, sort_key, qa_status, label_raw)>
+                 edition_note?, insert_note?, cover_image?,
+                 sort_key, qa_status, label_raw)>
 <!ATTLIST issue
     id  ID  #REQUIRED>
 
@@ -74,6 +75,31 @@
 
 <!-- Inserts, CDs, booklets mentioned in the source label. -->
 <!ELEMENT insert_note (#PCDATA)>
+
+<!--
+  Cover image of the issue. Optional. Source: ../output/cover_images.csv (see
+  ../etl/make_cover_images_csv.py); the image files are in images/mute-covers/
+  (gitignored). Loaded as a "localMedia" statement (Wikidata P18) on the issue item,
+  with the licence (P275) and Commons categories (P373) as qualifiers.
+-->
+<!ELEMENT cover_image (file_name, license, author+, commons_category+)>
+
+<!-- Credit line of the image, repeated, in credit order: the Commons user who uploads the
+     files (Mrchristian, url = https://commons.wikimedia.org/wiki/User:Mrchristian) and
+     "Mute magazine" (no url). Wikidata P170 (creator) qualifiers on the local image statement. -->
+<!ELEMENT author (#PCDATA)>
+<!ATTLIST author url CDATA #IMPLIED>
+
+<!-- File name of the cover, identical on this wiki and in images/mute-covers/,
+     e.g. "Mute Vol 1, No. 3 - CODE.jpg". Local media datatype value. -->
+<!ELEMENT file_name (#PCDATA)>
+
+<!-- Licence of the image file; CC-BY-SA-4.0. Wikidata P275 (copyright license). -->
+<!ELEMENT license (#PCDATA)>
+
+<!-- Wikimedia Commons category (no "Category:" prefix) the file belongs to
+     on Commons. Repeated. Wikidata P373. -->
+<!ELEMENT commons_category (#PCDATA)>
 
 <!-- Combined chronological + printed order key. -->
 <!ELEMENT sort_key (#PCDATA)>

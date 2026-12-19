@@ -22,6 +22,38 @@ Running the ETL script creates:
 - `mute-er-model/output/issues_normalized.csv`
 - `mute-er-model/output/issues_qa_report.csv`
 
+## Cover images
+
+The 51 cover scans live in `images/mute-covers/` (gitignored, about 700 MB), named after the issue label
+(`Mute Vol 1, No. 3 - CODE.jpg`).
+
+```powershell
+python mute-er-model\etl\make_cover_images_csv.py   # -> output/cover_images.csv (size, sha1, licence, Commons categories)
+```
+
+`csv_to_xml.py` adds a `<cover_image>` block to each issue in `xml/mute-issues.xml` (licence `CC-BY-SA-4.0`, three
+`commons_category` values). Loading to Wikibase: `upload_to_wikibase.py extend | images | covers` (see
+`wikibase-deploy/README.md`). Each cover has two authors: `Mrchristian` (Commons user page URL kept in `author_urls`) and `Mute magazine`.
+
+Note: `output/issues_normalized.csv` must be produced by `etl/normalize_issues.py` from `input/data.xlsx`, never saved from
+Excel (Excel turns ISBNs into `9.78096E+12` and drops leading zeros of `issue_identifier_local`). Regenerated 2026-12-17 (needs
+`openpyxl`); `csv_to_xml.py` then reproduces the XML unchanged except the `generated` date.
+
+### Wikimedia Commons upload (prepared, not uploaded)
+
+```powershell
+python mute-er-model\etl\make_commons_upload.py --check    # -> output/commons_upload.csv; --check adds read-only Commons queries
+python mute-er-model\etl\make_commons_upload.py --show MI004   # print one description page
+```
+
+`output/commons_upload.csv` has, per cover: the local file, `commons_file_name`, size, sha1, the full `wikitext`
+(`{{Information}}`, `{{Cc-by-sa-4.0|Mrchristian, Mute magazine}}`, categories `Mute (magazine) covers` and `Mute (magazine)`;
+`Category:CC-BY-SA-4.0` comes from the licence template), the upload comment and a `warnings` column. The script uploads
+nothing and needs no credentials. Checked 2026-12-17: no file name or file content is on Commons yet, and the three
+categories and `User:Mrchristian` exist. Before uploading: confirm the cover artwork may be released under CC BY-SA 4.0
+(Commons asks for evidence of permission when the uploader is not the rights holder), and check that the 320 MP scans
+produce thumbnails on Commons.
+
 ## What the ETL does
 
 - Parses issue strings into structured fields:

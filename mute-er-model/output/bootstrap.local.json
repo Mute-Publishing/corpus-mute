@@ -21,11 +21,17 @@
     "qa_status": "P17",
     "label_raw": "P18",
     "wikidata_equiv": "P19",
-    "wikidata_item": "P20"
+    "wikidata_item": "P20",
+    "image": "P21",
+    "license": "P22",
+    "commons_category": "P23",
+    "creator": "P24"
   },
   "items": {
     "class_issue": "Q1",
     "series_mute": "Q2",
-    "lang_en": "Q3"
+    "lang_en": "Q3",
+    "license_cc_by_sa_4": "Q55",
+    "author_mrchristian": "Q56"
   }
 }

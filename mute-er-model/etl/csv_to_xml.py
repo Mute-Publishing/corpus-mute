@@ -12,6 +12,7 @@ Derivations (see Mute_ER_model.md):
                to an insert; otherwise the original goes to isbn_raw
   edition_note "(second edition)" style note from issue_label_raw
   insert_note  "Insert(s)..." text from issue_label_raw
+  cover_image  from output/cover_images.csv (make_cover_images_csv.py), matched on local_id
   qa_status    draft while any qa_needs_* flag is yes
 
 Usage:
@@ -29,6 +30,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_CSV = ROOT / "output" / "issues_normalized.csv"
+COVERS_CSV = ROOT / "output" / "cover_images.csv"
 OUTPUT_XML = ROOT / "xml" / "mute-issues.xml"
 DTD_NAME = "mute-issues.dtd"
 VERSION = "0.1"
@@ -63,7 +65,30 @@ def el(tag: str, text: str, attrs: str = "") -> str:
     return f"    <{tag}{attrs}>{escape(text)}</{tag}>"
 
 
-def issue_xml(row: dict[str, str]) -> str:
+def load_covers() -> dict[str, dict[str, str]]:
+    if not COVERS_CSV.exists():
+        return {}
+    with open(COVERS_CSV, newline="", encoding="utf-8-sig") as f:
+        return {r["local_id"]: r for r in csv.DictReader(f)}
+
+
+def cover_xml(cover: dict[str, str]) -> list[str]:
+    lines = ["    <cover_image>"]
+    lines.append("  " + el("file_name", cover["file_name"]))
+    lines.append("  " + el("license", cover["license"]))
+    names = cover.get("author", "").split("|") if cover.get("author") else []
+    urls = cover.get("author_urls", "").split("|")
+    for i, name in enumerate(names):
+        url = urls[i] if i < len(urls) else ""
+        attrs = f' url="{escape(url, {chr(34): "&quot;"})}"' if url else ""
+        lines.append("  " + el("author", name, attrs))
+    for cat in cover["commons_categories"].split("|"):
+        lines.append("  " + el("commons_category", cat))
+    lines.append("    </cover_image>")
+    return lines
+
+
+def issue_xml(row: dict[str, str], covers: dict[str, dict[str, str]]) -> str:
     inv = int(row["source_inventory_number"])
     local_id = f"MI{inv:03d}"
     title = row["issue_title"].strip()
@@ -102,6 +127,8 @@ def issue_xml(row: dict[str, str]) -> str:
         lines.append(el("edition_note", edition))
     if insert:
         lines.append(el("insert_note", insert))
+    if local_id in covers:
+        lines.extend(cover_xml(covers[local_id]))
     lines.append(el("sort_key", row["sort_key_final"]))
     lines.append(el("qa_status", qa_status))
     lines.append(el("label_raw", row["issue_label_raw"]))
@@ -121,11 +148,12 @@ def main() -> int:
         f'<mute-issues version="{VERSION}" source="output/issues_normalized.csv" '
         f'generated="{date.today().isoformat()}">',
     ]
-    parts.extend(issue_xml(r) for r in rows)
+    covers = load_covers()
+    parts.extend(issue_xml(r, covers) for r in rows)
     parts.append("</mute-issues>")
     OUTPUT_XML.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
-    print(f"Wrote {OUTPUT_XML}  ({len(rows)} issues)")
+    print(f"Wrote {OUTPUT_XML}  ({len(rows)} issues, {len(covers)} covers)")
     return 0
 
 

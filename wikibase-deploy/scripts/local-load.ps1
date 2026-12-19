@@ -3,11 +3,14 @@
 #
 #   .\scripts\local-load.ps1 -Mode bootstrap          # once: properties + class/series/language items
 #   .\scripts\local-load.ps1 -Mode import             # issues; skips ones that already exist (safe to re-run)
+#   .\scripts\local-load.ps1 -Mode extend             # create properties/items added later (image, license, Commons category)
+#   .\scripts\local-load.ps1 -Mode images             # upload images\mute-covers\*.jpg + category pages (skips unchanged files)
+#   .\scripts\local-load.ps1 -Mode covers             # add the image statement (license + Commons category qualifiers)
 #   .\scripts\local-load.ps1 -Mode pages              # Project:SPARQL/examples (Query UI Examples dialog)
-#   .\scripts\local-load.ps1 -Mode all                # bootstrap (if needed) + import + pages
+#   .\scripts\local-load.ps1 -Mode all                # bootstrap (if needed) + extend + import + images + covers + pages
 #   .\scripts\local-load.ps1 -Mode import -Dry        # print only
 param(
-    [ValidateSet("bootstrap", "import", "pages", "all")][string]$Mode = "all",
+    [ValidateSet("bootstrap", "extend", "import", "images", "covers", "pages", "all")][string]$Mode = "all",
     [switch]$Dry,
     [string]$Python = "python"
 )
@@ -58,7 +61,10 @@ try {
         if ($Mode -eq "all" -and (Test-Path $state)) { Write-Host "bootstrap.local.json exists - skipping bootstrap" }
         else { Invoke-Uploader "bootstrap" }
     }
+    if ($Mode -in "extend", "all") { Invoke-Uploader "extend" }
     if ($Mode -in "import", "all") { Invoke-Uploader "import" }
+    if ($Mode -in "images", "all") { Invoke-Uploader "images" }
+    if ($Mode -in "covers", "all") { Invoke-Uploader "covers" }
     if (($Mode -in "pages", "all") -and (-not $Dry)) { Load-Pages }
 }
 finally {

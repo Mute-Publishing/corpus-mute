@@ -22,6 +22,10 @@ All other schema terms are **proposed** and need expert review, especially CIDOC
 | `edition_note` | none | `bookEdition` | `dcterms:description` | `prism:edition` | | `bf:editionStatement` | `E62 String` note via `P3 has note` |
 | `insert_note` | none | `description` | `dcterms:description` | | | `bf:note` | `P3 has note` |
 | `wikidata_qid` | n/a | `sameAs` | `owl:sameAs` | | | `owl:sameAs` | `P130`-style / `owl:sameAs` |
+| `cover_image` | `P18` image (`commonsMedia` on Wikidata; `localMedia` here) | `image` | `dcterms:hasFormat` | | | `bf:illustrativeContent` / `bf:image` (to confirm) | `E36 Visual Item` via `P138 represents`/`P65 shows visual item` (to confirm) |
+| `cover_image.license` | `P275` copyright license (`Q18199165` = CC BY-SA 4.0) | `license` | `dcterms:license` | | | `bf:usageAndAccessPolicy` | `E30 Right` via `P104 is subject to` |
+| `cover_image.author` | `P170` creator | `creator` | `dcterms:creator` | | | `bf:contribution` | `E12 Production` via `P14 carried out by` |
+| `cover_image.commons_category` | `P373` Commons category | | | | | | none |
 
 ## Notes
 

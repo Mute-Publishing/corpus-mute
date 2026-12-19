@@ -49,6 +49,10 @@ One published issue of Mute (an inventory-numbered item in the catalogue).
 | `sort_key` | string | 1 | `sort_key_final` | none | Chronological + printed order. |
 | `qa_status` | string | 1 | derived from `qa_*` | none | `draft` while any `qa_needs_*` flag is `yes`. |
 | `label_raw` | string | 1 | `issue_label_raw` | none | Provenance. |
+| `cover_image` | image file | 0..1 | `images/mute-covers/` (see `output/cover_images.csv`) | `P18` image | One cover scan per issue (51 of 51). Wikibase property `image` (datatype `localMedia`, Wikibase Local Media extension). XML: `<cover_image>` with `file_name`, `license`, `commons_category+`. |
+| `cover_image.license` | item | 1 (per image) | constant | `P275` copyright license | `CC-BY-SA-4.0` (Wikidata `Q18199165`). Qualifier on the image statement; local item `CC BY-SA 4.0`. |
+| `cover_image.commons_category` | string | 1..n (per image) | constant | `P373` Commons category | `Mute (magazine) covers`, `Mute (magazine)`, `CC-BY-SA-4.0`. Qualifiers on the image statement; also used as `[[Category:...]]` on the file page and later on Wikimedia Commons. |
+| `cover_image.author` | string + optional url | 1..n (per image) | constant (`author`, `author_urls` in `cover_images.csv`) | `P170` creator | `Mrchristian` (https://commons.wikimedia.org/wiki/User:Mrchristian) and `Mute magazine`. XML: `<author url="...">`. Wikibase property `creator` (P24) as a qualifier on the image statement; `Mrchristian` is item Q56 (with a described-at URL), `Mute magazine` reuses the series item Q2. Also the `Author` line of the file page. |
 | `wikidata_qid` | external id | 0..1 | Wikidata match | none | Filled after the Wikidata match. |
 
 Keys and uniqueness:
@@ -80,6 +84,9 @@ erDiagram
         url source_url
         string language
         string qa_status
+        string cover_image
+        string cover_license
+        string cover_commons_categories
     }
 ```
 
