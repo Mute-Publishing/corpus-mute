@@ -3,8 +3,7 @@
 make_commons_upload.py
 ----------------------
 Prepares the Wikimedia Commons upload of the 51 cover scans. It NEVER uploads anything and needs no
-credentials. It writes output/commons_upload.csv, one row per cover, ready for a later upload step
-(Special:UploadWizard, Pattypan, or a script).
+credentials. It writes output/commons_upload.csv, one row per cover, which upload_to_commons.py uploads.
 
 Inputs
   output/cover_images.csv        file names, size, sha1, licence, categories, authors (make_cover_images_csv.py)
@@ -103,7 +102,7 @@ def build_wikitext(row: dict, issue: dict, qid: str) -> str:
         "}}",
         "",
         "=={{int:license-header}}==",
-        f"{{{{Cc-by-sa-4.0|{credit}}}}}",
+        f"{{{{self|cc-by-sa-4.0|attribution={credit}}}}}",
         "",
     ]
     lines += [f"[[Category:{c}]]" for c in categories]

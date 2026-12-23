@@ -39,20 +39,21 @@ Note: `output/issues_normalized.csv` must be produced by `etl/normalize_issues.p
 Excel (Excel turns ISBNs into `9.78096E+12` and drops leading zeros of `issue_identifier_local`). Regenerated 2026-12-17 (needs
 `openpyxl`); `csv_to_xml.py` then reproduces the XML unchanged except the `generated` date.
 
-### Wikimedia Commons upload (prepared, not uploaded)
+### Wikimedia Commons upload
 
 ```powershell
 python mute-er-model\etl\make_commons_upload.py --check    # -> output/commons_upload.csv; --check adds read-only Commons queries
 python mute-er-model\etl\make_commons_upload.py --show MI004   # print one description page
+python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045            # dry run
+python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045 --upload   # upload, asks for a bot password
 ```
 
 `output/commons_upload.csv` has, per cover: the local file, `commons_file_name`, size, sha1, the full `wikitext`
-(`{{Information}}`, `{{Cc-by-sa-4.0|Mrchristian, Mute magazine}}`, categories `Mute (magazine) covers` and `Mute (magazine)`;
-`Category:CC-BY-SA-4.0` comes from the licence template), the upload comment and a `warnings` column. The script uploads
-nothing and needs no credentials. Checked 2026-12-17: no file name or file content is on Commons yet, and the three
-categories and `User:Mrchristian` exist. Before uploading: confirm the cover artwork may be released under CC BY-SA 4.0
-(Commons asks for evidence of permission when the uploader is not the rights holder), and check that the 320 MP scans
-produce thumbnails on Commons.
+(`{{Information}}`, `{{self|cc-by-sa-4.0|attribution=Mrchristian, Mute magazine}}`, categories `Mute (magazine) covers` and
+`Mute (magazine)`; `Category:CC-BY-SA-4.0` comes from the licence template), the upload comment and a `warnings` column.
+Uploads run as `Mrchristian`, the copyright holder, with a bot password from
+[Special:BotPasswords](https://commons.wikimedia.org/wiki/Special:BotPasswords) (grants "Create, edit, and move pages" and
+"Upload new files"). Files already on Commons are skipped, and any Commons warning stops the run.
 
 ## What the ETL does
 

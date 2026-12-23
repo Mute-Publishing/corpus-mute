@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""
+upload_to_commons.py
+--------------------
+Uploads selected covers from output/commons_upload.csv (make_commons_upload.py) to Wikimedia Commons.
+
+Without --upload it only prints what it would do. With --upload it asks for a bot password
+(https://commons.wikimedia.org/wiki/Special:BotPasswords, grants "Create, edit, and move pages" and
+"Upload new files"). The password is typed at a hidden prompt and never stored.
+
+A file already on Commons with the same content is skipped, so a run can be repeated. Any warning from
+Commons (name taken, duplicate content, ...) stops the run; nothing is ever overwritten.
+
+Standard library only.
+
+Usage
+  python mute-er-model/etl/upload_to_commons.py --only MI002,MI042,MI045            # dry run
+  python mute-er-model/etl/upload_to_commons.py --only MI002,MI042,MI045 --upload
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import getpass
+import hashlib
+import http.cookiejar
+import json
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REPO = ROOT.parent
+UPLOAD_CSV = ROOT / "output" / "commons_upload.csv"
+
+API = "https://commons.wikimedia.org/w/api.php"
+USER_AGENT = "corpus-mute-commons-upload/0.1 (https://corpus.metamute.org; User:Mrchristian)"
+# The licence template says "I, the copyright holder", so only this account may upload.
+ACCOUNT = "Mrchristian"
+CHUNK = 5 * 1024 * 1024
+THUMB_WIDTH = 960
+
+
+class UploadError(Exception):
+    pass
+
+
+class Commons:
+    def __init__(self) -> None:
+        self.opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.token = ""
+
+    def _send(self, req: urllib.request.Request) -> dict:
+        req.add_header("User-Agent", USER_AGENT)
+        with self.opener.open(req, timeout=300) as resp:
+            data = json.load(resp)
+        if "error" in data:
+            raise UploadError(f"{data['error'].get('code')}: {data['error'].get('info')}")
+        return data
+
+    def get(self, **params) -> dict:
+        query = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
+        return self._send(urllib.request.Request(f"{API}?{query}"))
+
+    def post(self, chunk: bytes | None = None, **params) -> dict:
+        """POST as multipart/form-data, with an optional file chunk."""
+        boundary = uuid.uuid4().hex
+        body = bytearray()
+        for name, value in {**params, "format": "json", "formatversion": "2"}.items():
+            body += (f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n'
+                     f"Content-Type: text/plain; charset=UTF-8\r\n\r\n{value}\r\n").encode("utf-8")
+        if chunk is not None:
+            body += (f'--{boundary}\r\nContent-Disposition: form-data; name="chunk"; filename="chunk.jpg"\r\n'
+                     "Content-Type: application/octet-stream\r\n\r\n").encode("utf-8")
+            body += chunk + b"\r\n"
+        body += f"--{boundary}--\r\n".encode("utf-8")
+        return self._send(urllib.request.Request(
+            API, data=bytes(body), headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}))
+
+    def login(self, name: str, password: str) -> None:
+        token = self.get(action="query", meta="tokens", type="login")["query"]["tokens"]["logintoken"]
+        result = self.post(action="login", lgname=name, lgpassword=password, lgtoken=token)["login"]
+        if result["result"] != "Success":
+            raise UploadError(f"login failed: {result.get('reason', result['result'])}")
+        query = self.get(action="query", meta="userinfo|tokens", uiprop="rights", type="csrf")["query"]
+        user = query["userinfo"]
+        if user["name"] != ACCOUNT:
+            raise UploadError(f"logged in as {user['name']}, expected {ACCOUNT}")
+        missing = {"upload", "edit", "createpage"} - set(user["rights"])
+        if missing:
+            raise UploadError(f"the bot password lacks these rights: {', '.join(sorted(missing))}")
+        self.token = query["tokens"]["csrftoken"]
+
+    def file_info(self, name: str) -> dict | None:
+        """Image info of a file on Commons, or None if there is no such page."""
+        page = self.get(action="query", titles=f"File:{name}", prop="imageinfo",
+                        iiprop="sha1|size|url", iiurlwidth=THUMB_WIDTH)["query"]["pages"][0]
+        if page.get("missing"):
+            return None
+        return page.get("imageinfo", [{}])[0]
+
+    def upload(self, path: Path, name: str, text: str, comment: str) -> None:
+        size = path.stat().st_size
+        common = {"action": "upload", "assert": "user", "filename": name, "token": self.token}
+        key, offset = None, 0
+        with open(path, "rb") as f:
+            while offset < size:
+                chunk = f.read(CHUNK)
+                extra = {"filekey": key} if key else {}
+                result = self.post(chunk, **common, **extra, stash="1", filesize=size, offset=offset)["upload"]
+                offset += len(chunk)
+                expected = "Continue" if offset < size else "Success"
+                if result.get("result") != expected or "filekey" not in result:
+                    raise UploadError(f"chunk ending at byte {offset} not accepted: {json.dumps(result)}")
+                key = result["filekey"]
+                print(f"    sent {offset / 1e6:.1f} of {size / 1e6:.1f} MB")
+        result = self.post(**common, filekey=key, text=text, comment=comment)["upload"]
+        if result.get("result") != "Success":
+            raise UploadError(f"not published: {json.dumps(result)}")
+
+
+def sha1_of(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def thumbnail_status(url: str) -> str:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            return "ok" if resp.headers.get_content_type().startswith("image/") else "not an image"
+    except (urllib.error.URLError, TimeoutError) as e:
+        return f"FAILED ({e})"
+
+
+def select_rows(only: str) -> list[dict]:
+    with open(UPLOAD_CSV, newline="", encoding="utf-8") as f:
+        by_id = {r["local_id"]: r for r in csv.DictReader(f)}
+    ids = list(dict.fromkeys(i.strip() for i in only.split(",") if i.strip()))
+    unknown = [i for i in ids if i not in by_id]
+    if unknown or not ids:
+        raise UploadError(f"unknown issue id: {', '.join(unknown) or '(none given)'}")
+    rows = [by_id[i] for i in ids]
+    for r in rows:
+        if r["warnings"]:
+            raise UploadError(f"{r['local_id']} has warnings: {r['warnings']}")
+        path = REPO / r["local_file"]
+        if not path.is_file() or sha1_of(path) != r["sha1"]:
+            raise UploadError(f"{r['local_id']}: local file missing or changed, rerun make_commons_upload.py")
+    return rows
+
+
+def run(only: str, do_upload: bool) -> None:
+    rows = select_rows(only)
+    site = Commons()
+    if do_upload:
+        print(f"Uploading {len(rows)} file(s) to Wikimedia Commons as {ACCOUNT}.")
+        bot = input(f"Bot name (the part after '{ACCOUNT}@'): ").strip()
+        site.login(f"{ACCOUNT}@{bot.split('@')[-1]}", getpass.getpass("Bot password (hidden): ").strip())
+
+    for r in rows:
+        name = r["commons_file_name"]
+        print(f"\n{r['local_id']}  {name}  ({int(r['size_bytes']) / 1e6:.1f} MB)")
+        info = site.file_info(name)
+        if info is not None and info.get("sha1") != r["sha1"]:
+            raise UploadError(f"File:{name} exists on Commons with other content")
+        if info is None and not do_upload:
+            print(f"  [dry run] would upload with comment: {r['upload_comment']}\n")
+            print(r["wikitext"])
+            continue
+        if info is None:
+            site.upload(REPO / r["local_file"], name, r["wikitext"], r["upload_comment"])
+            for _ in range(6):
+                info = site.file_info(name)
+                if info:
+                    break
+                time.sleep(5)
+            if not info or info.get("sha1") != r["sha1"]:
+                raise UploadError(f"File:{name} was published but could not be verified, check it on Commons")
+            print("  uploaded, content verified")
+        else:
+            print("  already on Commons, skipped")
+        print(f"  page:      {info['descriptionurl']}")
+        print(f"  thumbnail: {thumbnail_status(info['thumburl']) if info.get('thumburl') else 'none offered'}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--only", required=True, metavar="MI002,MI042", help="issue ids to upload, comma separated")
+    ap.add_argument("--upload", action="store_true", help="really upload (default: dry run)")
+    args = ap.parse_args()
+    try:
+        run(args.only, args.upload)
+    except (UploadError, urllib.error.URLError, TimeoutError) as e:
+        print(f"STOPPED: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
