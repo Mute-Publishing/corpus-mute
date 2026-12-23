@@ -71,20 +71,21 @@ git submodule update --init
 
 Run the start command from the `wikibase-deploy` folder (the paths are relative).
 
-**Setup (run once, or after a fresh clone):** the first block below fetches the `wikibase-suite` submodule and creates `wikibase-suite\.env` with new random local passwords. It does not start any containers. The script won't overwrite an existing `.env`, so it's safe to re-run.
+**Setup (run once, or after a fresh clone):** the setup block below fetches the `wikibase-suite` submodule and creates `wikibase-suite\.env` with new random local passwords. It does not start any containers. The script won't overwrite an existing `.env`, so it's safe to re-run.
 
 **Start (run each time you want the stack up):** the start command, which launches the containers from the files set up in the first step. It is non-destructive: it does not delete data.
+
+Setup, in PowerShell (in Ubuntu or on Linux, use the `.env` commands above instead):
 
 ```powershell
 Set-Location wikibase-deploy
 git submodule update --init
 .\scripts\new-local-env.ps1
-docker compose -f wikibase-suite/docker-compose.yml -f docker-compose.override.local.yml --project-directory wikibase-suite up -d
 ```
 
-Start command, from `wikibase-deploy` directory:
+Start command, in the Ubuntu/Linux terminal, from the `wikibase-deploy` directory:
 
-```powershell
+```bash
 docker compose -f wikibase-suite/docker-compose.yml -f docker-compose.override.local.yml --project-directory wikibase-suite up -d
 ```
 
@@ -92,13 +93,39 @@ Browse at http://localhost:8091/
 
 Never add `-v` to `down` unless you intend to delete the data.
 
+### Restarting on Windows (Ubuntu/WSL)
+
+1. Open **Ubuntu** from the Start menu and keep the window open while you use the wiki (you can minimise it).
+2. Go to the `wikibase-deploy` folder. Adjust the path to where your clone is; `C:\` is `/mnt/c/` in Ubuntu:
+
+   ```bash
+   cd /mnt/c/Users/NAME/Documents/GitHub/corpus-mute/wikibase-deploy
+   ```
+
+3. Run the start command:
+
+   ```bash
+   docker compose -f wikibase-suite/docker-compose.yml -f docker-compose.override.local.yml --project-directory wikibase-suite up -d
+   ```
+
+4. Open http://localhost:8091/. The wiki is usually back within a minute. Search takes a couple of minutes longer and shows
+   an error until then. `docker ps` lists the containers and their health.
+
+Whether you need step 3 depends on how the wiki was stopped:
+
+| Stopped by | To restart |
+|---|---|
+| `wsl --shutdown`, closing the Ubuntu window, or restarting Windows | open Ubuntu; the containers start by themselves |
+| `docker compose ... stop` or `down` | open Ubuntu and run the start command |
+
 ### Stopping the local stack
 
-Run from the `wikibase-deploy` folder. Data lives in Docker volumes, so none of the commands below delete it.
+Run in the Ubuntu/Linux terminal, from the `wikibase-deploy` folder. Data lives in Docker volumes, so none of the commands
+below delete it.
 
 **Stop (containers kept, fastest to start again):**
 
-```powershell
+```bash
 docker compose -f wikibase-suite/docker-compose.yml -f docker-compose.override.local.yml --project-directory wikibase-suite stop
 ```
 
@@ -106,7 +133,7 @@ Start it again with the `up -d` command above.
 
 **Stop and remove the containers (data kept):**
 
-```powershell
+```bash
 docker compose -f wikibase-suite/docker-compose.yml -f docker-compose.override.local.yml --project-directory wikibase-suite down
 ```
 
@@ -144,6 +171,11 @@ query URLs). It is not in the image either; install it like MobileFrontend, crea
 
 ```powershell
 git clone --depth 1 --branch REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensions/UrlShortener wikibase-suite\config\extensions\UrlShortener
+```
+
+Then in the Ubuntu/Linux terminal:
+
+```bash
 docker exec mute-wikibase-local-wikibase-1 php /var/www/html/maintenance/run.php update --quick
 docker restart mute-wikibase-local-wikibase-1 mute-wikibase-local-wikibase-jobrunner-1
 ```
