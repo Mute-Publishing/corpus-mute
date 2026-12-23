@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Server half of scripts/sync-env.ps1. Run on the PRODUCTION server.
+# Server half of scripts/sync-env.sh. Run on the PRODUCTION server.
 #
 #   server-sync.sh dump              content dump -> /opt/mute-wikibase/sync/outgoing.sql
 #   server-sync.sh restore [FILE]    safety backup, restore FILE (default sync/incoming.sql),
 #                                    then rebuild search index + reset SPARQL (WDQS)
 #   server-sync.sh counts            items/properties/pages/revisions
 #
-# Prints "SYNC-OK: <step>" as its last line when a step succeeded; the Windows
-# wrapper looks for that marker. Credentials stay inside the mysql container.
+# Prints "SYNC-OK: <step>" as its last line when a step succeeded; sync-env.sh
+# looks for that marker. Credentials stay inside the mysql container.
 set -euo pipefail
 
 ROOT=/opt/mute-wikibase

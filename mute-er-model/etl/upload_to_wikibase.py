@@ -13,6 +13,11 @@ Two-step pattern (same idea as the ClimateKG authors uploader):
   import      Read bootstrap.<target>.json, create one item per <issue>.
               Idempotent: an item is skipped if one already carries the same
               Mute local ID (looked up through the API search + claim check).
+  reconcile   Compare the IDs in bootstrap.<target>.json with the wiki, for use
+              after the wiki was reset or its content replaced. IDs the wiki does
+              not have are removed from the file (a .bak.json copy is kept), so
+              'bootstrap' or 'extend' creates them again. Stops if an ID belongs
+              to something else.
 
 Cover images (need the Wikibase Local Media extension, which provides the
 "localMedia" datatype; it ships with the Wikibase image):
@@ -43,6 +48,7 @@ Usage
   python mute-er-model/etl/upload_to_wikibase.py extend
   python mute-er-model/etl/upload_to_wikibase.py images
   python mute-er-model/etl/upload_to_wikibase.py covers
+  python mute-er-model/etl/upload_to_wikibase.py reconcile
 """
 
 from __future__ import annotations
@@ -119,6 +125,10 @@ ITEMS: dict[str, tuple[str, str, str]] = {
                            "http://www.wikidata.org/entity/Q18199165"),
     "author_mrchristian": ("Mrchristian", "Wikimedia Commons user; credited author of the Mute cover images", ""),
 }
+
+# Left out of 'bootstrap' and created by 'extend' after the import, so that a rebuilt wiki numbers
+# its issues like production (MI001 = Q4). Published links and QR codes use those item IDs.
+ITEMS_AFTER_IMPORT = {"license_cc_by_sa_4", "author_mrchristian"}
 
 # Extra statements for items created above: key -> [(property key, datatype, value)]
 ITEM_CLAIMS = {
@@ -247,7 +257,7 @@ def bootstrap(api: Api) -> None:
     if STATE_PATH.exists():
         sys.exit(f"{STATE_PATH} exists - bootstrap already done for '{TARGET}'. Delete it only if the wiki was reset.")
     state: dict = {"target": TARGET, "api": API, "properties": {}, "items": {}}
-    create_missing(api, state)
+    create_missing(api, state, skip_items=ITEMS_AFTER_IMPORT)
     if not DRY_RUN:
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
@@ -265,9 +275,53 @@ def extend(api: Api) -> None:
         print(f"\nSaved {STATE_PATH}")
 
 
-def create_missing(api: Api, state: dict) -> None:
+def reconcile(api: Api) -> None:
+    """Drop IDs from the state file that the wiki does not have (wiki reset or content replaced)."""
+    if not STATE_PATH.exists():
+        print("No state file yet - nothing to check.")
+        return
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    known = [(kind, key, eid) for kind in ("properties", "items") for key, eid in state[kind].items()]
+    ids = [eid for _kind, _key, eid in known]
+    found: dict[str, dict] = {}
+    for i in range(0, len(ids), 50):
+        found.update(api.call({"action": "wbgetentities", "ids": "|".join(ids[i:i + 50]),
+                               "props": "labels", "languages": "en"})["entities"])
+
+    missing, wrong = [], []
+    for kind, key, eid in known:
+        if "missing" in found[eid]:
+            missing.append((kind, key, eid))
+            continue
+        expected = {"properties": PROPERTIES, "items": ITEMS}[kind].get(key)
+        label = found[eid].get("labels", {}).get("en", {}).get("value", "")
+        if expected and label != expected[0]:
+            wrong.append(f"  {eid} should be '{expected[0]}' but is '{label}'")
+    if wrong:
+        sys.exit(f"{STATE_PATH.name} does not match this wiki:\n" + "\n".join(wrong)
+                 + "\nNothing was changed. Correct the IDs in that file before loading.")
+    if not missing:
+        print(f"All {len(known)} IDs in {STATE_PATH.name} exist on the wiki.")
+        return
+
+    print(f"Not on this wiki: {', '.join(eid for _kind, _key, eid in missing)}")
+    if DRY_RUN:
+        return
+    backup = STATE_PATH.with_suffix(".bak.json")
+    backup.write_bytes(STATE_PATH.read_bytes())
+    if len(missing) == len(known):
+        STATE_PATH.unlink()
+        print(f"The wiki is new: moved {STATE_PATH.name} to {backup.name}. Next step: bootstrap.")
+        return
+    for kind, key, _eid in missing:
+        del state[kind][key]
+    STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    print(f"Removed them from {STATE_PATH.name} (copy: {backup.name}). Next step: extend.")
+
+
+def create_missing(api: Api, state: dict, skip_items: set[str] = frozenset()) -> None:
     new_props = {k: v for k, v in PROPERTIES.items() if k not in state["properties"]}
-    new_items = {k: v for k, v in ITEMS.items() if k not in state["items"]}
+    new_items = {k: v for k, v in ITEMS.items() if k not in state["items"] and k not in skip_items}
     if not new_props and not new_items:
         print("Nothing to create: every property and item is already in the state file.")
         return
@@ -337,15 +391,28 @@ def parse_issues() -> list[dict]:
 
 
 def existing_ids(api: Api, p_local: str) -> dict[str, str]:
-    """Map local ID -> item ID for items already imported (via haswbstatement search)."""
+    """Map local ID -> item ID for items already imported.
+
+    Reads the items themselves, not the search index: the index lags behind new edits, so a search
+    can miss issues that exist (skipped covers, or duplicates when the import is run again).
+    """
+    ids: list[str] = []
+    cont: dict = {}
+    while True:
+        res = api.call({"action": "query", "list": "allpages", "apnamespace": 120,
+                        "apfilterredir": "nonredirects", "aplimit": "max", **cont})
+        ids += [page["title"].split(":")[-1] for page in res["query"]["allpages"]]
+        cont = res.get("continue", {})
+        if not cont:
+            break
+
     found: dict[str, str] = {}
-    res = api.call({"action": "query", "list": "search", "srsearch": f"haswbstatement:{p_local}",
-                    "srnamespace": 120, "srlimit": 100})
-    for hit in res["query"]["search"]:
-        ent = hit["title"].split(":")[-1]
-        data = api.call({"action": "wbgetclaims", "entity": ent, "property": p_local})
-        for c in data.get("claims", {}).get(p_local, []):
-            found[c["mainsnak"]["datavalue"]["value"]] = ent
+    for i in range(0, len(ids), 50):
+        entities = api.call({"action": "wbgetentities", "ids": "|".join(ids[i:i + 50]),
+                             "props": "claims"})["entities"]
+        for ent, data in entities.items():
+            for c in data.get("claims", {}).get(p_local, []):
+                found[c["mainsnak"]["datavalue"]["value"]] = ent
     return found
 
 
@@ -587,7 +654,7 @@ def do_covers(api: Api) -> None:
 
 
 def main() -> int:
-    steps = ("bootstrap", "extend", "import", "images", "covers")
+    steps = ("bootstrap", "extend", "import", "images", "covers", "reconcile")
     if len(sys.argv) != 2 or sys.argv[1] not in steps:
         print(__doc__)
         return 2
@@ -597,7 +664,7 @@ def main() -> int:
             sys.exit("WB_PASSWORD is not set (set it in your shell; never paste it into chat).")
         api.login(USER, PASSWORD)
     {"bootstrap": bootstrap, "extend": extend, "import": do_import,
-     "images": do_images, "covers": do_covers}[sys.argv[1]](api)
+     "images": do_images, "covers": do_covers, "reconcile": reconcile}[sys.argv[1]](api)
     return 0
 
 

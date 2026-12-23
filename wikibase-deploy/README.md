@@ -44,6 +44,31 @@ Routes (single domain): `/` Wikibase, `/query/` Query UI, `/query/proxy/sparql` 
 
 ## Local
 
+### Docker without Docker Desktop (WSL or Linux)
+
+The local stack only needs Docker Engine with the Compose plugin, installed inside WSL 2 (Ubuntu) or on a Linux machine:
+follow <https://docs.docker.com/engine/install/ubuntu/>, then `sudo usermod -aG docker $USER` and open a new terminal.
+
+- **Run every `docker` command in this README in the Ubuntu/Linux terminal.** PowerShell has no `docker` command in this
+  setup. In WSL the repo is under `/mnt/c/...`. The `docker compose` commands below work there unchanged.
+- **Data scripts:** `local-load.sh` and `sync-env.sh` do the work on both systems. On Windows, `local-load.ps1` and
+  `sync-env.ps1` keep their old options and call them through WSL. If PowerShell says "running scripts is disabled", either
+  run the `.sh` scripts in Ubuntu or allow local scripts once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **Moving to a new Docker engine, or resetting the volumes:** the database starts empty, so first move
+  `wikibase-suite/config/LocalSettings.php` and `InstanceSettings.php` out of the way. Otherwise Wikibase skips its
+  first-time setup. Afterwards re-add the branding include (see "Branding and skin").
+- WSL can shut down when no terminal is open, which stops the containers. Keep an Ubuntu window open while using the wiki.
+
+On Linux, create `.env` with random local passwords like this (from `wikibase-deploy`; it does not overwrite an existing file):
+
+```bash
+git submodule update --init
+[ -e wikibase-suite/.env ] || (umask 077; sed -e "s/^MW_ADMIN_PASS=.*/MW_ADMIN_PASS=$(openssl rand -hex 12)/" \
+  -e "s/^DB_PASS=.*/DB_PASS=$(openssl rand -hex 12)/" .env.example > wikibase-suite/.env)
+```
+
+### Setup and start
+
 Run the start command from the `wikibase-deploy` folder (the paths are relative).
 
 **Setup (run once, or after a fresh clone):** the first block below fetches the `wikibase-suite` submodule and creates `wikibase-suite\.env` with new random local passwords. It does not start any containers. The script won't overwrite an existing `.env`, so it's safe to re-run.
@@ -88,8 +113,8 @@ docker compose -f wikibase-suite/docker-compose.yml -f docker-compose.override.l
 Do **not** add `-v` to `down`: it deletes the volumes, meaning the local wiki content, the database and the short links.
 Check afterwards with `docker ps`: no `mute-wikibase-local-*` containers should be listed.
 
-To free memory for other work you can also quit Docker Desktop (system tray whale icon, **Quit Docker Desktop**), but that
-stops every container on the machine, not only this project. Stopping the stack as above is enough to close the Mute wiki.
+On Windows you can also free the memory WSL holds with `wsl --shutdown` in PowerShell, but that stops everything running in
+WSL, not only this project. Stopping the stack as above is enough to close the Mute wiki.
 
 ### Branding and skin (local and production)
 
@@ -139,8 +164,14 @@ How the pieces fit behind Traefik (one host, path-based routing):
 
 ### Load the data locally
 
-A fresh local stack is empty. `local-load.ps1` does what the production data load does (admin password is read from
-`wikibase-suite\.env` into the process only, never printed):
+A fresh local stack is empty. `local-load.sh` does what the production data load does (admin password is read from
+`wikibase-suite/.env` into the process only, never printed). In WSL or Linux:
+
+```bash
+bash scripts/local-load.sh all              # same modes as below; --dry to preview
+```
+
+From PowerShell on Windows:
 
 ```powershell
 .\scripts\local-load.ps1 -Mode all          # bootstrap schema (once) + import issues + covers + SPARQL examples page
@@ -149,6 +180,11 @@ A fresh local stack is empty. `local-load.ps1` does what the production data loa
 .\scripts\local-load.ps1 -Mode covers       # image statement on each issue (qualifiers: license, creator x2, Commons categories)
 .\scripts\local-load.ps1 -Mode import -Dry # preview only
 ```
+
+Before loading, the script compares the IDs in `mute-er-model/output/bootstrap.local.json` with the wiki. IDs the wiki does
+not have are dropped (copy kept as `bootstrap.local.bak.json`) and created again; it stops if an ID belongs to something else.
+On a new wiki the order is bootstrap, import, extend, so the issues get the same item IDs as on production (Q4-Q54), which
+the published links and QR codes depend on. If you run the modes one by one, keep that order.
 
 Cover images (local, 2026-12-17): Wikibase Local Media (`localMedia` datatype) is bundled. The scans reach 320 megapixels,
 so `mute-local-settings.php` sets `$wgMaxImageArea = false` and raises the ImageMagick shell limits; without it no
@@ -160,10 +196,19 @@ Q1-Q3, 51 issues Q4-Q54, `Project:SPARQL/examples`. Uses python 3 stdlib only.
 ## Syncing local <-> production
 
 For when an operator needs one side to match the other (for example: build or correct content locally, then publish
-it; or refresh local from the server):
+it; or refresh local from the server). In WSL or Linux:
+
+```bash
+bash scripts/sync-env.sh local-to-prod --dry-run        # dump + compare counts, change no content
+bash scripts/sync-env.sh local-to-prod                  # replace production content with local
+bash scripts/sync-env.sh prod-to-local                  # replace local content with production
+```
+
+The SSH key is expected at `~/.ssh/id_wikibase_sync` (other place: `--key FILE`, for example
+`--key /mnt/c/Users/NAME/.ssh/id_wikibase_sync` in WSL). From PowerShell, which uses the key in your Windows profile:
 
 ```powershell
-.\scripts\sync-env.ps1 -Direction LocalToProd -DryRun   # dump + compare counts, change nothing
+.\scripts\sync-env.ps1 -Direction LocalToProd -DryRun   # dump + compare counts, change no content
 .\scripts\sync-env.ps1 -Direction LocalToProd           # replace production content with local
 .\scripts\sync-env.ps1 -Direction ProdToLocal           # replace local content with production
 ```
@@ -173,12 +218,13 @@ it; or refresh local from the server):
 - **Whole-content replace, last writer wins.** Anything edited on the target since the last sync is overwritten, so
   do not edit both sides between syncs. The target is full-dumped first (local: `backups\sync\local-pre-sync-*.sql`;
   server: `/var/backups/mute-wikibase/pre-sync-*.sql.gz`), and you must type `SYNC` to proceed.
-- The restore refuses to run if the two sides' user tables differ (revision authors are stored as user ids).
+- The restore refuses to run if the two sides' user tables differ (revision authors are stored as user ids), and the
+  sync refuses a source with no items (a new, empty wiki).
 - After the restore the target's search index is rebuilt and its SPARQL store is reset; WDQS reloads from the
   restored data in a minute or two, so SPARQL results lag briefly.
 - Production must be running. While it is deliberately offline (see STATUS above) the script stops at pre-flight.
-- Pieces: `sync-env.ps1` (operator entry point), `sync-db.sh` (dump/restore, runs inside the MariaDB container on
-  both sides), `server-sync.sh` (server half), `pull.ps1` (scp download; `push.ps1` is the upload).
+- Pieces: `sync-env.sh` (operator entry point; `sync-env.ps1` is its Windows wrapper), `sync-db.sh` (dump/restore, runs inside the MariaDB container on
+  both sides), `server-sync.sh` (server half).
 - The example queries in `config/sparql-examples.wiki` have no `PREFIX` lines, so the same page works on both sides
   (see "SPARQL prefixes" below). Syncing copies the page along with the rest of the content.
 
@@ -216,18 +262,19 @@ VS Code terminal tool can hang; these use timeouts and file-redirected output):
 | `load-wiki-pages.sh` | load `config/sparql-examples.wiki` as `Project:SPARQL/examples` (the Query UI Examples dialog) |
 | `server-query-test.sh` | run every query in the examples file against the live endpoint and print row counts |
 | `server-check-examples.sh` | check the examples page is served and see how the Query UI finds it |
-| `server-sync.sh` | server half of `sync-env.ps1` (content dump / restore with safety backup, reindex, WDQS reset) |
+| `server-sync.sh` | server half of `sync-env.sh` (content dump / restore with safety backup, reindex, WDQS reset) |
 | `sync-db.sh` | dump/restore logic shared by local and server (runs inside the MariaDB container) |
 | `backup.sh` | DB dump + volumes + config, 7 sets retained |
 | `server-harden.sh` | fail2ban, unattended-upgrades, nightly backup cron |
 
-Windows-side scripts (run from `wikibase-deploy`, not copied to the server):
+Local scripts (run from `wikibase-deploy`, not copied to the server):
 
 | Script | Purpose |
 |---|---|
 | `new-local-env.ps1` | create `wikibase-suite\.env` for the local stack from `.env.example` with random passwords; never overwrites an existing file |
-| `local-load.ps1` | load the Mute data into the local wiki (`-Mode bootstrap\|extend\|import\|images\|covers\|pages\|all`, `-Dry` to preview); local counterpart of `server-load.sh` + `load-wiki-pages.sh` |
-| `sync-env.ps1` | operator sync of wiki content between local and production (`-Direction LocalToProd\|ProdToLocal`, `-DryRun`); see "Syncing local <-> production" |
+| `local-load.sh`, `local-load.ps1` | load the Mute data into the local wiki (`bootstrap\|extend\|import\|images\|covers\|pages\|all`, `--dry` to preview; in PowerShell `-Mode ...`, `-Dry`); local counterpart of `server-load.sh` + `load-wiki-pages.sh` |
+| `sync-env.sh`, `sync-env.ps1` | operator sync of wiki content between local and production (`local-to-prod\|prod-to-local`, `--dry-run`; in PowerShell `-Direction LocalToProd\|ProdToLocal`, `-DryRun`); see "Syncing local <-> production" |
+| `wsl-bash.ps1` | helper for the two `.ps1` wrappers above: runs a script from this folder in WSL |
 | `push.ps1` | upload one file to the server by scp, with timeout (normalises `.sh` to LF) |
 | `pull.ps1` | download one file from the server by scp, with timeout |
 | `remote.ps1` | run one command on the server over SSH, with timeout |
@@ -283,7 +330,7 @@ update on `docker compose pull`. Procedure used on 2026-11-20 (8.2.1 -> 8.3.0):
 
 1. Read `wikibase-suite/development/images/wikibase/CHANGELOG.md` (`git fetch` in the submodule first) and check the
    tag exists: `https://hub.docker.com/v2/repositories/wikibase/wikibase/tags`.
-2. Back up first: full dump via `sync-db.sh dump-full` (see `sync-env.ps1` for the pattern) into `backups\sync\`.
+2. Back up first: full dump via `sync-db.sh dump-full` (see `sync-env.sh` for the pattern) into `backups\sync\`.
 3. Change both `image:` lines, then `docker compose ... pull` and `up -d` (the wiki container updates the database
    schema itself on startup; 8.3.0 does this on every web start).
 4. Verify: containers healthy, `action=query&meta=siteinfo` version, item/page counts unchanged, SPARQL count 51,

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-23
+
+### Local stack without Docker Desktop (WSL and Linux)
+
+- `local-load` and `sync-env` are now Bash scripts (`local-load.sh`, `sync-env.sh`) that run in WSL and on Linux. The `.ps1`
+  files keep their options (except `-Python`; set `PYTHON` for the `.sh` script instead) and call them through WSL.
+- `sync-env` refuses a source with no items, so a new, empty local wiki cannot overwrite production.
+- `upload_to_wikibase.py`: new step `reconcile` compares `bootstrap.<target>.json` with the wiki and drops IDs that no longer
+  exist; `local-load` runs it before loading. `bootstrap` leaves the licence and author items to `extend`, which
+  `local-load all` now runs after the import, so a rebuilt wiki gives the issues the same IDs as production (MI001 = Q4).
+- `upload_to_wikibase.py` finds existing issues by reading the items instead of searching. The search index lags behind new
+  edits, so the first real load skipped 25 covers, and re-running an import too soon could have created duplicates.
+- `local-load.sh` waits for OpenSearch, which starts more slowly than the wiki.
+- Verified on the new local stack with a real load: 51 issues (Q4-Q54 = MI001-MI051), 51 files, 51 image statements, and the
+  largest cover's thumbnail renders. `sync-env` has only been tested with stubbed docker/ssh, not against production.
+
 ## 2026-12-17
 
 ### Cover images for the 51 issues (local)
