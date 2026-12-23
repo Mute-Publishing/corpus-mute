@@ -256,7 +256,7 @@ VS Code terminal tool can hang; these use timeouts and file-redirected output):
 | `server-env.sh` | create production `.env` with random passwords generated on the server |
 | `server-up.sh` | `docker compose up -d` (never `down -v`) |
 | `server-verify.sh` | containers, HTTPS endpoints, certificate, memory |
-| `server-load.sh` | run `etl/upload_to_wikibase.py` on the server (`bootstrap` or `import`) |
+| `server-load.sh` | run `etl/upload_to_wikibase.py` on the server (`bootstrap`, `import`, `extend`, `images` or `covers`) |
 | `server-count.sh` | SPARQL counts + idempotency re-run |
 | `server-check-item.sh` | print one item's statements |
 | `load-wiki-pages.sh` | load `config/sparql-examples.wiki` as `Project:SPARQL/examples` (the Query UI Examples dialog) |
@@ -321,6 +321,9 @@ re-run safely.
 2. Push `xml/mute-issues.xml` and `etl/upload_to_wikibase.py` to `/opt/mute-wikibase/{xml,etl}/`.
 3. `server-load.sh bootstrap` once (writes `output/bootstrap.prod.json` with the created IDs), then `server-load.sh import`.
    Import skips issues whose `Mute issue ID` (P2) already exists, so it is safe to re-run.
+4. Covers (done 2026-12-23): run `backup.sh`, copy `images/mute-covers/` to a temporary folder on the server, then run
+   `server-load.sh extend`, `images` and `covers` in that order with `COVERS_DIR=/path/to/that/folder` set. All three are
+   safe to re-run. Delete the temporary folder afterwards. This adds to the wiki; `sync-env.sh` does not copy image files.
 
 ## Upgrading the Wikibase image
 
@@ -341,6 +344,9 @@ The `wikibase-suite` submodule pin (`wbs@8.0.1`) is separate from the image tag;
 
 ## Known issues / decisions
 
+- **WDQS memory (production)**: `config/wdqs-RWStore.properties` replaces the image's own file to shrink its write cache, and
+  `HEAP_SIZE` is 512m. Change the two together (see the comment in `docker-compose.override.prod.yml`). After a `wdqs` image
+  upgrade, compare the file with the image's copy (`docker run --rm --entrypoint cat wikibase/wdqs:2 /wdqs/RWStore.properties`).
 - **Query UI says "Server error: Failed to execute 'open' on 'XMLHttpRequest': Invalid URL"**: the generated, gitignored
   `wikibase-suite/config/wdqs-frontend-config.json` is written once on first start and kept. If it was created while
   `WIKIBASE_PUBLIC_HOST` was empty it holds `http://:8091/...`. Check `grep uri wikibase-suite/config/wdqs-frontend-config.json`;

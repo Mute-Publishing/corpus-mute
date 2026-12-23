@@ -82,7 +82,13 @@ services:
     mem_limit: 1g
     # Predefine wd:, wdt:, p:, ps:, pq: ... for this wiki so queries/examples need no PREFIX lines
     # (identical on local and prod). Must equal WIKIBASE_CONCEPT_URI of wdqs-updater below.
+    # Memory: the image defaults (1g heap plus a 1000 x 1 MB write cache outside the heap) do not fit in
+    # mem_limit, so the kernel kept killing Java. Change both together: the heap size also limits memory
+    # outside the heap, so 512m with the default cache fails with "Direct buffer memory".
+    volumes:
+      - ../config/wdqs-RWStore.properties:/wdqs/RWStore.properties:ro
     environment:
+      HEAP_SIZE: 512m
       WIKIBASE_CONCEPT_URI_PARAM: "-DwikibaseConceptUri=https://${WIKIBASE_PUBLIC_HOST}"
 
   wdqs-updater:

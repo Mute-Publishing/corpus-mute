@@ -5,3 +5,4 @@
 
 /.luarc.json
 /images/mute-covers/
+__pycache__/

@@ -2,6 +2,24 @@
 
 ## 2026-12-23
 
+### Production query service (WDQS) ran out of memory
+
+- The kernel had killed WDQS 15 times since 2026-11-20. The image defaults (1 GB heap plus a 1000 MB write cache outside the
+  heap) did not fit its 1 GB container. Now `HEAP_SIZE: 512m` and `writeCacheBufferCount=100`, set in
+  `docker-compose.override.prod.yml` and the new `config/wdqs-RWStore.properties`.
+- Both must change together: a first try with only the smaller heap failed ("Direct buffer memory") and took SPARQL down for
+  about 5 minutes until it was rolled back. The final setting was tested locally on a copy of the store first.
+- On production: about 700 MB used under heavy queries, no swap, all 51 issues still found.
+- Removed three committed `__pycache__` files and added `__pycache__/` to `.gitignore`.
+
+### Cover images on production
+
+- Added the 51 covers to <https://corpus.metamute.org> with `server-load.sh extend`, `images` and `covers` (not a database
+  sync, which replaces all content and does not copy files). New there: P21-P24, Q55, Q56, three category pages, 51 files.
+- Pushed `mute-local-settings.php` (image limits), `mute-issues.xml` and `upload_to_wikibase.py`. No restart was needed.
+- Backup taken first: `/var/backups/mute-wikibase/20261223-101924`.
+- Verified: all 80 entities and 51 file checksums match the local wiki, all thumbnails render, SPARQL and search count 51.
+
 ### Local stack without Docker Desktop (WSL and Linux)
 
 - `local-load` and `sync-env` are now Bash scripts (`local-load.sh`, `sync-env.sh`) that run in WSL and on Linux. The `.ps1`
