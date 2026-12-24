@@ -209,6 +209,7 @@ From PowerShell on Windows:
 .\scripts\local-load.ps1 -Mode all          # bootstrap schema (once) + import issues + covers + SPARQL examples page
 .\scripts\local-load.ps1 -Mode extend       # add properties/items created after the bootstrap (image P21, license P22, Commons category P23, creator P24, Q55, Q56 Mrchristian)
 .\scripts\local-load.ps1 -Mode images       # upload images\mute-covers\*.jpg (idempotent, compares SHA-1) + the 3 Category pages
+.\scripts\local-load.ps1 -Mode wikidata     # link every issue to its Wikidata item
 .\scripts\local-load.ps1 -Mode status       # QA status of existing issues = value in the XML
 .\scripts\local-load.ps1 -Mode covers       # image statement on each issue (qualifiers: license, creator x2, Commons categories)
 .\scripts\local-load.ps1 -Mode import -Dry # preview only
@@ -289,7 +290,7 @@ VS Code terminal tool can hang; these use timeouts and file-redirected output):
 | `server-env.sh` | create production `.env` with random passwords generated on the server |
 | `server-up.sh` | `docker compose up -d` (never `down -v`) |
 | `server-verify.sh` | containers, HTTPS endpoints, certificate, memory |
-| `server-load.sh` | run `etl/upload_to_wikibase.py` on the server (`bootstrap`, `import`, `extend`, `images`, `covers` or `status`) |
+| `server-load.sh` | run `etl/upload_to_wikibase.py` on the server (`bootstrap`, `import`, `extend`, `images`, `covers`, `status` or `wikidata`; `wikidata` needs `output/wikidata_items.csv` on the server) |
 | `server-count.sh` | SPARQL counts + idempotency re-run |
 | `server-check-item.sh` | print one item's statements |
 | `load-wiki-pages.sh` | load `config/sparql-examples.wiki` as `Project:SPARQL/examples` (the Query UI Examples dialog) |
@@ -305,7 +306,7 @@ Local scripts (run from `wikibase-deploy`, not copied to the server):
 | Script | Purpose |
 |---|---|
 | `new-local-env.ps1` | create `wikibase-suite\.env` for the local stack from `.env.example` with random passwords; never overwrites an existing file |
-| `local-load.sh`, `local-load.ps1` | load the Mute data into the local wiki (`bootstrap\|extend\|import\|images\|covers\|status\|pages\|all`, `--dry` to preview; in PowerShell `-Mode ...`, `-Dry`); local counterpart of `server-load.sh` + `load-wiki-pages.sh` |
+| `local-load.sh`, `local-load.ps1` | load the Mute data into the local wiki (`bootstrap\|extend\|import\|images\|covers\|status\|wikidata\|pages\|all`, `--dry` to preview; in PowerShell `-Mode ...`, `-Dry`); local counterpart of `server-load.sh` + `load-wiki-pages.sh` |
 | `sync-env.sh`, `sync-env.ps1` | operator sync of wiki content between local and production (`local-to-prod\|prod-to-local`, `--dry-run`; in PowerShell `-Direction LocalToProd\|ProdToLocal`, `-DryRun`); see "Syncing local <-> production" |
 | `wsl-bash.ps1` | helper for the two `.ps1` wrappers above: runs a script from this folder in WSL |
 | `push.ps1` | upload one file to the server by scp, with timeout (normalises `.sh` to LF) |

@@ -15,6 +15,9 @@
   (Q115859890, Q136720524, Q115486489), each with its Commons cover. New item for the catalogue: Corpus Mute (Q142959222).
 - Corrected on existing items: cover of Vol 1 No. 0, "published in" of No. 9 (was London), year in the description of No. 3.
 - `output/wikidata_items.csv` records the items. See `mute-er-model/README.md`, "Wikidata upload".
+- Corpus Mute links back: `Wikidata item` (P20) filled in on all 51 issues, local and production, with the new step
+  `upload_to_wikibase.py wikidata`. Compared before and after: nothing else changed. Production backup taken first:
+  `/var/backups/mute-wikibase/20261224-134408`.
 
 ### Cover images on Wikimedia Commons
 

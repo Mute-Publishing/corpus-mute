@@ -10,6 +10,7 @@
 #   bash scripts/local-load.sh images           # upload images/mute-covers/*.jpg + category pages (skips unchanged files)
 #   bash scripts/local-load.sh covers           # add the image statement (license + Commons category qualifiers)
 #   bash scripts/local-load.sh status           # set the QA status of existing issues to the value in the XML
+#   bash scripts/local-load.sh wikidata         # link every issue to its Wikidata item (output/wikidata_items.csv)
 #   bash scripts/local-load.sh pages            # Project:SPARQL/examples, Module:MuteIssues, Main Page
 #   bash scripts/local-load.sh import --dry     # print only
 #
@@ -30,9 +31,9 @@ mode=all
 dry=false
 for arg in "$@"; do
   case "$arg" in
-    bootstrap|extend|import|images|covers|status|pages|all) mode="$arg" ;;
+    bootstrap|extend|import|images|covers|status|wikidata|pages|all) mode="$arg" ;;
     --dry) dry=true ;;
-    *) fail "unknown argument '$arg' (use bootstrap|extend|import|images|covers|status|pages|all, --dry)" ;;
+    *) fail "unknown argument '$arg' (use bootstrap|extend|import|images|covers|status|wikidata|pages|all, --dry)" ;;
   esac
 done
 [ -f "$env_file" ] || fail "missing $env_file - create it first (README, 'Local')."
@@ -87,7 +88,7 @@ case "$mode" in
     # On a new wiki a dry run has no state file, and the later steps need one.
     if $dry && [ ! -f "$state" ]; then echo "[dry] stopping here: the other steps need the IDs from bootstrap"; exit 0; fi
     # Import before extend: this keeps the issue item IDs the same as on production (MI001 = Q4).
-    for step in import extend images covers; do upload "$step"; done
+    for step in import extend images covers wikidata; do upload "$step"; done
     $dry || load_pages
     ;;
   pages) if $dry; then echo "[dry] would load 3 wiki pages"; else load_pages; fi ;;

@@ -93,6 +93,8 @@ keep it in git, it prevents duplicates. Do not import the older `output/wikidata
 The ISSN is only on the magazine item. The login is the bot password described above. A run can be repeated: only missing
 values are added, and other values on Wikidata are left alone.
 
+`upload_to_wikibase.py wikidata` writes the links back to Corpus Mute (`Wikidata item`, P20) from `output/wikidata_items.csv`.
+
 ## What the ETL does
 
 - Parses issue strings into structured fields:

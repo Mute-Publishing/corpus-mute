@@ -15,6 +15,8 @@ Two-step pattern (same idea as the ClimateKG authors uploader):
               Mute local ID (looked up through the API search + claim check).
   status      Set the QA status of the existing issue items to the value in the
               XML (and refresh the description of that property). Idempotent.
+  wikidata    Add the "Wikidata item" link to every issue, from
+              output/wikidata_items.csv (upload_to_wikidata.py). Idempotent.
   reconcile   Compare the IDs in bootstrap.<target>.json with the wiki, for use
               after the wiki was reset or its content replaced. IDs the wiki does
               not have are removed from the file (a .bak.json copy is kept), so
@@ -51,11 +53,13 @@ Usage
   python mute-er-model/etl/upload_to_wikibase.py images
   python mute-er-model/etl/upload_to_wikibase.py covers
   python mute-er-model/etl/upload_to_wikibase.py status
+  python mute-er-model/etl/upload_to_wikibase.py wikidata
   python mute-er-model/etl/upload_to_wikibase.py reconcile
 """
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import http.cookiejar
 import json
@@ -74,6 +78,7 @@ COVERS_DIR = Path(os.getenv("COVERS_DIR", str(ROOT.parent / "images" / "mute-cov
 XML_PATH = ROOT / "xml" / "mute-issues.xml"
 TARGET = os.getenv("WB_TARGET", "local")
 STATE_PATH = ROOT / "output" / f"bootstrap.{TARGET}.json"
+WIKIDATA_ITEMS_PATH = ROOT / "output" / "wikidata_items.csv"
 LOG_PATH = ROOT / "output" / f"upload_log.{TARGET}.json"
 
 DEFAULT_API = {
@@ -699,8 +704,42 @@ def do_status(api: Api) -> None:
         sys.exit(1)
 
 
+def do_wikidata(api: Api) -> None:
+    P = json.loads(STATE_PATH.read_text(encoding="utf-8"))["properties"]
+    pid = P["wikidata_item"]
+    with open(WIKIDATA_ITEMS_PATH, newline="", encoding="utf-8") as f:
+        wikidata = {r["local_id"]: r["wikidata_qid"] for r in csv.DictReader(f)}
+    issues = parse_issues()[OFFSET:][:LIMIT or None]
+    qids = existing_ids(api, P["local_id"])
+
+    added = skipped = errors = 0
+    for n, d in enumerate(issues, 1):
+        qid, wd = qids.get(d["local_id"]), wikidata.get(d["local_id"])
+        if not qid or not wd:
+            print(f"[{n}] {d['local_id']} has no {'item on this wiki' if not qid else 'Wikidata item in the list'}")
+            errors += 1
+            continue
+        url = f"http://www.wikidata.org/entity/{wd}"
+        have = api.call({"action": "wbgetclaims", "entity": qid, "property": pid}).get("claims") or {}
+        values = [c["mainsnak"]["datavalue"]["value"] for c in have.get(pid, [])]
+        if values == [url]:
+            skipped += 1
+            continue
+        if values:
+            print(f"[{n}] {d['local_id']} {qid} already links to {', '.join(values)}, expected {url} - fix by hand")
+            errors += 1
+            continue
+        if not DRY_RUN:
+            _add_claim(api, qid, claim(pid, "url", url))
+        print(f"[{n}] {'[dry] ' if DRY_RUN else ''}{d['local_id']} {qid} -> {url}")
+        added += 1
+    print(f"\nAdded {added}  already set {skipped}  errors {errors}")
+    if errors:
+        sys.exit(1)
+
+
 def main() -> int:
-    steps = ("bootstrap", "extend", "import", "images", "covers", "status", "reconcile")
+    steps = ("bootstrap", "extend", "import", "images", "covers", "status", "wikidata", "reconcile")
     if len(sys.argv) != 2 or sys.argv[1] not in steps:
         print(__doc__)
         return 2
@@ -710,7 +749,8 @@ def main() -> int:
             sys.exit("WB_PASSWORD is not set (set it in your shell; never paste it into chat).")
         api.login(USER, PASSWORD)
     {"bootstrap": bootstrap, "extend": extend, "import": do_import,
-     "images": do_images, "covers": do_covers, "status": do_status, "reconcile": reconcile}[sys.argv[1]](api)
+     "images": do_images, "covers": do_covers, "status": do_status, "wikidata": do_wikidata,
+     "reconcile": reconcile}[sys.argv[1]](api)
     return 0
 
 
