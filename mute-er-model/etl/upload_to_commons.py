@@ -10,9 +10,9 @@ Without --upload it only prints what it would do. With --upload it logs in with 
 Manager (generic credential "corpus-mute-commons", user name "Mrchristian@<bot name>"). Without that entry,
 or on another system, the script asks for it at a hidden prompt. It never writes the password anywhere.
 
-Each file also gets its English caption (structured data). A file already on Commons with the same content
-is not uploaded again, only a missing caption is added, so a run can be repeated. A different caption
-already on Commons is reported and left alone. Any warning from
+Each file also gets its English caption and structured data statements (licence, creators, date, ...). A file
+already on Commons with the same content is not uploaded again, only what is missing is added, so a run can
+be repeated. A different caption or statement already on Commons is reported and left alone. Any warning from
 Commons (name taken, duplicate content, ...) stops the run; nothing is ever overwritten.
 
 Standard library only.
@@ -74,7 +74,9 @@ class Commons:
         return data
 
     def get(self, **params) -> dict:
-        query = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
+        # The unique requestid stops Commons from answering with an old cached response.
+        query = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2",
+                                        "requestid": uuid.uuid4().hex})
         return self._send(urllib.request.Request(f"{API}?{query}"))
 
     def post(self, chunk: bytes | None = None, **params) -> dict:
@@ -124,6 +126,17 @@ class Commons:
                   summary="English caption", **{"assert": "user"})
         if self.caption(pageid) != text:
             raise UploadError(f"caption of M{pageid} could not be verified, check it on Commons")
+
+    def statements(self, pageid: int) -> dict[str, list[dict]]:
+        entity = self.get(action="wbgetentities", ids=f"M{pageid}", props="claims")["entities"][f"M{pageid}"]
+        return entity.get("statements") or {}
+
+    def add_statements(self, pageid: int, claims: list[dict]) -> None:
+        self.post(action="wbeditentity", id=f"M{pageid}", data=json.dumps({"claims": claims}), token=self.token,
+                  summary="Structured data: licence, creators, date, depicts", **{"assert": "user"})
+        missing, other = compare_statements(claims, self.statements(pageid))
+        if missing or other:
+            raise UploadError(f"structured data of M{pageid} could not be verified, check it on Commons")
 
     def upload(self, path: Path, name: str, text: str, comment: str) -> None:
         size = path.stat().st_size
@@ -187,6 +200,27 @@ def credentials() -> tuple[str, str]:
     return f"{ACCOUNT}@{bot.split('@')[-1]}", getpass.getpass("Bot password (hidden): ").strip()
 
 
+def statement_key(claim: dict) -> tuple:
+    """What a statement says, without ids and hashes, for comparing."""
+    def value(snak: dict):
+        v = snak.get("datavalue", {}).get("value")
+        return (v.get("id") or (v.get("time"), v.get("precision"))) if isinstance(v, dict) else v
+    qualifiers = [(p, value(s)) for p, snaks in (claim.get("qualifiers") or {}).items() for s in snaks]
+    return claim["mainsnak"]["snaktype"], value(claim["mainsnak"]), tuple(sorted(qualifiers, key=repr))
+
+
+def compare_statements(planned: list[dict], current: dict[str, list[dict]]) -> tuple[list[dict], list[str]]:
+    """(statements to add, properties that already have other values on Commons)."""
+    missing, other = [], []
+    for claim in planned:
+        prop = claim["mainsnak"]["property"]
+        if not current.get(prop):
+            missing.append(claim)
+        elif statement_key(claim) not in [statement_key(c) for c in current[prop]] and prop not in other:
+            other.append(prop)
+    return missing, other
+
+
 def sha1_of(path: Path) -> str:
     h = hashlib.sha1()
     with open(path, "rb") as f:
@@ -221,6 +255,10 @@ def select_rows(only: str) -> list[dict]:
     return rows
 
 
+def properties(claims: list[dict]) -> str:
+    return ", ".join(dict.fromkeys(c["mainsnak"]["property"] for c in claims))
+
+
 def run(only: str, do_upload: bool) -> None:
     rows = select_rows(only)
     site = Commons()
@@ -236,7 +274,8 @@ def run(only: str, do_upload: bool) -> None:
             raise UploadError(f"File:{name} exists on Commons with other content")
         if info is None and not do_upload:
             print(f"  [dry run] would upload with comment: {r['upload_comment']}")
-            print(f"  [dry run] would add caption: {r['caption']}\n")
+            print(f"  [dry run] would add caption: {r['caption']}")
+            print(f"  [dry run] would add structured data: {properties(json.loads(r['structured_data']))}\n")
             print(r["wikitext"])
             continue
         if info is None:
@@ -261,6 +300,16 @@ def run(only: str, do_upload: bool) -> None:
             print(f"  caption added: {r['caption']}")
         else:
             print(f"  [dry run] would add caption: {r['caption']}")
+        missing, other = compare_statements(json.loads(r["structured_data"]), site.statements(info["pageid"]))
+        if other:
+            print(f"  NOTE: other structured data on Commons, left alone: {', '.join(other)}")
+        if missing and do_upload:
+            site.add_statements(info["pageid"], missing)
+            print(f"  structured data added: {properties(missing)}")
+        elif missing:
+            print(f"  [dry run] would add structured data: {properties(missing)}")
+        elif not other:
+            print("  structured data already set")
         print(f"  page:      {info['descriptionurl']}")
         print(f"  thumbnail: {thumbnail_status(info['thumburl']) if info.get('thumburl') else 'none offered'}")
 
@@ -268,7 +317,7 @@ def run(only: str, do_upload: bool) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", required=True, metavar="MI002,MI042", help="issue ids to upload, comma separated")
-    ap.add_argument("--upload", action="store_true", help="really upload and add captions (default: dry run)")
+    ap.add_argument("--upload", action="store_true", help="really upload and add captions and structured data (default: dry run)")
     args = ap.parse_args()
     try:
         run(args.only, args.upload)

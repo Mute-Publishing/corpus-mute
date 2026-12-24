@@ -14,6 +14,7 @@ Columns of output/commons_upload.csv
   wikitext          full file description page (Information template, licence, categories)
   caption           English caption (structured data, plain text): the description plus the issue ISSN token
                     (P9 in the Corpus Mute wiki)
+  structured_data   JSON list of Wikibase statements for the file: licence, copyright status, creators, date, depicts
   upload_comment    edit summary for the upload
   corpus_item       Q id of the issue in the Corpus Mute wiki (used in the source line)
   warnings          problems found by the checks, "|" separated (empty = none)
@@ -62,10 +63,12 @@ FIRST_ISSUE_QID = 4
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 CAPTION_MAX = 250
+# Wikidata items used in the structured data.
+CC_BY_SA_4, COPYRIGHTED, MUTE_MAGAZINE = "Q18199165", "Q50423863", "Q6943763"
 NAME_TAKEN = "file name already exists on Commons"
 BAD_NAME_CHARS = re.compile(r'[#<>\[\]|{}:/\\?*"]')
 FIELDS = ["local_id", "local_file", "commons_file_name", "size_bytes", "megapixels", "sha1",
-          "wikitext", "caption", "upload_comment", "corpus_item", "warnings"]
+          "wikitext", "caption", "structured_data", "upload_comment", "corpus_item", "warnings"]
 
 
 def pretty_date(iso: str) -> str:
@@ -94,6 +97,41 @@ def build_description(row: dict, issue: dict) -> str:
 def build_caption(row: dict, issue: dict) -> str:
     """The description without wiki markup, followed by the issue ISSN token."""
     return f"{build_description(row, issue).replace(chr(39) * 2, '')} {issue['issn_issue_token'].strip()}"
+
+
+def snak(prop: str, kind: str, value) -> dict:
+    return {"snaktype": "value", "property": prop, "datavalue": {"type": kind, "value": value}}
+
+
+def statement(mainsnak: dict, qualifiers: list[dict] | None = None) -> dict:
+    out = {"type": "statement", "rank": "normal", "mainsnak": mainsnak}
+    if qualifiers:
+        out["qualifiers"] = {q["property"]: [q] for q in qualifiers}
+    return out
+
+
+def build_structured_data(row: dict) -> list[dict]:
+    """Licence, copyright status, creators, date and depicts, modelled as on other Commons files."""
+    def item(prop: str, qid: str) -> dict:
+        return snak(prop, "wikibase-entityid", {"entity-type": "item", "id": qid})
+
+    creators = []
+    for name, url in zip(row["author"].split("|"), row["author_urls"].split("|")):
+        m = re.match(r"https://commons\.wikimedia\.org/wiki/User:(.+)$", url)
+        if m:  # a Commons user without a Wikidata item: "unknown value" plus name, account and page
+            creators.append(statement({"snaktype": "somevalue", "property": "P170"}, [
+                snak("P2093", "string", name), snak("P4174", "string", urllib.parse.unquote(m[1])),
+                snak("P2699", "string", url)]))
+        elif name == "Mute magazine":
+            creators.append(statement(item("P170", MUTE_MAGAZINE)))
+        else:
+            raise ValueError(f"no structured data rule for author {name!r}")
+    year, month = (row["date"].split("-") + ["00"])[:2]
+    date = {"time": f"+{year}-{month}-00T00:00:00Z", "timezone": 0, "before": 0, "after": 0,
+            "precision": 9 if month == "00" else 10,  # 9 = year, 10 = month
+            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"}
+    return [statement(item("P275", CC_BY_SA_4)), statement(item("P6216", COPYRIGHTED)), *creators,
+            statement(snak("P571", "time", date)), statement(item("P180", MUTE_MAGAZINE))]
 
 
 def build_wikitext(row: dict, issue: dict, qid: str) -> str:
@@ -234,6 +272,7 @@ def main() -> int:
             "sha1": c["sha1"],
             "wikitext": build_wikitext(c, issue, qid),
             "caption": build_caption(c, issue),
+            "structured_data": json.dumps(build_structured_data(c), separators=(",", ":")),
             "upload_comment": f"Cover of Mute magazine, {what}, CC BY-SA 4.0",
             "corpus_item": qid,
             "warnings": "|".join(warnings[lid]),

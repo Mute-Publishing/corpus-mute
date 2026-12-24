@@ -45,18 +45,29 @@ Excel (Excel turns ISBNs into `9.78096E+12` and drops leading zeros of `issue_id
 python mute-er-model\etl\make_commons_upload.py --check    # -> output/commons_upload.csv; --check adds read-only Commons queries
 python mute-er-model\etl\make_commons_upload.py --show MI004   # print one description page
 python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045            # dry run
-python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045 --upload   # upload and add captions
+python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045 --upload   # upload, add captions and structured data
 ```
 
 `output/commons_upload.csv` has, per cover: the local file, `commons_file_name`, size, sha1, the full `wikitext`
 (`{{Information}}`, `{{self|cc-by-sa-4.0|attribution=Mrchristian, Mute magazine}}`, categories `Mute (magazine) covers` and
-`Mute (magazine)`; `Category:CC-BY-SA-4.0` comes from the licence template), the English `caption` (the
-description as plain text plus the issue ISSN token, P9), the upload comment and a `warnings` column.
+`Mute (magazine)`; `Category:CC-BY-SA-4.0` comes from the licence template), the English `caption` (the description as plain
+text plus the issue ISSN token, P9), the `structured_data` statements, the upload comment and a `warnings` column.
+
+| Structured data on Commons | Value |
+|---|---|
+| `P275` copyright license | CC BY-SA 4.0 (`Q18199165`) |
+| `P6216` copyright status | copyrighted (`Q50423863`) |
+| `P170` creator | Mrchristian (name, Wikimedia username, URL as qualifiers); Mute Magazine (`Q6943763`) |
+| `P571` inception | issue date, month precision |
+| `P180` depicts | Mute Magazine (`Q6943763`) |
+
 Uploads run as `Mrchristian`, the copyright holder, with a bot password from
 [Special:BotPasswords](https://commons.wikimedia.org/wiki/Special:BotPasswords) (grants "Edit existing pages",
 "Create, edit, and move pages" and "Upload new files"). Store it once in Windows Credential Manager as a generic credential:
-address `corpus-mute-commons`, user name `Mrchristian@<bot name>`. Without it the script asks for the password. Files already on Commons are not uploaded again and only get a missing caption; any Commons warning
-stops the run.
+address `corpus-mute-commons`, user name `Mrchristian@<bot name>`. Without it the script asks for the password.
+
+A run can be repeated: files already on Commons are not uploaded again and only get a missing caption or missing statements,
+other values already there are left alone, and any Commons warning stops the run. All 51 covers were uploaded on 2026-12-24.
 
 ## What the ETL does
 
