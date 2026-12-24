@@ -12,15 +12,18 @@ Inputs
 Columns of output/commons_upload.csv
   local_id, local_file, commons_file_name, size_bytes, megapixels, sha1,
   wikitext          full file description page (Information template, licence, categories)
+  caption           English caption (structured data, plain text): the description plus the issue ISSN token
+                    (P9 in the Corpus Mute wiki)
   upload_comment    edit summary for the upload
   corpus_item       Q id of the issue in the Corpus Mute wiki (used in the source line)
   warnings          problems found by the checks, "|" separated (empty = none)
 
 Checks (always local; "--check" adds read-only requests to the Commons API)
   - file name has no characters Commons rejects, is unique, and is not too long
+  - the issue has an ISSN token and the caption fits the 250 characters Commons allows
   - file exists on disk and its size/sha1 match cover_images.csv
-  - with --check: the file name is not taken on Commons, the same bytes (sha1) are not on Commons yet,
-    and the categories and the author user page exist
+  - with --check: the file name is not taken on Commons, the same bytes (sha1) are not on Commons yet
+    (a cover uploaded earlier, same name and bytes, is fine), and the categories and the author user page exist
 
 Standard library only.
 
@@ -58,9 +61,11 @@ FIRST_ISSUE_QID = 4
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
+CAPTION_MAX = 250
+NAME_TAKEN = "file name already exists on Commons"
 BAD_NAME_CHARS = re.compile(r'[#<>\[\]|{}:/\\?*"]')
 FIELDS = ["local_id", "local_file", "commons_file_name", "size_bytes", "megapixels", "sha1",
-          "wikitext", "upload_comment", "corpus_item", "warnings"]
+          "wikitext", "caption", "upload_comment", "corpus_item", "warnings"]
 
 
 def pretty_date(iso: str) -> str:
@@ -80,12 +85,20 @@ def author_wikitext(names: list[str], urls: list[str]) -> str:
     return ", ".join(out)
 
 
+def build_description(row: dict, issue: dict) -> str:
+    title = issue["issue_title"].strip()
+    what = f'Vol {issue["volume"]}, No. {issue["number"]}' + (f', "{title}"' if title else "")
+    return f"Cover of ''Mute'' magazine, {what} ({pretty_date(row['date'])})."
+
+
+def build_caption(row: dict, issue: dict) -> str:
+    """The description without wiki markup, followed by the issue ISSN token."""
+    return f"{build_description(row, issue).replace(chr(39) * 2, '')} {issue['issn_issue_token'].strip()}"
+
+
 def build_wikitext(row: dict, issue: dict, qid: str) -> str:
-    volume, number, title = issue["volume"], issue["number"], issue["issue_title"].strip()
     names, urls = row["author"].split("|"), row["author_urls"].split("|")
-    when = pretty_date(row["date"])
-    what = f'Vol {volume}, No. {number}' + (f', "{title}"' if title else "")
-    description = f"Cover of ''Mute'' magazine, {what} ({when})."
+    description = build_description(row, issue)
     credit = ", ".join(names)  # attribution string required by the licence
     categories = [c for c in row["commons_categories"].split("|") if c != "CC-BY-SA-4.0"]
     # Category:CC-BY-SA-4.0 is added by the licence template, so it is not repeated.
@@ -124,10 +137,15 @@ def commons_checks(rows: list[dict], warnings: dict[str, list[str]]) -> None:
         data = api_get({"action": "query", "titles": "|".join(keys[i:i + 40])})
         for page in data["query"]["pages"]:
             if not page.get("missing") and not page.get("invalid"):
-                warnings[titles[page["title"]]].append("file name already exists on Commons")
+                warnings[titles[page["title"]]].append(NAME_TAKEN)
     for r in rows:
         data = api_get({"action": "query", "list": "allimages", "aisha1": r["sha1"], "ailimit": "5"})
         found = [img["title"] for img in data["query"]["allimages"]]
+        own = f"File:{r['commons_file_name']}"
+        if own in found:  # same name and same content: this cover has been uploaded
+            found.remove(own)
+            warnings[r["local_id"]].remove(NAME_TAKEN)
+            print(f"{r['local_id']} is already uploaded")
         if found:
             warnings[r["local_id"]].append("same file content already on Commons: " + ", ".join(found))
         time.sleep(0.3)
@@ -171,6 +189,10 @@ def main() -> int:
             warnings[lid].append("local file size differs from cover_images.csv")
         if c["license"] != "CC-BY-SA-4.0":
             warnings[lid].append("licence is not CC-BY-SA-4.0")
+        if not issues[lid]["issn_issue_token"].strip():
+            warnings[lid].append("no ISSN token for the caption")
+        if len(build_caption(c, issues[lid])) > CAPTION_MAX:
+            warnings[lid].append(f"caption longer than {CAPTION_MAX} characters")
         if not c["author"]:
             warnings[lid].append("no author")
 
@@ -180,6 +202,7 @@ def main() -> int:
             print(f"unknown {args.show}")
             return 2
         qid = f"Q{FIRST_ISSUE_QID + int(args.show[2:]) - 1}"
+        print(f"Caption (en): {build_caption(c, issues[args.show])}\n")
         print(build_wikitext(c, issues[args.show], qid))
         return 0
 
@@ -210,6 +233,7 @@ def main() -> int:
             "megapixels": f"{int(c['width']) * int(c['height']) / 1e6:.1f}",
             "sha1": c["sha1"],
             "wikitext": build_wikitext(c, issue, qid),
+            "caption": build_caption(c, issue),
             "upload_comment": f"Cover of Mute magazine, {what}, CC BY-SA 4.0",
             "corpus_item": qid,
             "warnings": "|".join(warnings[lid]),

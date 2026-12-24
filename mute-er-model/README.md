@@ -50,10 +50,12 @@ python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045 --upload 
 
 `output/commons_upload.csv` has, per cover: the local file, `commons_file_name`, size, sha1, the full `wikitext`
 (`{{Information}}`, `{{self|cc-by-sa-4.0|attribution=Mrchristian, Mute magazine}}`, categories `Mute (magazine) covers` and
-`Mute (magazine)`; `Category:CC-BY-SA-4.0` comes from the licence template), the upload comment and a `warnings` column.
+`Mute (magazine)`; `Category:CC-BY-SA-4.0` comes from the licence template), the English `caption` (the
+description as plain text plus the issue ISSN token, P9), the upload comment and a `warnings` column.
 Uploads run as `Mrchristian`, the copyright holder, with a bot password from
 [Special:BotPasswords](https://commons.wikimedia.org/wiki/Special:BotPasswords) (grants "Create, edit, and move pages" and
-"Upload new files"). Files already on Commons are skipped, and any Commons warning stops the run.
+"Upload new files"). Files already on Commons are not uploaded again and only get a missing caption; any Commons warning
+stops the run.
 
 ## What the ETL does
 

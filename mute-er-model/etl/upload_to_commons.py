@@ -8,7 +8,9 @@ Without --upload it only prints what it would do. With --upload it asks for a bo
 (https://commons.wikimedia.org/wiki/Special:BotPasswords, grants "Create, edit, and move pages" and
 "Upload new files"). The password is typed at a hidden prompt and never stored.
 
-A file already on Commons with the same content is skipped, so a run can be repeated. Any warning from
+Each file also gets its English caption (structured data). A file already on Commons with the same content
+is not uploaded again, only a missing caption is added, so a run can be repeated. A different caption
+already on Commons is reported and left alone. Any warning from
 Commons (name taken, duplicate content, ...) stops the run; nothing is ever overwritten.
 
 Standard library only.
@@ -98,12 +100,23 @@ class Commons:
         self.token = query["tokens"]["csrftoken"]
 
     def file_info(self, name: str) -> dict | None:
-        """Image info of a file on Commons, or None if there is no such page."""
+        """Image info (plus the page id) of a file on Commons, or None if there is no such page."""
         page = self.get(action="query", titles=f"File:{name}", prop="imageinfo",
                         iiprop="sha1|size|url", iiurlwidth=THUMB_WIDTH)["query"]["pages"][0]
         if page.get("missing"):
             return None
-        return page.get("imageinfo", [{}])[0]
+        return {**page.get("imageinfo", [{}])[0], "pageid": page["pageid"]}
+
+    def caption(self, pageid: int) -> str | None:
+        entity = self.get(action="wbgetentities", ids=f"M{pageid}", props="labels")["entities"][f"M{pageid}"]
+        # Without labels the API returns an empty list instead of an object.
+        return (entity.get("labels") or {}).get("en", {}).get("value")
+
+    def set_caption(self, pageid: int, text: str) -> None:
+        self.post(action="wbsetlabel", id=f"M{pageid}", language="en", value=text, token=self.token,
+                  summary="English caption", **{"assert": "user"})
+        if self.caption(pageid) != text:
+            raise UploadError(f"caption of M{pageid} could not be verified, check it on Commons")
 
     def upload(self, path: Path, name: str, text: str, comment: str) -> None:
         size = path.stat().st_size
@@ -174,7 +187,8 @@ def run(only: str, do_upload: bool) -> None:
         if info is not None and info.get("sha1") != r["sha1"]:
             raise UploadError(f"File:{name} exists on Commons with other content")
         if info is None and not do_upload:
-            print(f"  [dry run] would upload with comment: {r['upload_comment']}\n")
+            print(f"  [dry run] would upload with comment: {r['upload_comment']}")
+            print(f"  [dry run] would add caption: {r['caption']}\n")
             print(r["wikitext"])
             continue
         if info is None:
@@ -188,7 +202,17 @@ def run(only: str, do_upload: bool) -> None:
                 raise UploadError(f"File:{name} was published but could not be verified, check it on Commons")
             print("  uploaded, content verified")
         else:
-            print("  already on Commons, skipped")
+            print("  already on Commons, not uploaded again")
+        current = site.caption(info["pageid"])
+        if current == r["caption"]:
+            print(f"  caption already set: {current}")
+        elif current:
+            print(f"  NOTE: other caption on Commons, left alone: {current}")
+        elif do_upload:
+            site.set_caption(info["pageid"], r["caption"])
+            print(f"  caption added: {r['caption']}")
+        else:
+            print(f"  [dry run] would add caption: {r['caption']}")
         print(f"  page:      {info['descriptionurl']}")
         print(f"  thumbnail: {thumbnail_status(info['thumburl']) if info.get('thumburl') else 'none offered'}")
 
@@ -196,7 +220,7 @@ def run(only: str, do_upload: bool) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", required=True, metavar="MI002,MI042", help="issue ids to upload, comma separated")
-    ap.add_argument("--upload", action="store_true", help="really upload (default: dry run)")
+    ap.add_argument("--upload", action="store_true", help="really upload and add captions (default: dry run)")
     args = ap.parse_args()
     try:
         run(args.only, args.upload)

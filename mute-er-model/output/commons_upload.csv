@@ -1,4 +1,4 @@
-local_id,local_file,commons_file_name,size_bytes,megapixels,sha1,wikitext,upload_comment,corpus_item,warnings
+local_id,local_file,commons_file_name,size_bytes,megapixels,sha1,wikitext,caption,upload_comment,corpus_item,warnings
 MI001,"images/mute-covers/Mute Vol 1, No. 0 - Can Art Survive the 20th Century.jpg","Mute Vol 1, No. 0 - Can Art Survive the 20th Century.jpg",49673872,33.2,47c84f0e4644d37bfe512bffe10d9dd8690beb37,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 0, ""Can Art Survive the 20th Century?"" (November 1994).}}
@@ -14,7 +14,7 @@ MI001,"images/mute-covers/Mute Vol 1, No. 0 - Can Art Survive the 20th Century.j
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 0, CC BY-SA 4.0",Q4,
+","Cover of Mute magazine, Vol 1, No. 0, ""Can Art Survive the 20th Century?"" (November 1994). 1356-7748-01","Cover of Mute magazine, Vol 1, No. 0, CC BY-SA 4.0",Q4,
 MI002,"images/mute-covers/Mute Vol 1, No. 1 - Homo Ludens.jpg","Mute Vol 1, No. 1 - Homo Ludens.jpg",54448364,33.7,1bc412735874083d9eb950a7ab9c3c78d1893aac,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 1, ""Homo Ludens"" (May 1995).}}
@@ -30,7 +30,7 @@ MI002,"images/mute-covers/Mute Vol 1, No. 1 - Homo Ludens.jpg","Mute Vol 1, No. 
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 1, CC BY-SA 4.0",Q5,
+","Cover of Mute magazine, Vol 1, No. 1, ""Homo Ludens"" (May 1995). 1356-7748-02","Cover of Mute magazine, Vol 1, No. 1, CC BY-SA 4.0",Q5,
 MI003,"images/mute-covers/Mute Vol 1, No. 2 - The Chocolate Covered Highway.jpg","Mute Vol 1, No. 2 - The Chocolate Covered Highway.jpg",5956507,5.4,53741bfe3a8a8cd0aa6eb1e7fbe3cdb3e13a687d,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 2, ""The Chocolate Covered Highway"" (June 1995).}}
@@ -46,7 +46,7 @@ MI003,"images/mute-covers/Mute Vol 1, No. 2 - The Chocolate Covered Highway.jpg"
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 2, CC BY-SA 4.0",Q6,
+","Cover of Mute magazine, Vol 1, No. 2, ""The Chocolate Covered Highway"" (June 1995). 1356-7748-03","Cover of Mute magazine, Vol 1, No. 2, CC BY-SA 4.0",Q6,
 MI004,"images/mute-covers/Mute Vol 1, No. 3 - CODE.jpg","Mute Vol 1, No. 3 - CODE.jpg",8832794,5.5,b92e672f0fa715d5439a2adb528bf6537f0f0640,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 3, ""CODE"" (September 1995).}}
@@ -62,7 +62,7 @@ MI004,"images/mute-covers/Mute Vol 1, No. 3 - CODE.jpg","Mute Vol 1, No. 3 - COD
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 3, CC BY-SA 4.0",Q7,
+","Cover of Mute magazine, Vol 1, No. 3, ""CODE"" (September 1995). 1356-7748-04","Cover of Mute magazine, Vol 1, No. 3, CC BY-SA 4.0",Q7,
 MI005,"images/mute-covers/Mute Vol 1, No. 4 - Analogue City.jpg","Mute Vol 1, No. 4 - Analogue City.jpg",8312545,5.4,5c5d6f82f6ae52dfbc0a20b13a5cc54483614459,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 4, ""Analogue City"" (December 1995).}}
@@ -78,7 +78,7 @@ MI005,"images/mute-covers/Mute Vol 1, No. 4 - Analogue City.jpg","Mute Vol 1, No
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 4, CC BY-SA 4.0",Q8,
+","Cover of Mute magazine, Vol 1, No. 4, ""Analogue City"" (December 1995). 1356-7748-05","Cover of Mute magazine, Vol 1, No. 4, CC BY-SA 4.0",Q8,
 MI006,"images/mute-covers/Mute Vol 1, No. 5.jpg","Mute Vol 1, No. 5.jpg",51302781,32.7,12090cbd2cc39d113e798f69734ce375e921efc1,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 5 (June 1996).}}
@@ -94,7 +94,7 @@ MI006,"images/mute-covers/Mute Vol 1, No. 5.jpg","Mute Vol 1, No. 5.jpg",5130278
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 5, CC BY-SA 4.0",Q9,
+","Cover of Mute magazine, Vol 1, No. 5 (June 1996). 1356-7748-06","Cover of Mute magazine, Vol 1, No. 5, CC BY-SA 4.0",Q9,
 MI007,"images/mute-covers/Mute Vol 1, No. 6.jpg","Mute Vol 1, No. 6.jpg",51873527,32.2,04841dd70d2c5589902cdeeeee02c91e0aa72b1a,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 6 (September 1996).}}
@@ -110,7 +110,7 @@ MI007,"images/mute-covers/Mute Vol 1, No. 6.jpg","Mute Vol 1, No. 6.jpg",5187352
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 6, CC BY-SA 4.0",Q10,
+","Cover of Mute magazine, Vol 1, No. 6 (September 1996). 1356-7748-07","Cover of Mute magazine, Vol 1, No. 6, CC BY-SA 4.0",Q10,
 MI008,"images/mute-covers/Mute Vol 1, No. 7.jpg","Mute Vol 1, No. 7.jpg",6107590,5.1,63a741d9f5710c1e000085b528150566b1798f2a,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 7 (November 1996).}}
@@ -126,7 +126,7 @@ MI008,"images/mute-covers/Mute Vol 1, No. 7.jpg","Mute Vol 1, No. 7.jpg",6107590
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 7, CC BY-SA 4.0",Q11,
+","Cover of Mute magazine, Vol 1, No. 7 (November 1996). 1356-7748-08","Cover of Mute magazine, Vol 1, No. 7, CC BY-SA 4.0",Q11,
 MI009,"images/mute-covers/Mute Vol 1, No. 8 - Cyberfeminism.jpg","Mute Vol 1, No. 8 - Cyberfeminism.jpg",2682689,7.7,bb8ddb329f6a8f96e493772cacb689cc85897df5,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 8, ""Cyberfeminism"" (August 1997).}}
@@ -142,7 +142,7 @@ MI009,"images/mute-covers/Mute Vol 1, No. 8 - Cyberfeminism.jpg","Mute Vol 1, No
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 8, CC BY-SA 4.0",Q12,
+","Cover of Mute magazine, Vol 1, No. 8, ""Cyberfeminism"" (August 1997). 1356-7748-X8","Cover of Mute magazine, Vol 1, No. 8, CC BY-SA 4.0",Q12,
 MI010,"images/mute-covers/Mute Vol 1, No. 9.jpg","Mute Vol 1, No. 9.jpg",10920216,7.7,35cdac6d83481d48c5ddb363d6b4ab5a508e3ce3,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 9 (September 1997).}}
@@ -158,7 +158,7 @@ MI010,"images/mute-covers/Mute Vol 1, No. 9.jpg","Mute Vol 1, No. 9.jpg",1092021
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 9, CC BY-SA 4.0",Q13,
+","Cover of Mute magazine, Vol 1, No. 9 (September 1997). 1356-7748-09","Cover of Mute magazine, Vol 1, No. 9, CC BY-SA 4.0",Q13,
 MI011,"images/mute-covers/Mute Vol 1, No. 10 - Mongrel Culture.jpg","Mute Vol 1, No. 10 - Mongrel Culture.jpg",10557629,7.5,ed017c6da22c14f50a386b92642c8af92bf6a51e,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 10, ""Mongrel Culture"" (April 1998).}}
@@ -174,7 +174,7 @@ MI011,"images/mute-covers/Mute Vol 1, No. 10 - Mongrel Culture.jpg","Mute Vol 1,
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 10, CC BY-SA 4.0",Q14,
+","Cover of Mute magazine, Vol 1, No. 10, ""Mongrel Culture"" (April 1998). 1356-7748-10","Cover of Mute magazine, Vol 1, No. 10, CC BY-SA 4.0",Q14,
 MI012,"images/mute-covers/Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work.jpg","Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work.jpg",13532494,7.4,44fffabc1839f3cf175d062dc8960247d1af3481,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 11, ""Vote Now! Net. Sex, Net. Money, Net. Work"" (August 1998).}}
@@ -190,7 +190,7 @@ MI012,"images/mute-covers/Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, N
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 11, CC BY-SA 4.0",Q15,
+","Cover of Mute magazine, Vol 1, No. 11, ""Vote Now! Net. Sex, Net. Money, Net. Work"" (August 1998). 1356-7748-11","Cover of Mute magazine, Vol 1, No. 11, CC BY-SA 4.0",Q15,
 MI013,"images/mute-covers/Mute Vol 1, No. 12 - Bringing It All Back Home.jpg","Mute Vol 1, No. 12 - Bringing It All Back Home.jpg",18025820,7.6,22eaa6354a39ee08014aab226609d15820c08ea6,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 12, ""Bringing It All Back Home"" (January 1999).}}
@@ -206,7 +206,7 @@ MI013,"images/mute-covers/Mute Vol 1, No. 12 - Bringing It All Back Home.jpg","M
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 12, CC BY-SA 4.0",Q16,
+","Cover of Mute magazine, Vol 1, No. 12, ""Bringing It All Back Home"" (January 1999). 1356-7748-12","Cover of Mute magazine, Vol 1, No. 12, CC BY-SA 4.0",Q16,
 MI014,"images/mute-covers/Mute Vol 1, No. 13 - Next Five Minutes - Tactical Media.jpg","Mute Vol 1, No. 13 - Next Five Minutes - Tactical Media.jpg",18593291,7.4,78bcbdbaabdccacef1857ec7f3daf458264af403,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 13, ""Next Five Minutes: Tactical Media"" (June 1999).}}
@@ -222,7 +222,7 @@ MI014,"images/mute-covers/Mute Vol 1, No. 13 - Next Five Minutes - Tactical Medi
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 13, CC BY-SA 4.0",Q17,
+","Cover of Mute magazine, Vol 1, No. 13, ""Next Five Minutes: Tactical Media"" (June 1999). 1356-7748-13","Cover of Mute magazine, Vol 1, No. 13, CC BY-SA 4.0",Q17,
 MI015,"images/mute-covers/Mute Vol 1, No. 14 - Space - Intergalactic Overdrive.jpg","Mute Vol 1, No. 14 - Space - Intergalactic Overdrive.jpg",10182855,7.6,8d6891fb1853b3931ea07f2b6e315e39c6898548,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 14, ""Space: Intergalactic Overdrive"" (September 1999).}}
@@ -238,7 +238,7 @@ MI015,"images/mute-covers/Mute Vol 1, No. 14 - Space - Intergalactic Overdrive.j
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 14, CC BY-SA 4.0",Q18,
+","Cover of Mute magazine, Vol 1, No. 14, ""Space: Intergalactic Overdrive"" (September 1999). 1356-7748-14","Cover of Mute magazine, Vol 1, No. 14, CC BY-SA 4.0",Q18,
 MI016,"images/mute-covers/Mute Vol 1, No. 15 - Y2K Positive - Bring Your Own Media.jpg","Mute Vol 1, No. 15 - Y2K Positive - Bring Your Own Media.jpg",38525576,38.5,0bc9c1e819d8b3cf270e3c5e4d777fbb6728d053,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 15, ""Y2K Positive: Bring Your Own Media"" (January 2000).}}
@@ -254,7 +254,7 @@ MI016,"images/mute-covers/Mute Vol 1, No. 15 - Y2K Positive - Bring Your Own Med
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 15, CC BY-SA 4.0",Q19,
+","Cover of Mute magazine, Vol 1, No. 15, ""Y2K Positive: Bring Your Own Media"" (January 2000). 1356-7748-15","Cover of Mute magazine, Vol 1, No. 15, CC BY-SA 4.0",Q19,
 MI017,"images/mute-covers/Mute Vol 1, No. 16 - Art Wars.jpg","Mute Vol 1, No. 16 - Art Wars.jpg",16484709,7.5,2fba735884fa72b91290423fdf4a7225e2bcfb51,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 16, ""Art Wars"" (May 2000).}}
@@ -270,7 +270,7 @@ MI017,"images/mute-covers/Mute Vol 1, No. 16 - Art Wars.jpg","Mute Vol 1, No. 16
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 16, CC BY-SA 4.0",Q20,
+","Cover of Mute magazine, Vol 1, No. 16, ""Art Wars"" (May 2000). 1356-7748-16","Cover of Mute magazine, Vol 1, No. 16, CC BY-SA 4.0",Q20,
 MI018,"images/mute-covers/Mute Vol 1, No. 17 - Europe Undone.jpg","Mute Vol 1, No. 17 - Europe Undone.jpg",7355397,7.4,3304eaefc4ae400b908e91f9ad05573f934d4206,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 17, ""Europe Undone"" (June 2000).}}
@@ -286,7 +286,7 @@ MI018,"images/mute-covers/Mute Vol 1, No. 17 - Europe Undone.jpg","Mute Vol 1, N
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 17, CC BY-SA 4.0",Q21,
+","Cover of Mute magazine, Vol 1, No. 17, ""Europe Undone"" (June 2000). 1356-7748-17","Cover of Mute magazine, Vol 1, No. 17, CC BY-SA 4.0",Q21,
 MI019,"images/mute-covers/Mute Vol 1, No. 18 - I Am The Network.jpg","Mute Vol 1, No. 18 - I Am The Network.jpg",859058,7.7,251be6b844fd4cd261a9226bdc731983b60d2900,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 18, ""I Am The Network"" (November 2000).}}
@@ -302,7 +302,7 @@ MI019,"images/mute-covers/Mute Vol 1, No. 18 - I Am The Network.jpg","Mute Vol 1
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 18, CC BY-SA 4.0",Q22,
+","Cover of Mute magazine, Vol 1, No. 18, ""I Am The Network"" (November 2000). 1356-7748-18","Cover of Mute magazine, Vol 1, No. 18, CC BY-SA 4.0",Q22,
 MI020,"images/mute-covers/Mute Vol 1, No. 19 - Global Systems Meltdown.jpg","Mute Vol 1, No. 19 - Global Systems Meltdown.jpg",467002,7.7,6ad1db916e426c35cd959bd11273a90110f87f82,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 19, ""Global Systems Meltdown"" (April 2001).}}
@@ -318,7 +318,7 @@ MI020,"images/mute-covers/Mute Vol 1, No. 19 - Global Systems Meltdown.jpg","Mut
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 19, CC BY-SA 4.0",Q23,
+","Cover of Mute magazine, Vol 1, No. 19, ""Global Systems Meltdown"" (April 2001). 1356-7748-19","Cover of Mute magazine, Vol 1, No. 19, CC BY-SA 4.0",Q23,
 MI021,"images/mute-covers/Mute Vol 1, No. 20 - Digital Commons.jpg","Mute Vol 1, No. 20 - Digital Commons.jpg",26285548,102.1,635fe6e7d13b28eb9891ff805e7c702f8f82fb78,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 20, ""Digital Commons?"" (July 2001).}}
@@ -334,7 +334,7 @@ MI021,"images/mute-covers/Mute Vol 1, No. 20 - Digital Commons.jpg","Mute Vol 1,
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 20, CC BY-SA 4.0",Q24,
+","Cover of Mute magazine, Vol 1, No. 20, ""Digital Commons?"" (July 2001). 1356-7748-20","Cover of Mute magazine, Vol 1, No. 20, CC BY-SA 4.0",Q24,
 MI022,"images/mute-covers/Mute Vol 1, No. 21 - Total Paranoia.jpg","Mute Vol 1, No. 21 - Total Paranoia.jpg",40020653,159.1,246da9734f883e09b73891b04930cfde45d7e08e,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 21, ""Total Paranoia"" (September 2001).}}
@@ -350,7 +350,7 @@ MI022,"images/mute-covers/Mute Vol 1, No. 21 - Total Paranoia.jpg","Mute Vol 1, 
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 21, CC BY-SA 4.0",Q25,
+","Cover of Mute magazine, Vol 1, No. 21, ""Total Paranoia"" (September 2001). 1356-7748-21","Cover of Mute magazine, Vol 1, No. 21, CC BY-SA 4.0",Q25,
 MI023,"images/mute-covers/Mute Vol 1, No. 22 - The Art Issue.jpg","Mute Vol 1, No. 22 - The Art Issue.jpg",44040046,67.1,c4d53529f8ba71e40339532f6304f0e374a82011,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 22, ""The Art Issue"" (December 2001).}}
@@ -366,7 +366,7 @@ MI023,"images/mute-covers/Mute Vol 1, No. 22 - The Art Issue.jpg","Mute Vol 1, N
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 22, CC BY-SA 4.0",Q26,
+","Cover of Mute magazine, Vol 1, No. 22, ""The Art Issue"" (December 2001). 1356-7748-22","Cover of Mute magazine, Vol 1, No. 22, CC BY-SA 4.0",Q26,
 MI024,"images/mute-covers/Mute Vol 1, No. 23 - Info-War V.2.0.jpg","Mute Vol 1, No. 23 - Info-War V.2.0.jpg",4293715,4.6,08f417676a19a5e42b0b5d07a53ab234266a11d1,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 23, ""Info-War V.2.0"" (March 2002).}}
@@ -382,7 +382,7 @@ MI024,"images/mute-covers/Mute Vol 1, No. 23 - Info-War V.2.0.jpg","Mute Vol 1, 
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 23, CC BY-SA 4.0",Q27,
+","Cover of Mute magazine, Vol 1, No. 23, ""Info-War V.2.0"" (March 2002). 1356-7748-23","Cover of Mute magazine, Vol 1, No. 23, CC BY-SA 4.0",Q27,
 MI025,"images/mute-covers/Mute Vol 1, No. 24 - Beach or Border.jpg","Mute Vol 1, No. 24 - Beach or Border.jpg",40670936,32.2,d2e8cabaf5e62108dc53f799da31daf1f8d46562,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 24, ""Beach or Border?"" (May 2002).}}
@@ -398,7 +398,7 @@ MI025,"images/mute-covers/Mute Vol 1, No. 24 - Beach or Border.jpg","Mute Vol 1,
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 24, CC BY-SA 4.0",Q28,
+","Cover of Mute magazine, Vol 1, No. 24, ""Beach or Border?"" (May 2002). 1356-7748-24","Cover of Mute magazine, Vol 1, No. 24, CC BY-SA 4.0",Q28,
 MI026,"images/mute-covers/Mute Vol 1, No. 25 - (Winter-Spring 2003).jpg","Mute Vol 1, No. 25 - (Winter-Spring 2003).jpg",11626110,9.0,6f31f1062cd461f616e91b1714bf3678289e0a93,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 25, ""(Winter/Spring 2003)"" (November 2002).}}
@@ -414,7 +414,7 @@ MI026,"images/mute-covers/Mute Vol 1, No. 25 - (Winter-Spring 2003).jpg","Mute V
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 25, CC BY-SA 4.0",Q29,
+","Cover of Mute magazine, Vol 1, No. 25, ""(Winter/Spring 2003)"" (November 2002). 1356-7748-25","Cover of Mute magazine, Vol 1, No. 25, CC BY-SA 4.0",Q29,
 MI027,"images/mute-covers/Mute Vol 1, No. 26 - (Summer-Autumn 2003).jpg","Mute Vol 1, No. 26 - (Summer-Autumn 2003).jpg",37995778,72.3,f6386d49da3ce7828dd38e19fccc24c7bb680e9c,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 26, ""(Summer/Autumn 2003)"" (June 2003).}}
@@ -430,7 +430,7 @@ MI027,"images/mute-covers/Mute Vol 1, No. 26 - (Summer-Autumn 2003).jpg","Mute V
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 26, CC BY-SA 4.0",Q30,
+","Cover of Mute magazine, Vol 1, No. 26, ""(Summer/Autumn 2003)"" (June 2003). 1356-7748-26","Cover of Mute magazine, Vol 1, No. 26, CC BY-SA 4.0",Q30,
 MI028,"images/mute-covers/Mute Vol 1, No. 27 - (Winter-Spring 2004).jpg","Mute Vol 1, No. 27 - (Winter-Spring 2004).jpg",3927121,8.8,68fc1afa248aea5e4cc2b44e02860e31cb40ebeb,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 27, ""(Winter/Spring 2004)"" (November 2003).}}
@@ -446,7 +446,7 @@ MI028,"images/mute-covers/Mute Vol 1, No. 27 - (Winter-Spring 2004).jpg","Mute V
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 27, CC BY-SA 4.0",Q31,
+","Cover of Mute magazine, Vol 1, No. 27, ""(Winter/Spring 2004)"" (November 2003). 1356-7748-27","Cover of Mute magazine, Vol 1, No. 27, CC BY-SA 4.0",Q31,
 MI029,"images/mute-covers/Mute Vol 1, No. 28 - (Summer-Autumn 2004).jpg","Mute Vol 1, No. 28 - (Summer-Autumn 2004).jpg",7987243,8.8,a3e5427e3fa2c69f98d0d4afed8e96f06ef607e4,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 28, ""(Summer/Autumn 2004)"" (June 2004).}}
@@ -462,7 +462,7 @@ MI029,"images/mute-covers/Mute Vol 1, No. 28 - (Summer-Autumn 2004).jpg","Mute V
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 28, CC BY-SA 4.0",Q32,
+","Cover of Mute magazine, Vol 1, No. 28, ""(Summer/Autumn 2004)"" (June 2004). 1356-7748-28","Cover of Mute magazine, Vol 1, No. 28, CC BY-SA 4.0",Q32,
 MI030,"images/mute-covers/Mute Vol 1, No. 29 - The Precarious Issue.jpg","Mute Vol 1, No. 29 - The Precarious Issue.jpg",3754668,9.1,3ebed6d4c70b355e3857b916ed02b9f61104d4d2,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 1, No. 29, ""The Precarious Issue"" (February 2005).}}
@@ -478,7 +478,7 @@ MI030,"images/mute-covers/Mute Vol 1, No. 29 - The Precarious Issue.jpg","Mute V
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 1, No. 29, CC BY-SA 4.0",Q33,
+","Cover of Mute magazine, Vol 1, No. 29, ""The Precarious Issue"" (February 2005). 1356-7748-29","Cover of Mute magazine, Vol 1, No. 29, CC BY-SA 4.0",Q33,
 MI031,"images/mute-covers/Mute Vol 2, No. 0 - Precarious Reader.jpg","Mute Vol 2, No. 0 - Precarious Reader.jpg",1425314,5.0,f71eea4c82ddf5d9a6cd71bd08a0265aa313cbec,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 0, ""Precarious Reader"" (September 2005).}}
@@ -494,7 +494,7 @@ MI031,"images/mute-covers/Mute Vol 2, No. 0 - Precarious Reader.jpg","Mute Vol 2
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 0, CC BY-SA 4.0",Q34,
+","Cover of Mute magazine, Vol 2, No. 0, ""Precarious Reader"" (September 2005). 1356-7748-200","Cover of Mute magazine, Vol 2, No. 0, CC BY-SA 4.0",Q34,
 MI032,"images/mute-covers/Mute Vol 2, No. 1 - Underneath The Knowledge Commons.jpg","Mute Vol 2, No. 1 - Underneath The Knowledge Commons.jpg",4029957,5.0,a914f9ec38efab2f3ecac2973db65ea4d1a9b53a,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 1, ""Underneath The Knowledge Commons"" (December 2005).}}
@@ -510,7 +510,7 @@ MI032,"images/mute-covers/Mute Vol 2, No. 1 - Underneath The Knowledge Commons.j
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 1, CC BY-SA 4.0",Q35,
+","Cover of Mute magazine, Vol 2, No. 1, ""Underneath The Knowledge Commons"" (December 2005). 1356-7748-201","Cover of Mute magazine, Vol 2, No. 1, CC BY-SA 4.0",Q35,
 MI033,"images/mute-covers/Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism.jpg","Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism.jpg",9404571,5.0,48b96e86ee2e8ca56946486049076bd38305e12f,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 2, ""Dis-Integrating Multiculturalism"" (June 2006).}}
@@ -526,7 +526,7 @@ MI033,"images/mute-covers/Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism.j
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 2, CC BY-SA 4.0",Q36,
+","Cover of Mute magazine, Vol 2, No. 2, ""Dis-Integrating Multiculturalism"" (June 2006). 1356-7748-202","Cover of Mute magazine, Vol 2, No. 2, CC BY-SA 4.0",Q36,
 MI034,"images/mute-covers/Mute Vol 2, No. 3 - Naked Cities - Struggle in the Global Slums.jpg","Mute Vol 2, No. 3 - Naked Cities - Struggle in the Global Slums.jpg",1868529,5.1,ca6dad67d1717e8a6a68cc481ae12b093dad0ceb,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 3, ""Naked Cities: Struggle in the Global Slums"" (October 2006).}}
@@ -542,7 +542,7 @@ MI034,"images/mute-covers/Mute Vol 2, No. 3 - Naked Cities - Struggle in the Glo
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 3, CC BY-SA 4.0",Q37,
+","Cover of Mute magazine, Vol 2, No. 3, ""Naked Cities: Struggle in the Global Slums"" (October 2006). 1356-7748-203","Cover of Mute magazine, Vol 2, No. 3, CC BY-SA 4.0",Q37,
 MI035,"images/mute-covers/Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster.jpg","Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster.jpg",3926056,5.0,428e2817d1af47a983039fa16c48ce3e5114e3e6,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 4, ""Web 2.0 Man's Best Friendster"" (January 2007).}}
@@ -558,7 +558,7 @@ MI035,"images/mute-covers/Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster.jpg"
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 4, CC BY-SA 4.0",Q38,
+","Cover of Mute magazine, Vol 2, No. 4, ""Web 2.0 Man's Best Friendster"" (January 2007). 1356-7748-204","Cover of Mute magazine, Vol 2, No. 4, CC BY-SA 4.0",Q38,
 MI036,"images/mute-covers/Mute Vol 2, No. 5 - It's Not Easy being Green - The Climate Change Issue.jpg","Mute Vol 2, No. 5 - It's Not Easy being Green - The Climate Change Issue.jpg",2917788,7.5,358d950dd9a97254595399fcb82ce66771cef3da,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 5, ""It's Not Easy being Green: The Climate Change Issue"" (April 2007).}}
@@ -574,7 +574,7 @@ MI036,"images/mute-covers/Mute Vol 2, No. 5 - It's Not Easy being Green - The Cl
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 5, CC BY-SA 4.0",Q39,
+","Cover of Mute magazine, Vol 2, No. 5, ""It's Not Easy being Green: The Climate Change Issue"" (April 2007). 1356-7748-205","Cover of Mute magazine, Vol 2, No. 5, CC BY-SA 4.0",Q39,
 MI037,"images/mute-covers/Mute Vol 2, No. 6 - Living In A Bubble - Credit, Debt & Crisis.jpg","Mute Vol 2, No. 6 - Living In A Bubble - Credit, Debt & Crisis.jpg",5988965,5.0,51215ed92da1814f4a5a74c19e866dbebf6436c2,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 6, ""Living In A Bubble: Credit, Debt & Crisis"" (September 2007).}}
@@ -590,7 +590,7 @@ MI037,"images/mute-covers/Mute Vol 2, No. 6 - Living In A Bubble - Credit, Debt 
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 6, CC BY-SA 4.0",Q40,
+","Cover of Mute magazine, Vol 2, No. 6, ""Living In A Bubble: Credit, Debt & Crisis"" (September 2007). 1356-7748-206","Cover of Mute magazine, Vol 2, No. 6, CC BY-SA 4.0",Q40,
 MI038,"images/mute-covers/Mute Vol 2, No. 7 - Show Invisibles Migration-Data-Work.jpg","Mute Vol 2, No. 7 - Show Invisibles Migration-Data-Work.jpg",2346156,4.9,3741d8ef5ac22dd3cb41cd9dcd191d995602ecfb,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 7, ""Show Invisibles? Migration/Data/Work"" (January 2008).}}
@@ -606,7 +606,7 @@ MI038,"images/mute-covers/Mute Vol 2, No. 7 - Show Invisibles Migration-Data-Wor
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 7, CC BY-SA 4.0",Q41,
+","Cover of Mute magazine, Vol 2, No. 7, ""Show Invisibles? Migration/Data/Work"" (January 2008). 1356-7748-207","Cover of Mute magazine, Vol 2, No. 7, CC BY-SA 4.0",Q41,
 MI039,"images/mute-covers/Mute Vol 2, No. 8 - Zero Critical Content-No Added Aesthetics.jpg","Mute Vol 2, No. 8 - Zero Critical Content-No Added Aesthetics.jpg",3012362,5.1,b0f8291479a469dd5dd274d0650d5d0a59e46af5,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 8, ""Zero Critical Content/No Added Aesthetics"" (April 2008).}}
@@ -622,7 +622,7 @@ MI039,"images/mute-covers/Mute Vol 2, No. 8 - Zero Critical Content-No Added Aes
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 8, CC BY-SA 4.0",Q42,
+","Cover of Mute magazine, Vol 2, No. 8, ""Zero Critical Content/No Added Aesthetics"" (April 2008). 1356-7748-208","Cover of Mute magazine, Vol 2, No. 8, CC BY-SA 4.0",Q42,
 MI040,"images/mute-covers/Mute Vol 2, No. 9 - Your Five A Day.jpg","Mute Vol 2, No. 9 - Your Five A Day.jpg",10003725,318.7,39a1451b0fe20579f39576f02c34ab291b8fbcb0,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 9, ""Your Five A Day"" (July 2008).}}
@@ -638,7 +638,7 @@ MI040,"images/mute-covers/Mute Vol 2, No. 9 - Your Five A Day.jpg","Mute Vol 2, 
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 9, CC BY-SA 4.0",Q43,
+","Cover of Mute magazine, Vol 2, No. 9, ""Your Five A Day"" (July 2008). 1356-7748-209","Cover of Mute magazine, Vol 2, No. 9, CC BY-SA 4.0",Q43,
 MI041,"images/mute-covers/Mute Vol 2, No. 10 - We Don't Need Another Hero.jpg","Mute Vol 2, No. 10 - We Don't Need Another Hero.jpg",12333611,7.5,5656a4bff3ad117f933bc3ef66bc745061b16593,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 10, ""We Don't Need Another Hero"" (October 2008).}}
@@ -654,7 +654,7 @@ MI041,"images/mute-covers/Mute Vol 2, No. 10 - We Don't Need Another Hero.jpg","
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 10, CC BY-SA 4.0",Q44,
+","Cover of Mute magazine, Vol 2, No. 10, ""We Don't Need Another Hero"" (October 2008). 1356-7748-210","Cover of Mute magazine, Vol 2, No. 10, CC BY-SA 4.0",Q44,
 MI042,"images/mute-covers/Mute Vol 2, No. 11 - Exhuming The Human.jpg","Mute Vol 2, No. 11 - Exhuming The Human.jpg",5341165,3.4,192e39fb6e23380ad6a354644f644152f068ec0d,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 11, ""Exhuming The Human"" (March 2009).}}
@@ -670,7 +670,7 @@ MI042,"images/mute-covers/Mute Vol 2, No. 11 - Exhuming The Human.jpg","Mute Vol
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 11, CC BY-SA 4.0",Q45,
+","Cover of Mute magazine, Vol 2, No. 11, ""Exhuming The Human"" (March 2009). 1356-7748-211","Cover of Mute magazine, Vol 2, No. 11, CC BY-SA 4.0",Q45,
 MI043,"images/mute-covers/Mute Vol 2, No. 12 - The Creative City in Ruins.jpg","Mute Vol 2, No. 12 - The Creative City in Ruins.jpg",3337317,4.9,ca8bce8ef1613a05394d55c1163f410e2d709e45,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 12, ""The Creative City in Ruins"" (June 2009).}}
@@ -686,7 +686,7 @@ MI043,"images/mute-covers/Mute Vol 2, No. 12 - The Creative City in Ruins.jpg","
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 12, CC BY-SA 4.0",Q46,
+","Cover of Mute magazine, Vol 2, No. 12, ""The Creative City in Ruins"" (June 2009). 1356-7748-212","Cover of Mute magazine, Vol 2, No. 12, CC BY-SA 4.0",Q46,
 MI044,"images/mute-covers/Mute Vol 2, No. 13 - Out of Time.jpg","Mute Vol 2, No. 13 - Out of Time.jpg",3986147,5.0,335c497414dcf8dddec1b0090bd98e30009e5ff0,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 13, ""Out of Time"" (September 2009).}}
@@ -702,7 +702,7 @@ MI044,"images/mute-covers/Mute Vol 2, No. 13 - Out of Time.jpg","Mute Vol 2, No.
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 13, CC BY-SA 4.0",Q47,
+","Cover of Mute magazine, Vol 2, No. 13, ""Out of Time"" (September 2009). 1356-7748-213","Cover of Mute magazine, Vol 2, No. 13, CC BY-SA 4.0",Q47,
 MI045,"images/mute-covers/Mute Vol 2, No. 14 - Disorder-Colony-Collapse.jpg","Mute Vol 2, No. 14 - Disorder-Colony-Collapse.jpg",5210924,319.7,54a24e1bcdef74ed243615a59e5ebbfaa42da4a0,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 14, ""Disorder/Colony/Collapse"" (December 2009).}}
@@ -718,7 +718,7 @@ MI045,"images/mute-covers/Mute Vol 2, No. 14 - Disorder-Colony-Collapse.jpg","Mu
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 14, CC BY-SA 4.0",Q48,
+","Cover of Mute magazine, Vol 2, No. 14, ""Disorder/Colony/Collapse"" (December 2009). 1356-7748-214","Cover of Mute magazine, Vol 2, No. 14, CC BY-SA 4.0",Q48,
 MI046,"images/mute-covers/Mute Vol 2, No. 15 - Grey Goo Grimoire.jpg","Mute Vol 2, No. 15 - Grey Goo Grimoire.jpg",6219258,4.5,34445398a959c6d20bb153747db1e03b9719ef36,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 15, ""Grey Goo Grimoire"" (April 2010).}}
@@ -734,7 +734,7 @@ MI046,"images/mute-covers/Mute Vol 2, No. 15 - Grey Goo Grimoire.jpg","Mute Vol 
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 15, CC BY-SA 4.0",Q49,
+","Cover of Mute magazine, Vol 2, No. 15, ""Grey Goo Grimoire"" (April 2010). 1356-7748-215","Cover of Mute magazine, Vol 2, No. 15, CC BY-SA 4.0",Q49,
 MI047,"images/mute-covers/Mute Vol 2, No. 16 - Real Life Training.jpg","Mute Vol 2, No. 16 - Real Life Training.jpg",3387102,5.0,756f00d30d2a9ed9b683f2f2b6284366a92d0556,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 2, No. 16, ""Real Life Training"" (June 2010).}}
@@ -750,7 +750,7 @@ MI047,"images/mute-covers/Mute Vol 2, No. 16 - Real Life Training.jpg","Mute Vol
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 2, No. 16, CC BY-SA 4.0",Q50,
+","Cover of Mute magazine, Vol 2, No. 16, ""Real Life Training"" (June 2010). 1356-7748-216","Cover of Mute magazine, Vol 2, No. 16, CC BY-SA 4.0",Q50,
 MI048,"images/mute-covers/Mute Vol 3, No. 1 - Double Negative Feedback.jpg","Mute Vol 3, No. 1 - Double Negative Feedback.jpg",2300148,6.3,9de2a827bcbd4de7b17d15c48199e988c53a06de,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 3, No. 1, ""Double Negative Feedback"" (June 2011).}}
@@ -766,7 +766,7 @@ MI048,"images/mute-covers/Mute Vol 3, No. 1 - Double Negative Feedback.jpg","Mut
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 3, No. 1, CC BY-SA 4.0",Q51,
+","Cover of Mute magazine, Vol 3, No. 1, ""Double Negative Feedback"" (June 2011). 1356-7748-301","Cover of Mute magazine, Vol 3, No. 1, CC BY-SA 4.0",Q51,
 MI049,"images/mute-covers/Mute Vol 3, No. 2 - Politics my Arse.jpg","Mute Vol 3, No. 2 - Politics my Arse.jpg",3950783,6.4,1b2c850a65bca565677bdcfa3dbdbc973a155d97,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 3, No. 2, ""Politics my Arse"" (February 2012).}}
@@ -782,7 +782,7 @@ MI049,"images/mute-covers/Mute Vol 3, No. 2 - Politics my Arse.jpg","Mute Vol 3,
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 3, No. 2, CC BY-SA 4.0",Q52,
+","Cover of Mute magazine, Vol 3, No. 2, ""Politics my Arse"" (February 2012). 1356-7748-302","Cover of Mute magazine, Vol 3, No. 2, CC BY-SA 4.0",Q52,
 MI050,"images/mute-covers/Mute Vol 3, No. 3 - Becoming Impersonal.jpg","Mute Vol 3, No. 3 - Becoming Impersonal.jpg",4681066,6.4,7a710a33e8edbedc5cd98e92d01289e8104503bf,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 3, No. 3, ""Becoming Impersonal"" (August 2012).}}
@@ -798,7 +798,7 @@ MI050,"images/mute-covers/Mute Vol 3, No. 3 - Becoming Impersonal.jpg","Mute Vol
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 3, No. 3, CC BY-SA 4.0",Q53,
+","Cover of Mute magazine, Vol 3, No. 3, ""Becoming Impersonal"" (August 2012). 1356-7748-303","Cover of Mute magazine, Vol 3, No. 3, CC BY-SA 4.0",Q53,
 MI051,"images/mute-covers/Mute Vol 3, No. 4 - Slave to the Algorithm.jpg","Mute Vol 3, No. 4 - Slave to the Algorithm.jpg",2575225,19.8,1fb9de7f77783868705c4d2862dfcefefcb85951,"=={{int:filedesc}}==
 {{Information
 |description={{en|1=Cover of ''Mute'' magazine, Vol 3, No. 4, ""Slave to the Algorithm"" (April 2013).}}
@@ -814,4 +814,4 @@ MI051,"images/mute-covers/Mute Vol 3, No. 4 - Slave to the Algorithm.jpg","Mute 
 
 [[Category:Mute (magazine) covers]]
 [[Category:Mute (magazine)]]
-","Cover of Mute magazine, Vol 3, No. 4, CC BY-SA 4.0",Q54,
+","Cover of Mute magazine, Vol 3, No. 4, ""Slave to the Algorithm"" (April 2013). 1356-7748-304","Cover of Mute magazine, Vol 3, No. 4, CC BY-SA 4.0",Q54,
