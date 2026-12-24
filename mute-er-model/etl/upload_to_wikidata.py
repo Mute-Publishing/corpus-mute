@@ -157,15 +157,17 @@ def find_existing(site: Commons, d: dict) -> list[str]:
 
 
 def edit(site: Commons, summary: str, data: dict, **target) -> dict:
-    for attempt in range(6):
+    for attempt in range(40):
         try:
             return site.post(action="wbeditentity", data=json.dumps(data), summary=summary, token=site.token,
                              maxlag="5", **target, **{"assert": "user"})["entity"]
         except UploadError as e:
-            # Wikidata was too busy and did not save the edit, so it is safe to try again.
-            if not str(e).startswith("maxlag") or attempt == 5:
+            # Wikidata was too busy and did not save the edit, so it is safe to try again (for up to 10 minutes).
+            if not str(e).startswith("maxlag") or attempt == 39:
                 raise
-            time.sleep(10)
+            if attempt == 0:
+                print("  Wikidata is busy, waiting ...")
+            time.sleep(15)
     raise AssertionError("unreachable")
 
 
