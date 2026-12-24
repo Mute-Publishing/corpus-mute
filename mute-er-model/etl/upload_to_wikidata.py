@@ -19,7 +19,7 @@ Standard library only.
 
 Usage
   python mute-er-model/etl/upload_to_wikidata.py --only MI002,MI042,MI045            # dry run
-  python mute-er-model/etl/upload_to_wikidata.py --only MI002,MI042,MI045 --upload
+  python mute-er-model/etl/upload_to_wikidata.py --only MI002,MI042,MI045 --upload --summary "..."   # up to 9 issues
 """
 
 from __future__ import annotations
@@ -46,8 +46,12 @@ ITEMS_CSV = ROOT / "output" / "wikidata_items.csv"
 API = "https://www.wikidata.org/w/api.php"
 GRANTS = {"item-term": "Edit existing pages", "createpage": "Create, edit, and move pages"}
 ISSUE, MUTE_MAGAZINE, MUTE_PUBLISHING, ENGLISH = "Q28869365", "Q6943763", "Q115486583", "Q1860"
+CORPUS_MUTE = "Q142959222"  # the catalogue that the ISSN tokens belong to
 # Date on which all issue pages were checked to state volume, number, title, date, ISBN and token.
 RETRIEVED = "2026-12-24"
+# Small batches that are checked one at a time. Edits do not wait when Wikidata is lagged (no maxlag), so keep it small.
+MAX_BATCH = 9
+SUMMARY = "Mute magazine issue from the Corpus Mute catalogue, https://corpus.metamute.org"
 # (issue, property): existing values to replace. MI001 had another cover image; MI010 was "published in" London.
 REPLACE = {("MI001", "P18"), ("MI010", "P1433")}
 SEASON = re.compile(r"^\((Winter|Spring|Summer|Autumn)\b.*\)$")
@@ -108,9 +112,9 @@ def build_statements(d: dict) -> list[dict]:
     out += [statement(item("P407", ENGLISH)),
             statement(item("P123", MUTE_PUBLISHING)),
             statement(text("P18", d["cover_file"])),
-            statement(text("P973", d["source_url"])),
-            statement(text("P973", corpus_url)),
-            sourced(text("P528", d["issn_issue_token"]), [item("P972", MUTE_MAGAZINE), item("P2378", MUTE_PUBLISHING)])]
+            statement(text("P973", d["source_url"]), [item("P407", ENGLISH)]),
+            statement(text("P973", corpus_url), [item("P407", ENGLISH)]),
+            sourced(text("P528", d["issn_issue_token"]), [item("P972", CORPUS_MUTE), item("P2378", MUTE_PUBLISHING)])]
     if d.get("isbn13"):
         out.append(sourced(text("P212", hyphenated_isbn(d["isbn13"]))))
     return out
@@ -157,18 +161,8 @@ def find_existing(site: Commons, d: dict) -> list[str]:
 
 
 def edit(site: Commons, summary: str, data: dict, **target) -> dict:
-    for attempt in range(40):
-        try:
-            return site.post(action="wbeditentity", data=json.dumps(data), summary=summary, token=site.token,
-                             maxlag="5", **target, **{"assert": "user"})["entity"]
-        except UploadError as e:
-            # Wikidata was too busy and did not save the edit, so it is safe to try again (for up to 10 minutes).
-            if not str(e).startswith("maxlag") or attempt == 39:
-                raise
-            if attempt == 0:
-                print("  Wikidata is busy, waiting ...")
-            time.sleep(15)
-    raise AssertionError("unreachable")
+    return site.post(action="wbeditentity", data=json.dumps(data), summary=summary, token=site.token,
+                     **target, **{"assert": "user"})["entity"]
 
 
 def show(claims: list[dict]) -> str:
@@ -192,16 +186,18 @@ def plan_changes(local_id: str, planned: list[dict], entity: dict) -> tuple[list
     return missing, replaced, [p for p in other if p not in replaced]
 
 
-def run(only: str, do_upload: bool) -> None:
+def run(only: str, do_upload: bool, summary: str) -> None:
     issues = {d["local_id"]: d for d in load_issues()}
     ids = list(dict.fromkeys(i.strip() for i in only.split(",") if i.strip()))
     unknown = [i for i in ids if i not in issues]
     if unknown or not ids:
         raise UploadError(f"unknown issue id: {', '.join(unknown) or '(none given)'}")
+    if do_upload and len(ids) > MAX_BATCH:
+        raise UploadError(f"{len(ids)} issues given, upload at most {MAX_BATCH} at a time")
     items = read_items()
     site = Commons(API, GRANTS)
     if do_upload:
-        print(f"Writing {len(ids)} issue(s) to Wikidata.")
+        print(f"Writing {len(ids)} issue(s) to Wikidata. Edit summary: {summary}")
         site.login(*credentials())
 
     for local_id in ids:
@@ -219,7 +215,7 @@ def run(only: str, do_upload: bool) -> None:
             if not do_upload:
                 print(f"  [dry run] would create: {description} | alias {alias}\n{show(planned)}")
                 continue
-            qid = edit(site, "Mute magazine issue, from https://corpus.metamute.org", {
+            qid = edit(site, summary, {
                 "labels": {"en": {"language": "en", "value": label}},
                 "descriptions": {"en": {"language": "en", "value": description}},
                 "aliases": {"en": [{"language": "en", "value": alias}]},
@@ -238,7 +234,7 @@ def run(only: str, do_upload: bool) -> None:
                 data = {"claims": claims}
                 if not has_alias:
                     data["aliases"] = [{"language": "en", "value": alias, "add": ""}]
-                edit(site, "Complete Mute magazine issue, from https://corpus.metamute.org", data, id=qid,
+                edit(site, summary, data, id=qid,
                      baserevid=entity["lastrevid"])
                 entity = get_entity(site, qid)
                 claims, _replaced, left_alone = plan_changes(local_id, planned, entity)
@@ -255,9 +251,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", required=True, metavar="MI002,MI042", help="issue ids, comma separated")
     ap.add_argument("--upload", action="store_true", help="really write to Wikidata (default: dry run)")
+    ap.add_argument("--summary", default=SUMMARY, help="edit summary shown in the Wikidata history")
     args = ap.parse_args()
     try:
-        run(args.only, args.upload)
+        run(args.only, args.upload, args.summary)
     except (UploadError, urllib.error.URLError, TimeoutError) as e:
         print(f"STOPPED: {e}", file=sys.stderr)
         return 1

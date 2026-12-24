@@ -69,6 +69,30 @@ address `corpus-mute-commons`, user name `Mrchristian@<bot name>`. Without it th
 A run can be repeated: files already on Commons are not uploaded again and only get a missing caption or missing statements,
 other values already there are left alone, and any Commons warning stops the run. All 51 covers were uploaded on 2026-12-24.
 
+### Wikidata upload
+
+```powershell
+python mute-er-model\etl\upload_to_wikidata.py --only MI002,MI042,MI045            # dry run
+python mute-er-model\etl\upload_to_wikidata.py --only MI002,MI042,MI045 --upload --summary "..."   # up to 9 issues
+```
+
+All 51 issues were uploaded on 2026-12-24 (48 new items, 3 completed), linked to
+[Corpus Mute (Q142959222)](https://www.wikidata.org/wiki/Q142959222). `output/wikidata_items.csv` lists the item of each issue;
+keep it in git, it prevents duplicates. Do not import the older `output/wikidata_quickstatements.txt`: it would create the issues again.
+
+| Wikidata | Value |
+|---|---|
+| Label, description, alias | issue label; "issue of Mute magazine, May 1995"; issue ISSN token |
+| `P31`, `P1433`, `P478`, `P433` | issue; Mute Magazine (`Q6943763`); volume; issue number |
+| `P577`, `P1476`, `P407`, `P123` | month of publication; title (not season names); English; Mute Publishing |
+| `P18` | cover on Wikimedia Commons |
+| `P973` | issue page on metamute.org; item on corpus.metamute.org |
+| `P528` | issue ISSN token, catalogue Corpus Mute, issued by Mute Publishing |
+| `P212` | ISBN-13, only if valid and used by one issue (12 issues, see `docs/isbn-issues.md`) |
+
+The ISSN is only on the magazine item. The login is the bot password described above. A run can be repeated: only missing
+values are added, and other values on Wikidata are left alone.
+
 ## What the ETL does
 
 - Parses issue strings into structured fields:

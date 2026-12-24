@@ -9,6 +9,13 @@
 - The P17 description now names release versions. Compared before and after on both wikis: nothing else changed.
 - Production backup taken first: `/var/backups/mute-wikibase/20261224-103628`.
 
+### Issues on Wikidata
+
+- One Wikidata item for each of the 51 issues with `etl/upload_to_wikidata.py`: 48 created, 3 existing ones completed
+  (Q115859890, Q136720524, Q115486489), each with its Commons cover. New item for the catalogue: Corpus Mute (Q142959222).
+- Corrected on existing items: cover of Vol 1 No. 0, "published in" of No. 9 (was London), year in the description of No. 3.
+- `output/wikidata_items.csv` records the items. See `mute-er-model/README.md`, "Wikidata upload".
+
 ### Cover images on Wikimedia Commons
 
 - All 51 covers uploaded to `Category:Mute (magazine) covers` with `etl/upload_to_commons.py`, including captions and
