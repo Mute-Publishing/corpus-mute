@@ -6,3 +6,5 @@
 /.luarc.json
 /images/mute-covers/
 __pycache__/
+/mute-er-model/output/bootstrap.*.json
+/mute-er-model/output/upload_log.*.json
