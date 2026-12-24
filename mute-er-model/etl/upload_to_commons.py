@@ -4,9 +4,11 @@ upload_to_commons.py
 --------------------
 Uploads selected covers from output/commons_upload.csv (make_commons_upload.py) to Wikimedia Commons.
 
-Without --upload it only prints what it would do. With --upload it asks for a bot password
-(https://commons.wikimedia.org/wiki/Special:BotPasswords, grants "Create, edit, and move pages" and
-"Upload new files"). The password is typed at a hidden prompt and never stored.
+Without --upload it only prints what it would do. With --upload it logs in with a bot password
+(https://commons.wikimedia.org/wiki/Special:BotPasswords, grants "Edit existing pages" (captions),
+"Create, edit, and move pages" and "Upload new files"). The password is read from Windows Credential
+Manager (generic credential "corpus-mute-commons", user name "Mrchristian@<bot name>"). Without that entry,
+or on another system, the script asks for it at a hidden prompt. It never writes the password anywhere.
 
 Each file also gets its English caption (structured data). A file already on Commons with the same content
 is not uploaded again, only a missing caption is added, so a run can be repeated. A different caption
@@ -24,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import ctypes
 import getpass
 import hashlib
 import http.cookiejar
@@ -44,6 +47,10 @@ API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "corpus-mute-commons-upload/0.1 (https://corpus.metamute.org; User:Mrchristian)"
 # The licence template says "I, the copyright holder", so only this account may upload.
 ACCOUNT = "Mrchristian"
+# Right needed -> the bot password grant that gives it.
+GRANTS = {"mediainfo-term": "Edit existing pages", "createpage": "Create, edit, and move pages",
+          "upload": "Upload new files"}
+CREDENTIAL = "corpus-mute-commons"
 CHUNK = 5 * 1024 * 1024
 THUMB_WIDTH = 960
 
@@ -94,9 +101,9 @@ class Commons:
         user = query["userinfo"]
         if user["name"] != ACCOUNT:
             raise UploadError(f"logged in as {user['name']}, expected {ACCOUNT}")
-        missing = {"upload", "edit", "createpage"} - set(user["rights"])
+        missing = [grant for right, grant in GRANTS.items() if right not in user["rights"]]
         if missing:
-            raise UploadError(f"the bot password lacks these rights: {', '.join(sorted(missing))}")
+            raise UploadError(f"tick these grants for the bot password: {', '.join(missing)}")
         self.token = query["tokens"]["csrftoken"]
 
     def file_info(self, name: str) -> dict | None:
@@ -138,6 +145,48 @@ class Commons:
             raise UploadError(f"not published: {json.dumps(result)}")
 
 
+def stored_credential(target: str) -> tuple[str, str] | None:
+    """(user name, password) of a generic credential in Windows Credential Manager, or None."""
+    if sys.platform != "win32":
+        return None
+    from ctypes import wintypes
+
+    class Credential(ctypes.Structure):
+        _fields_ = [("Flags", wintypes.DWORD), ("Type", wintypes.DWORD), ("TargetName", wintypes.LPWSTR),
+                    ("Comment", wintypes.LPWSTR), ("LastWritten", wintypes.FILETIME),
+                    ("CredentialBlobSize", wintypes.DWORD), ("CredentialBlob", ctypes.c_void_p),
+                    ("Persist", wintypes.DWORD), ("AttributeCount", wintypes.DWORD),
+                    ("Attributes", ctypes.c_void_p), ("TargetAlias", wintypes.LPWSTR),
+                    ("UserName", wintypes.LPWSTR)]
+
+    api = ctypes.WinDLL("advapi32")
+    api.CredReadW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                              ctypes.POINTER(ctypes.POINTER(Credential))]
+    api.CredReadW.restype = wintypes.BOOL
+    api.CredFree.argtypes = [ctypes.c_void_p]
+    found = ctypes.POINTER(Credential)()
+    if not api.CredReadW(target, 1, 0, ctypes.byref(found)):  # 1 = CRED_TYPE_GENERIC
+        return None
+    try:
+        c = found.contents
+        blob = ctypes.string_at(c.CredentialBlob, c.CredentialBlobSize) if c.CredentialBlobSize else b""
+        return (c.UserName or "").strip(), blob.decode("utf-16-le").strip()
+    finally:
+        api.CredFree(found)
+
+
+def credentials() -> tuple[str, str]:
+    stored = stored_credential(CREDENTIAL)
+    if stored:
+        if not stored[0].startswith(f"{ACCOUNT}@") or not stored[1]:
+            raise UploadError(f"the Windows credential {CREDENTIAL} needs the user name {ACCOUNT}@<bot name> "
+                              "and a password")
+        print(f"Using the Windows credential {CREDENTIAL} ({stored[0]}).")
+        return stored
+    bot = input(f"Bot name (the part after '{ACCOUNT}@'): ").strip()
+    return f"{ACCOUNT}@{bot.split('@')[-1]}", getpass.getpass("Bot password (hidden): ").strip()
+
+
 def sha1_of(path: Path) -> str:
     h = hashlib.sha1()
     with open(path, "rb") as f:
@@ -177,8 +226,7 @@ def run(only: str, do_upload: bool) -> None:
     site = Commons()
     if do_upload:
         print(f"Uploading {len(rows)} file(s) to Wikimedia Commons as {ACCOUNT}.")
-        bot = input(f"Bot name (the part after '{ACCOUNT}@'): ").strip()
-        site.login(f"{ACCOUNT}@{bot.split('@')[-1]}", getpass.getpass("Bot password (hidden): ").strip())
+        site.login(*credentials())
 
     for r in rows:
         name = r["commons_file_name"]

@@ -45,7 +45,7 @@ Excel (Excel turns ISBNs into `9.78096E+12` and drops leading zeros of `issue_id
 python mute-er-model\etl\make_commons_upload.py --check    # -> output/commons_upload.csv; --check adds read-only Commons queries
 python mute-er-model\etl\make_commons_upload.py --show MI004   # print one description page
 python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045            # dry run
-python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045 --upload   # upload, asks for a bot password
+python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045 --upload   # upload and add captions
 ```
 
 `output/commons_upload.csv` has, per cover: the local file, `commons_file_name`, size, sha1, the full `wikitext`
@@ -53,8 +53,9 @@ python mute-er-model\etl\upload_to_commons.py --only MI002,MI042,MI045 --upload 
 `Mute (magazine)`; `Category:CC-BY-SA-4.0` comes from the licence template), the English `caption` (the
 description as plain text plus the issue ISSN token, P9), the upload comment and a `warnings` column.
 Uploads run as `Mrchristian`, the copyright holder, with a bot password from
-[Special:BotPasswords](https://commons.wikimedia.org/wiki/Special:BotPasswords) (grants "Create, edit, and move pages" and
-"Upload new files"). Files already on Commons are not uploaded again and only get a missing caption; any Commons warning
+[Special:BotPasswords](https://commons.wikimedia.org/wiki/Special:BotPasswords) (grants "Edit existing pages",
+"Create, edit, and move pages" and "Upload new files"). Store it once in Windows Credential Manager as a generic credential:
+address `corpus-mute-commons`, user name `Mrchristian@<bot name>`. Without it the script asks for the password. Files already on Commons are not uploaded again and only get a missing caption; any Commons warning
 stops the run.
 
 ## What the ETL does
