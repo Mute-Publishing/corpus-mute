@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-24
+
+### QA status v1.0 (local and production)
+
+- All 51 issues changed from `draft` to `v1.0` (P17). The value is `QA_STATUS` in `etl/csv_to_xml.py`; new step
+  `upload_to_wikibase.py status` (`local-load.sh status`, `server-load.sh status`) writes it to existing issues.
+- The P17 description now names release versions. Compared before and after on both wikis: nothing else changed.
+- Production backup taken first: `/var/backups/mute-wikibase/20261224-103628`.
+
+### Cover images on Wikimedia Commons
+
+- All 51 covers uploaded to `Category:Mute (magazine) covers` with `etl/upload_to_commons.py`, including captions and
+  structured data. See `mute-er-model/README.md`, "Wikimedia Commons upload".
+
 ## 2026-12-23
 
 ### Production query service (WDQS) ran out of memory

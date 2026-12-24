@@ -13,6 +13,8 @@ Two-step pattern (same idea as the ClimateKG authors uploader):
   import      Read bootstrap.<target>.json, create one item per <issue>.
               Idempotent: an item is skipped if one already carries the same
               Mute local ID (looked up through the API search + claim check).
+  status      Set the QA status of the existing issue items to the value in the
+              XML (and refresh the description of that property). Idempotent.
   reconcile   Compare the IDs in bootstrap.<target>.json with the wiki, for use
               after the wiki was reset or its content replaced. IDs the wiki does
               not have are removed from the file (a .bak.json copy is kept), so
@@ -48,6 +50,7 @@ Usage
   python mute-er-model/etl/upload_to_wikibase.py extend
   python mute-er-model/etl/upload_to_wikibase.py images
   python mute-er-model/etl/upload_to_wikibase.py covers
+  python mute-er-model/etl/upload_to_wikibase.py status
   python mute-er-model/etl/upload_to_wikibase.py reconcile
 """
 
@@ -105,7 +108,7 @@ PROPERTIES: dict[str, tuple[str, str, str, str]] = {
     "edition_note":     ("edition note", "Edition statement, e.g. second edition", "string", ""),
     "insert_note":      ("insert note", "Inserts, CDs or booklets issued with the issue", "string", ""),
     "sort_key":         ("sort key", "Chronological + printed order key", "string", ""),
-    "qa_status":        ("QA status", "Cataloguing review status (draft or reviewed)", "string", ""),
+    "qa_status":        ("QA status", "Cataloguing review status (draft, or the signed-off release, e.g. v1.0)", "string", ""),
     "label_raw":        ("source issue string", "Original issue string from the source spreadsheet", "string", ""),
     "wikidata_equiv":   ("Wikidata equivalent", "URL of the equivalent Wikidata property or item", "url", ""),
     "wikidata_item":    ("Wikidata item", "URL of the matching Wikidata item for this entity", "url", ""),
@@ -653,8 +656,51 @@ def do_covers(api: Api) -> None:
     print(f"\nAdded {added}  skipped {skipped}  errors {errors}")
 
 
+def do_status(api: Api) -> None:
+    P = json.loads(STATE_PATH.read_text(encoding="utf-8"))["properties"]
+    pid = P["qa_status"]
+    issues = parse_issues()[OFFSET:][:LIMIT or None]
+    qids = existing_ids(api, P["local_id"])
+
+    description = PROPERTIES["qa_status"][1]
+    prop = api.call({"action": "wbgetentities", "ids": pid, "props": "descriptions"})["entities"][pid]
+    if prop.get("descriptions", {}).get("en", {}).get("value") != description:
+        print(f"{'[dry] ' if DRY_RUN else ''}{pid} description -> {description}")
+        if not DRY_RUN:
+            api.call({"action": "wbsetdescription", "id": pid, "language": "en", "value": description,
+                      "token": api.csrf, "bot": "1"}, post=True)
+
+    changed = skipped = errors = 0
+    for n, d in enumerate(issues, 1):
+        qid, wanted = qids.get(d["local_id"]), d["qa_status"]
+        if not qid:
+            print(f"[{n}] {d['local_id']} has no item - run 'import' first")
+            errors += 1
+            continue
+        have = api.call({"action": "wbgetclaims", "entity": qid, "property": pid}).get("claims") or {}
+        claims = have.get(pid, [])
+        if len(claims) > 1:
+            print(f"[{n}] {d['local_id']} {qid} has {len(claims)} QA status values - fix by hand")
+            errors += 1
+            continue
+        old = claims[0]["mainsnak"]["datavalue"]["value"] if claims else "(none)"
+        if old == wanted:
+            skipped += 1
+            continue
+        if not DRY_RUN:
+            cl = claim(pid, "string", wanted)
+            if claims:
+                cl["id"] = claims[0]["id"]
+            _add_claim(api, qid, cl)
+        print(f"[{n}] {'[dry] ' if DRY_RUN else ''}{d['local_id']} {qid} {old} -> {wanted}")
+        changed += 1
+    print(f"\nChanged {changed}  already set {skipped}  errors {errors}")
+    if errors:
+        sys.exit(1)
+
+
 def main() -> int:
-    steps = ("bootstrap", "extend", "import", "images", "covers", "reconcile")
+    steps = ("bootstrap", "extend", "import", "images", "covers", "status", "reconcile")
     if len(sys.argv) != 2 or sys.argv[1] not in steps:
         print(__doc__)
         return 2
@@ -664,7 +710,7 @@ def main() -> int:
             sys.exit("WB_PASSWORD is not set (set it in your shell; never paste it into chat).")
         api.login(USER, PASSWORD)
     {"bootstrap": bootstrap, "extend": extend, "import": do_import,
-     "images": do_images, "covers": do_covers, "reconcile": reconcile}[sys.argv[1]](api)
+     "images": do_images, "covers": do_covers, "status": do_status, "reconcile": reconcile}[sys.argv[1]](api)
     return 0
 
 

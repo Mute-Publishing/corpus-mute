@@ -9,6 +9,7 @@
 #   bash scripts/local-load.sh extend           # properties/items added later (image, license, Commons category)
 #   bash scripts/local-load.sh images           # upload images/mute-covers/*.jpg + category pages (skips unchanged files)
 #   bash scripts/local-load.sh covers           # add the image statement (license + Commons category qualifiers)
+#   bash scripts/local-load.sh status           # set the QA status of existing issues to the value in the XML
 #   bash scripts/local-load.sh pages            # Project:SPARQL/examples, Module:MuteIssues, Main Page
 #   bash scripts/local-load.sh import --dry     # print only
 #
@@ -29,9 +30,9 @@ mode=all
 dry=false
 for arg in "$@"; do
   case "$arg" in
-    bootstrap|extend|import|images|covers|pages|all) mode="$arg" ;;
+    bootstrap|extend|import|images|covers|status|pages|all) mode="$arg" ;;
     --dry) dry=true ;;
-    *) fail "unknown argument '$arg' (use bootstrap|extend|import|images|covers|pages|all, --dry)" ;;
+    *) fail "unknown argument '$arg' (use bootstrap|extend|import|images|covers|status|pages|all, --dry)" ;;
   esac
 done
 [ -f "$env_file" ] || fail "missing $env_file - create it first (README, 'Local')."

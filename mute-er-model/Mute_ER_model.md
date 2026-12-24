@@ -47,7 +47,7 @@ One published issue of Mute (an inventory-numbered item in the catalogue).
 | `edition_note` | string | 0..1 | parsed from `issue_label_raw` | none | e.g. `second edition`. |
 | `insert_note` | string | 0..1 | parsed from `issue_label_raw` | none | Inserts / CDs / booklets. |
 | `sort_key` | string | 1 | `sort_key_final` | none | Chronological + printed order. |
-| `qa_status` | string | 1 | derived from `qa_*` | none | `draft` while any `qa_needs_*` flag is `yes`. |
+| `qa_status` | string | 1 | `QA_STATUS` in `csv_to_xml.py` | none | Signed-off release of the data: `v1.0` since 2026-12-24, `draft` before. |
 | `label_raw` | string | 1 | `issue_label_raw` | none | Provenance. |
 | `cover_image` | image file | 0..1 | `images/mute-covers/` (see `output/cover_images.csv`) | `P18` image | One cover scan per issue (51 of 51). Wikibase property `image` (datatype `localMedia`, Wikibase Local Media extension). XML: `<cover_image>` with `file_name`, `license`, `commons_category+`. |
 | `cover_image.license` | item | 1 (per image) | constant | `P275` copyright license | `CC-BY-SA-4.0` (Wikidata `Q18199165`). Qualifier on the image statement; local item `CC BY-SA 4.0`. |
@@ -104,7 +104,7 @@ Phase 1 implements the `ISSUE` entity only. `SERIES`, `PUBLISHER`, `ARTICLE` and
 
 ## Data findings (profile of `issues_normalized.csv`, 51 rows)
 
-1. All `qa_needs_*` flags are `yes`: the data is a **draft** and is loaded with `qa_status=draft`.
+1. The data was signed off as `v1.0` on 2026-12-24 (`qa_status`). The per-field `qa_needs_*` flags in the CSV are still `yes`.
 2. `issue_title` is empty for Vol 1 No 5, 6, 7, 9. Titles of No 25-28 are season labels, e.g. `(Winter/Spring 2003)`.
 3. ISBN problems:
    - 12-digit (truncated, invalid): Vol 2 No 3 `978190649633`, No 4 `978190649614`, No 5 `978190649614`, No 7 `978190649694`, No 11 `978190649625`.

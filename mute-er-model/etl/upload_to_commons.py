@@ -60,7 +60,11 @@ class UploadError(Exception):
 
 
 class Commons:
-    def __init__(self) -> None:
+    """MediaWiki API client. upload_to_wikidata.py uses it too, with its own API address and grants."""
+
+    def __init__(self, api: str = "", grants: dict[str, str] | None = None) -> None:
+        self.api = api or API
+        self.grants = grants or GRANTS
         self.opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         self.token = ""
@@ -77,7 +81,7 @@ class Commons:
         # The unique requestid stops Commons from answering with an old cached response.
         query = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2",
                                         "requestid": uuid.uuid4().hex})
-        return self._send(urllib.request.Request(f"{API}?{query}"))
+        return self._send(urllib.request.Request(f"{self.api}?{query}"))
 
     def post(self, chunk: bytes | None = None, **params) -> dict:
         """POST as multipart/form-data, with an optional file chunk."""
@@ -92,7 +96,7 @@ class Commons:
             body += chunk + b"\r\n"
         body += f"--{boundary}--\r\n".encode("utf-8")
         return self._send(urllib.request.Request(
-            API, data=bytes(body), headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}))
+            self.api, data=bytes(body), headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}))
 
     def login(self, name: str, password: str) -> None:
         token = self.get(action="query", meta="tokens", type="login")["query"]["tokens"]["logintoken"]
@@ -103,7 +107,7 @@ class Commons:
         user = query["userinfo"]
         if user["name"] != ACCOUNT:
             raise UploadError(f"logged in as {user['name']}, expected {ACCOUNT}")
-        missing = [grant for right, grant in GRANTS.items() if right not in user["rights"]]
+        missing = [grant for right, grant in self.grants.items() if right not in user["rights"]]
         if missing:
             raise UploadError(f"tick these grants for the bot password: {', '.join(missing)}")
         self.token = query["tokens"]["csrftoken"]
@@ -204,7 +208,7 @@ def statement_key(claim: dict) -> tuple:
     """What a statement says, without ids and hashes, for comparing."""
     def value(snak: dict):
         v = snak.get("datavalue", {}).get("value")
-        return (v.get("id") or (v.get("time"), v.get("precision"))) if isinstance(v, dict) else v
+        return (v.get("id") or v.get("text") or (v.get("time"), v.get("precision"))) if isinstance(v, dict) else v
     qualifiers = [(p, value(s)) for p, snaks in (claim.get("qualifiers") or {}).items() for s in snaks]
     return claim["mainsnak"]["snaktype"], value(claim["mainsnak"]), tuple(sorted(qualifiers, key=repr))
 

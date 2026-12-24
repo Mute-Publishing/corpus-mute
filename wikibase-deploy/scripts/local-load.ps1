@@ -7,10 +7,11 @@
 #   .\scripts\local-load.ps1 -Mode extend             # create properties/items added later (image, license, Commons category)
 #   .\scripts\local-load.ps1 -Mode images             # upload images\mute-covers\*.jpg + category pages (skips unchanged files)
 #   .\scripts\local-load.ps1 -Mode covers             # add the image statement (license + Commons category qualifiers)
+#   .\scripts\local-load.ps1 -Mode status             # set the QA status of existing issues to the value in the XML
 #   .\scripts\local-load.ps1 -Mode pages              # Project:SPARQL/examples, Module:MuteIssues, Main Page
 #   .\scripts\local-load.ps1 -Mode import -Dry        # print only
 param(
-    [ValidateSet("bootstrap", "extend", "import", "images", "covers", "pages", "all")][string]$Mode = "all",
+    [ValidateSet("bootstrap", "extend", "import", "images", "covers", "status", "pages", "all")][string]$Mode = "all",
     [switch]$Dry
 )
 $arguments = @($Mode)

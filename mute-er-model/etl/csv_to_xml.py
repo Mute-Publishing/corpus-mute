@@ -13,7 +13,7 @@ Derivations (see Mute_ER_model.md):
   edition_note "(second edition)" style note from issue_label_raw
   insert_note  "Insert(s)..." text from issue_label_raw
   cover_image  from output/cover_images.csv (make_cover_images_csv.py), matched on local_id
-  qa_status    draft while any qa_needs_* flag is yes
+  qa_status    QA_STATUS below: the signed-off release of the catalogue data
 
 Usage:
   python mute-er-model/etl/csv_to_xml.py
@@ -88,6 +88,10 @@ def cover_xml(cover: dict[str, str]) -> list[str]:
     return lines
 
 
+# Set by hand when a version of the data is signed off ("draft" before v1.0, 2026-12-24).
+QA_STATUS = "v1.0"
+
+
 def issue_xml(row: dict[str, str], covers: dict[str, dict[str, str]]) -> str:
     inv = int(row["source_inventory_number"])
     local_id = f"MI{inv:03d}"
@@ -102,9 +106,6 @@ def issue_xml(row: dict[str, str], covers: dict[str, dict[str, str]]) -> str:
         if isbn13_valid(digits) and not in_insert:
             isbn13 = digits
             isbn_raw = ""  # clean value stored, raw not needed
-
-    qa_flags = [v for k, v in row.items() if k.startswith("qa_needs_")]
-    qa_status = "draft" if any(v.strip().lower() == "yes" for v in qa_flags) else "reviewed"
 
     lines = [f'  <issue id="{local_id}">']
     lines.append(el("local_id", local_id))
@@ -130,7 +131,7 @@ def issue_xml(row: dict[str, str], covers: dict[str, dict[str, str]]) -> str:
     if local_id in covers:
         lines.extend(cover_xml(covers[local_id]))
     lines.append(el("sort_key", row["sort_key_final"]))
-    lines.append(el("qa_status", qa_status))
+    lines.append(el("qa_status", QA_STATUS))
     lines.append(el("label_raw", row["issue_label_raw"]))
     lines.append("  </issue>")
     return "\n".join(lines)
