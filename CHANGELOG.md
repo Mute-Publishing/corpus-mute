@@ -21,6 +21,8 @@
   purges the cached pages.
 - GitHub Pages: `publish-book.yml` now also publishes `exhibitions/linked-art/`, so the record addresses work.
 - Main Page: links to the Linked Art records and the nanopublications, both marked DRAFT. The nanopublications stay unpublished.
+  The Main Page links to their copies on the nanopub test server.
+- Linked Art viewer `exhibitions/linked-art/index.html`: shows the records in readable form with cover images.
 
 ## 2026-12-24
 

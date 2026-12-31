@@ -10,7 +10,10 @@
 
 The exhibition records are also available as linked data for reuse. '''Both versions are DRAFTS and may still change.'''
 * [https://github.com/Mute-Publishing/corpus-mute/tree/main/exhibitions/linked-art Linked Art] (DRAFT): the exhibitions, exhibited objects, people and places as JSON-LD files, in the [https://linked.art/ Linked Art] format used by museums.
-* [https://github.com/Mute-Publishing/corpus-mute/tree/main/exhibitions/nanopub Nanopublications] (DRAFT, not yet published): one short, machine-readable statement (RDF) for each exhibition, together with its sources. See [https://nanopub.net/ nanopub.net].
+* '''Nanopublications''' (DRAFT, test copies only, not yet published): one short, machine-readable statement (RDF) for each exhibition, together with its sources. See [https://nanopub.net/ nanopub.net]. On the nanopub test server:
+** [https://test.registry.knowledgepixels.com/np/RATXLZor65Qqi5bkM69TlFDxwV9Opt4y1c90usuVbddkA Shelf Life] (TEST)
+** [https://test.registry.knowledgepixels.com/np/RAfqOVTq9bHE0ETWmnLlsQH-AYfwSKfMAd6P5ecIk1yQY Shelf display] (TEST)
+** [https://test.registry.knowledgepixels.com/np/RAIMmBo07RDBajsAIQnjb5q1aH5JorXed9ytQDbiazOuE Covers exhibition] (TEST)
 
 == Mute magazine issues ==
 {{#invoke:MuteIssues|list}}

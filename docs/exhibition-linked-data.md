@@ -67,6 +67,7 @@ links between them work.
 | `object/` | magazine copies (`MC`) and cover prints (`CP`), with the production of the prints |
 | `text/`, `image/` | the 51 issues and their covers, linked to Wikidata, Corpus Mute and Wikimedia Commons |
 | `person/`, `group/`, `place/`, `concept/` | people, organizations, places, object types |
+| `index.json`, `index.html` | list of records, and the page that shows them (see step 5) |
 
 **Nanopublications:** one per exhibition. Each has the assertion in CIDOC CRM, its provenance (sources, and what only the
 project team confirmed) and publication information (creator Simon Worthington, licence CC0).
@@ -102,8 +103,19 @@ missing from query results: repeat step 5 of `server-sync.sh restore` (reset SPA
 The records use addresses under `https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/`, for example
 <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json>.
 [publish-book.yml](../.github/workflows/publish-book.yml) publishes them together with the book. It runs when a change to
-`quarto-book/` or `exhibitions/linked-art/` is pushed to `main`, and once a week. There is no index page: the folder address
-itself gives a 404.
+`quarto-book/` or `exhibitions/linked-art/` is pushed to `main`, and once a week.
+
+**Viewer.** Linked Art has no shared network or viewer like that of nanopublications. The page
+[index.html](../exhibitions/linked-art/index.html) shows the records in readable form, with cover images, links between records
+and the JSON-LD. Each record has its own address, for example
+<https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/#event/EXH003>. It reads the JSON files and `index.json`,
+which `build_linked_art.py` writes; the page itself is edited by hand. To try it before publishing:
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1 --directory exhibitions\linked-art
+```
+
+Then open <http://127.0.0.1:8765/>. The DRAFT note is in `index.html`; remove it there when the records are final.
 
 Do not move the files or change the base address (`DEFAULT_BASE` in `build_linked_art.py`) once nanopublications are
 published, because they contain the addresses.

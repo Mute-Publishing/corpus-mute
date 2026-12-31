@@ -4,7 +4,8 @@ build_linked_art.py - export xml/mute-exhibitions.xml as Linked Art JSON-LD (htt
 
 Writes one file per record to exhibitions/linked-art/<folder>/<id>.json. Nothing is written unless
 every record is valid against the official Linked Art 1.0 JSON schemas, every link between records
-points to a record that exists, and every statement was exported.
+points to a record that exists, and every statement was exported. Also writes index.json, the list
+of records for the viewer page exhibitions/linked-art/index.html (which is edited by hand).
 
 Adapted from data-models/portability/build_linked_art.py of the Linked Open Exhibition project
 (https://github.com/NFDI4Culture/linked-open-exhibition, MIT License). Changes: reads the Mute XML,
@@ -272,7 +273,29 @@ def validate(records: dict[tuple[str, str], dict], base: str) -> list[str]:
     return problems
 
 
-def write(records: dict[tuple[str, str], dict]) -> None:
+def viewer_index(records: dict[tuple[str, str], dict], base: str) -> dict:
+    """What the viewer needs to list records and to follow links backwards."""
+    def key(node: dict) -> str:
+        return node["id"].removeprefix(base).removesuffix(".json")
+
+    images = {f"text/{local_id}": r["representation"][0]["digitally_shown_by"][0]["access_point"][0]["id"]
+              for (folder, local_id), r in records.items() if folder == "text"}
+    out = {}
+    for (folder, local_id), r in records.items():
+        entry = {"label": r["_label"]}
+        if folder == "event" and "part_of" in r:
+            entry["part_of"] = key(r["part_of"])
+        if folder == "object":
+            entry["member_of"] = [key(s) for s in r["member_of"]]
+            entry["issue"] = "text/" + key(r["shows"][0]).removeprefix("image/").removesuffix("-cover")
+        issue = {"object": entry.get("issue"), "text": f"text/{local_id}"}.get(folder)
+        if issue:
+            entry["image"] = images[issue]
+        out[f"{folder}/{local_id}"] = entry
+    return {"base": base, "records": dict(sorted(out.items()))}
+
+
+def write(records: dict[tuple[str, str], dict], base: str) -> None:
     for folder in FOLDERS:
         wanted = {f"{local_id}.json" for f, local_id in records if f == folder}
         for old in (OUT / folder).glob("*.json"):
@@ -283,6 +306,8 @@ def write(records: dict[tuple[str, str], dict]) -> None:
     for (folder, local_id), record in records.items():
         text = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
         (OUT / folder / f"{local_id}.json").write_text(text, encoding="utf-8", newline="\n")
+    text = json.dumps(viewer_index(records, base), indent=1, ensure_ascii=False) + "\n"
+    (OUT / "index.json").write_text(text, encoding="utf-8", newline="\n")
 
 
 def main() -> int:
@@ -302,7 +327,7 @@ def main() -> int:
     if problems:
         print(f"{len(problems)} problem(s), nothing written:", *problems[:50], sep="\n  ")
         return 1
-    write(records)
+    write(records, exporter.base)
     counts = {f: sum(folder == f for folder, _ in records) for f in FOLDERS}
     print(f"{len(records)} Linked Art records valid and written to {OUT.relative_to(REPO)}: "
           + ", ".join(f"{n} {f}" for f, n in counts.items() if n))

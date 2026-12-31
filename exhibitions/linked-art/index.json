@@ -1,0 +1,1225 @@
+{
+ "base": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/",
+ "records": {
+  "concept/TYP001": {
+   "label": "magazine copy"
+  },
+  "concept/TYP002": {
+   "label": "cover print"
+  },
+  "event/EXH001": {
+   "label": "Shelf Life: Launching the Mute Magazine Archive"
+  },
+  "event/EXH002": {
+   "label": "Shelf Life: Mute magazine shelf display",
+   "part_of": "event/EXH001"
+  },
+  "event/EXH003": {
+   "label": "Shelf Life: exhibition of Mute magazine covers",
+   "part_of": "event/EXH001"
+  },
+  "group/ORG001": {
+   "label": "Slade School of Fine Art"
+  },
+  "group/ORG002": {
+   "label": "Slade Art+Tech Research Lab"
+  },
+  "group/ORG003": {
+   "label": "Bartlett Print Room"
+  },
+  "image/MI001-cover": {
+   "label": "Cover of Mute Vol 1, No. 0 - Can Art Survive the 20th Century?"
+  },
+  "image/MI002-cover": {
+   "label": "Cover of Mute Vol 1, No. 1 - Homo Ludens"
+  },
+  "image/MI003-cover": {
+   "label": "Cover of Mute Vol 1, No. 2 - The Chocolate Covered Highway"
+  },
+  "image/MI004-cover": {
+   "label": "Cover of Mute Vol 1, No. 3 - CODE"
+  },
+  "image/MI005-cover": {
+   "label": "Cover of Mute Vol 1, No. 4 - Analogue City"
+  },
+  "image/MI006-cover": {
+   "label": "Cover of Mute Vol 1, No. 5"
+  },
+  "image/MI007-cover": {
+   "label": "Cover of Mute Vol 1, No. 6"
+  },
+  "image/MI008-cover": {
+   "label": "Cover of Mute Vol 1, No. 7"
+  },
+  "image/MI009-cover": {
+   "label": "Cover of Mute Vol 1, No. 8 - Cyberfeminism"
+  },
+  "image/MI010-cover": {
+   "label": "Cover of Mute Vol 1, No. 9"
+  },
+  "image/MI011-cover": {
+   "label": "Cover of Mute Vol 1, No. 10 - Mongrel Culture"
+  },
+  "image/MI012-cover": {
+   "label": "Cover of Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work"
+  },
+  "image/MI013-cover": {
+   "label": "Cover of Mute Vol 1, No. 12 - Bringing It All Back Home"
+  },
+  "image/MI014-cover": {
+   "label": "Cover of Mute Vol 1, No. 13 - Next Five Minutes: Tactical Media"
+  },
+  "image/MI015-cover": {
+   "label": "Cover of Mute Vol 1, No. 14 - Space: Intergalactic Overdrive"
+  },
+  "image/MI016-cover": {
+   "label": "Cover of Mute Vol 1, No. 15 - Y2K Positive: Bring Your Own Media"
+  },
+  "image/MI017-cover": {
+   "label": "Cover of Mute Vol 1, No. 16 - Art Wars"
+  },
+  "image/MI018-cover": {
+   "label": "Cover of Mute Vol 1, No. 17 - Europe Undone"
+  },
+  "image/MI019-cover": {
+   "label": "Cover of Mute Vol 1, No. 18 - I Am The Network"
+  },
+  "image/MI020-cover": {
+   "label": "Cover of Mute Vol 1, No. 19 - Global Systems Meltdown"
+  },
+  "image/MI021-cover": {
+   "label": "Cover of Mute Vol 1, No. 20 - Digital Commons?"
+  },
+  "image/MI022-cover": {
+   "label": "Cover of Mute Vol 1, No. 21 - Total Paranoia"
+  },
+  "image/MI023-cover": {
+   "label": "Cover of Mute Vol 1, No. 22 - The Art Issue"
+  },
+  "image/MI024-cover": {
+   "label": "Cover of Mute Vol 1, No. 23 - Info-War V.2.0"
+  },
+  "image/MI025-cover": {
+   "label": "Cover of Mute Vol 1, No. 24 - Beach or Border?"
+  },
+  "image/MI026-cover": {
+   "label": "Cover of Mute Vol 1, No. 25 - (Winter/Spring 2003)"
+  },
+  "image/MI027-cover": {
+   "label": "Cover of Mute Vol 1, No. 26 - (Summer/Autumn 2003)"
+  },
+  "image/MI028-cover": {
+   "label": "Cover of Mute Vol 1, No. 27 - (Winter/Spring 2004)"
+  },
+  "image/MI029-cover": {
+   "label": "Cover of Mute Vol 1, No. 28 - (Summer/Autumn 2004)"
+  },
+  "image/MI030-cover": {
+   "label": "Cover of Mute Vol 1, No. 29 - The Precarious Issue"
+  },
+  "image/MI031-cover": {
+   "label": "Cover of Mute Vol 2, No. 0 - Precarious Reader"
+  },
+  "image/MI032-cover": {
+   "label": "Cover of Mute Vol 2, No. 1 - Underneath The Knowledge Commons"
+  },
+  "image/MI033-cover": {
+   "label": "Cover of Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism"
+  },
+  "image/MI034-cover": {
+   "label": "Cover of Mute Vol 2, No. 3 - Naked Cities: Struggle in the Global Slums"
+  },
+  "image/MI035-cover": {
+   "label": "Cover of Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster"
+  },
+  "image/MI036-cover": {
+   "label": "Cover of Mute Vol 2, No. 5 - It's Not Easy being Green: The Climate Change Issue"
+  },
+  "image/MI037-cover": {
+   "label": "Cover of Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt & Crisis"
+  },
+  "image/MI038-cover": {
+   "label": "Cover of Mute Vol 2, No. 7 - Show Invisibles? Migration/Data/Work"
+  },
+  "image/MI039-cover": {
+   "label": "Cover of Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics"
+  },
+  "image/MI040-cover": {
+   "label": "Cover of Mute Vol 2, No. 9 - Your Five A Day"
+  },
+  "image/MI041-cover": {
+   "label": "Cover of Mute Vol 2, No. 10 - We Don't Need Another Hero"
+  },
+  "image/MI042-cover": {
+   "label": "Cover of Mute Vol 2, No. 11 - Exhuming The Human"
+  },
+  "image/MI043-cover": {
+   "label": "Cover of Mute Vol 2, No. 12 - The Creative City in Ruins"
+  },
+  "image/MI044-cover": {
+   "label": "Cover of Mute Vol 2, No. 13 - Out of Time"
+  },
+  "image/MI045-cover": {
+   "label": "Cover of Mute Vol 2, No. 14 - Disorder/Colony/Collapse"
+  },
+  "image/MI046-cover": {
+   "label": "Cover of Mute Vol 2, No. 15 - Grey Goo Grimoire"
+  },
+  "image/MI047-cover": {
+   "label": "Cover of Mute Vol 2, No. 16 - Real Life Training"
+  },
+  "image/MI048-cover": {
+   "label": "Cover of Mute Vol 3, No. 1 - Double Negative Feedback"
+  },
+  "image/MI049-cover": {
+   "label": "Cover of Mute Vol 3, No. 2 - Politics my Arse"
+  },
+  "image/MI050-cover": {
+   "label": "Cover of Mute Vol 3, No. 3 - Becoming Impersonal"
+  },
+  "image/MI051-cover": {
+   "label": "Cover of Mute Vol 3, No. 4 - Slave to the Algorithm"
+  },
+  "object/CP001": {
+   "label": "Mute Vol 1, No. 0 - Can Art Survive the 20th Century? (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI001",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%200%20-%20Can%20Art%20Survive%20the%2020th%20Century.jpg"
+  },
+  "object/CP002": {
+   "label": "Mute Vol 1, No. 1 - Homo Ludens (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI002",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%201%20-%20Homo%20Ludens.jpg"
+  },
+  "object/CP003": {
+   "label": "Mute Vol 1, No. 2 - The Chocolate Covered Highway (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI003",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%202%20-%20The%20Chocolate%20Covered%20Highway.jpg"
+  },
+  "object/CP004": {
+   "label": "Mute Vol 1, No. 3 - CODE (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI004",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%203%20-%20CODE.jpg"
+  },
+  "object/CP005": {
+   "label": "Mute Vol 1, No. 4 - Analogue City (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI005",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%204%20-%20Analogue%20City.jpg"
+  },
+  "object/CP006": {
+   "label": "Mute Vol 1, No. 5 (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI006",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%205.jpg"
+  },
+  "object/CP007": {
+   "label": "Mute Vol 1, No. 6 (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI007",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%206.jpg"
+  },
+  "object/CP008": {
+   "label": "Mute Vol 1, No. 7 (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI008",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%207.jpg"
+  },
+  "object/CP009": {
+   "label": "Mute Vol 1, No. 8 - Cyberfeminism (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI009",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%208%20-%20Cyberfeminism.jpg"
+  },
+  "object/CP010": {
+   "label": "Mute Vol 1, No. 9 (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI010",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%209.jpg"
+  },
+  "object/CP011": {
+   "label": "Mute Vol 1, No. 10 - Mongrel Culture (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI011",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2010%20-%20Mongrel%20Culture.jpg"
+  },
+  "object/CP012": {
+   "label": "Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI012",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2011%20-%20Vote%20Now%21%20Net.%20Sex%2C%20Net.%20Money%2C%20Net.%20Work.jpg"
+  },
+  "object/CP013": {
+   "label": "Mute Vol 1, No. 12 - Bringing It All Back Home (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI013",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2012%20-%20Bringing%20It%20All%20Back%20Home.jpg"
+  },
+  "object/CP014": {
+   "label": "Mute Vol 1, No. 13 - Next Five Minutes: Tactical Media (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI014",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2013%20-%20Next%20Five%20Minutes%20-%20Tactical%20Media.jpg"
+  },
+  "object/CP015": {
+   "label": "Mute Vol 1, No. 14 - Space: Intergalactic Overdrive (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI015",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2014%20-%20Space%20-%20Intergalactic%20Overdrive.jpg"
+  },
+  "object/CP016": {
+   "label": "Mute Vol 1, No. 15 - Y2K Positive: Bring Your Own Media (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI016",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2015%20-%20Y2K%20Positive%20-%20Bring%20Your%20Own%20Media.jpg"
+  },
+  "object/CP017": {
+   "label": "Mute Vol 1, No. 16 - Art Wars (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI017",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2016%20-%20Art%20Wars.jpg"
+  },
+  "object/CP018": {
+   "label": "Mute Vol 1, No. 17 - Europe Undone (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI018",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2017%20-%20Europe%20Undone.jpg"
+  },
+  "object/CP019": {
+   "label": "Mute Vol 1, No. 18 - I Am The Network (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI019",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2018%20-%20I%20Am%20The%20Network.jpg"
+  },
+  "object/CP020": {
+   "label": "Mute Vol 1, No. 19 - Global Systems Meltdown (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI020",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2019%20-%20Global%20Systems%20Meltdown.jpg"
+  },
+  "object/CP021": {
+   "label": "Mute Vol 1, No. 20 - Digital Commons? (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI021",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2020%20-%20Digital%20Commons.jpg"
+  },
+  "object/CP022": {
+   "label": "Mute Vol 1, No. 21 - Total Paranoia (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI022",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2021%20-%20Total%20Paranoia.jpg"
+  },
+  "object/CP023": {
+   "label": "Mute Vol 1, No. 22 - The Art Issue (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI023",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2022%20-%20The%20Art%20Issue.jpg"
+  },
+  "object/CP024": {
+   "label": "Mute Vol 1, No. 23 - Info-War V.2.0 (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI024",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2023%20-%20Info-War%20V.2.0.jpg"
+  },
+  "object/CP025": {
+   "label": "Mute Vol 1, No. 24 - Beach or Border? (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI025",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2024%20-%20Beach%20or%20Border.jpg"
+  },
+  "object/CP026": {
+   "label": "Mute Vol 1, No. 25 - (Winter/Spring 2003) (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI026",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2025%20-%20%28Winter-Spring%202003%29.jpg"
+  },
+  "object/CP027": {
+   "label": "Mute Vol 1, No. 26 - (Summer/Autumn 2003) (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI027",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2026%20-%20%28Summer-Autumn%202003%29.jpg"
+  },
+  "object/CP028": {
+   "label": "Mute Vol 1, No. 27 - (Winter/Spring 2004) (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI028",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2027%20-%20%28Winter-Spring%202004%29.jpg"
+  },
+  "object/CP029": {
+   "label": "Mute Vol 1, No. 28 - (Summer/Autumn 2004) (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI029",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2028%20-%20%28Summer-Autumn%202004%29.jpg"
+  },
+  "object/CP030": {
+   "label": "Mute Vol 1, No. 29 - The Precarious Issue (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI030",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2029%20-%20The%20Precarious%20Issue.jpg"
+  },
+  "object/CP031": {
+   "label": "Mute Vol 2, No. 0 - Precarious Reader (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI031",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%200%20-%20Precarious%20Reader.jpg"
+  },
+  "object/CP032": {
+   "label": "Mute Vol 2, No. 1 - Underneath The Knowledge Commons (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI032",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%201%20-%20Underneath%20The%20Knowledge%20Commons.jpg"
+  },
+  "object/CP033": {
+   "label": "Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI033",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%202%20-%20Dis-Integrating%20Multiculturalism.jpg"
+  },
+  "object/CP034": {
+   "label": "Mute Vol 2, No. 3 - Naked Cities: Struggle in the Global Slums (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI034",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%203%20-%20Naked%20Cities%20-%20Struggle%20in%20the%20Global%20Slums.jpg"
+  },
+  "object/CP035": {
+   "label": "Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI035",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%204%20-%20Web%202.0%20Man%27s%20Best%20Friendster.jpg"
+  },
+  "object/CP036": {
+   "label": "Mute Vol 2, No. 5 - It's Not Easy being Green: The Climate Change Issue (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI036",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%205%20-%20It%27s%20Not%20Easy%20being%20Green%20-%20The%20Climate%20Change%20Issue.jpg"
+  },
+  "object/CP037": {
+   "label": "Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt & Crisis (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI037",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%206%20-%20Living%20In%20A%20Bubble%20-%20Credit%2C%20Debt%20%26%20Crisis.jpg"
+  },
+  "object/CP038": {
+   "label": "Mute Vol 2, No. 7 - Show Invisibles? Migration/Data/Work (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI038",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%207%20-%20Show%20Invisibles%20Migration-Data-Work.jpg"
+  },
+  "object/CP039": {
+   "label": "Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI039",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%208%20-%20Zero%20Critical%20Content-No%20Added%20Aesthetics.jpg"
+  },
+  "object/CP040": {
+   "label": "Mute Vol 2, No. 9 - Your Five A Day (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI040",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%209%20-%20Your%20Five%20A%20Day.jpg"
+  },
+  "object/CP041": {
+   "label": "Mute Vol 2, No. 10 - We Don't Need Another Hero (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI041",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2010%20-%20We%20Don%27t%20Need%20Another%20Hero.jpg"
+  },
+  "object/CP042": {
+   "label": "Mute Vol 2, No. 11 - Exhuming The Human (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI042",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2011%20-%20Exhuming%20The%20Human.jpg"
+  },
+  "object/CP043": {
+   "label": "Mute Vol 2, No. 12 - The Creative City in Ruins (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI043",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2012%20-%20The%20Creative%20City%20in%20Ruins.jpg"
+  },
+  "object/CP044": {
+   "label": "Mute Vol 2, No. 13 - Out of Time (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI044",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2013%20-%20Out%20of%20Time.jpg"
+  },
+  "object/CP045": {
+   "label": "Mute Vol 2, No. 14 - Disorder/Colony/Collapse (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI045",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2014%20-%20Disorder-Colony-Collapse.jpg"
+  },
+  "object/CP046": {
+   "label": "Mute Vol 2, No. 15 - Grey Goo Grimoire (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI046",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2015%20-%20Grey%20Goo%20Grimoire.jpg"
+  },
+  "object/CP047": {
+   "label": "Mute Vol 2, No. 16 - Real Life Training (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI047",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2016%20-%20Real%20Life%20Training.jpg"
+  },
+  "object/CP048": {
+   "label": "Mute Vol 3, No. 1 - Double Negative Feedback (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI048",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%201%20-%20Double%20Negative%20Feedback.jpg"
+  },
+  "object/CP049": {
+   "label": "Mute Vol 3, No. 2 - Politics my Arse (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI049",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%202%20-%20Politics%20my%20Arse.jpg"
+  },
+  "object/CP050": {
+   "label": "Mute Vol 3, No. 3 - Becoming Impersonal (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI050",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%203%20-%20Becoming%20Impersonal.jpg"
+  },
+  "object/CP051": {
+   "label": "Mute Vol 3, No. 4 - Slave to the Algorithm (cover print)",
+   "member_of": [
+    "set/EXH003-objects"
+   ],
+   "issue": "text/MI051",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%204%20-%20Slave%20to%20the%20Algorithm.jpg"
+  },
+  "object/MC001": {
+   "label": "Mute Vol 1, No. 0 - Can Art Survive the 20th Century? (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI001",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%200%20-%20Can%20Art%20Survive%20the%2020th%20Century.jpg"
+  },
+  "object/MC002": {
+   "label": "Mute Vol 1, No. 1 - Homo Ludens (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI002",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%201%20-%20Homo%20Ludens.jpg"
+  },
+  "object/MC003": {
+   "label": "Mute Vol 1, No. 2 - The Chocolate Covered Highway (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI003",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%202%20-%20The%20Chocolate%20Covered%20Highway.jpg"
+  },
+  "object/MC004": {
+   "label": "Mute Vol 1, No. 3 - CODE (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI004",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%203%20-%20CODE.jpg"
+  },
+  "object/MC005": {
+   "label": "Mute Vol 1, No. 4 - Analogue City (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI005",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%204%20-%20Analogue%20City.jpg"
+  },
+  "object/MC006": {
+   "label": "Mute Vol 1, No. 5 (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI006",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%205.jpg"
+  },
+  "object/MC007": {
+   "label": "Mute Vol 1, No. 6 (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI007",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%206.jpg"
+  },
+  "object/MC008": {
+   "label": "Mute Vol 1, No. 7 (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI008",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%207.jpg"
+  },
+  "object/MC009": {
+   "label": "Mute Vol 1, No. 8 - Cyberfeminism (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI009",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%208%20-%20Cyberfeminism.jpg"
+  },
+  "object/MC010": {
+   "label": "Mute Vol 1, No. 9 (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI010",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%209.jpg"
+  },
+  "object/MC011": {
+   "label": "Mute Vol 1, No. 10 - Mongrel Culture (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI011",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2010%20-%20Mongrel%20Culture.jpg"
+  },
+  "object/MC012": {
+   "label": "Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI012",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2011%20-%20Vote%20Now%21%20Net.%20Sex%2C%20Net.%20Money%2C%20Net.%20Work.jpg"
+  },
+  "object/MC013": {
+   "label": "Mute Vol 1, No. 12 - Bringing It All Back Home (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI013",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2012%20-%20Bringing%20It%20All%20Back%20Home.jpg"
+  },
+  "object/MC014": {
+   "label": "Mute Vol 1, No. 13 - Next Five Minutes: Tactical Media (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI014",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2013%20-%20Next%20Five%20Minutes%20-%20Tactical%20Media.jpg"
+  },
+  "object/MC015": {
+   "label": "Mute Vol 1, No. 14 - Space: Intergalactic Overdrive (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI015",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2014%20-%20Space%20-%20Intergalactic%20Overdrive.jpg"
+  },
+  "object/MC016": {
+   "label": "Mute Vol 1, No. 15 - Y2K Positive: Bring Your Own Media (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI016",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2015%20-%20Y2K%20Positive%20-%20Bring%20Your%20Own%20Media.jpg"
+  },
+  "object/MC017": {
+   "label": "Mute Vol 1, No. 16 - Art Wars (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI017",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2016%20-%20Art%20Wars.jpg"
+  },
+  "object/MC018": {
+   "label": "Mute Vol 1, No. 17 - Europe Undone (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI018",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2017%20-%20Europe%20Undone.jpg"
+  },
+  "object/MC019": {
+   "label": "Mute Vol 1, No. 18 - I Am The Network (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI019",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2018%20-%20I%20Am%20The%20Network.jpg"
+  },
+  "object/MC020": {
+   "label": "Mute Vol 1, No. 19 - Global Systems Meltdown (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI020",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2019%20-%20Global%20Systems%20Meltdown.jpg"
+  },
+  "object/MC021": {
+   "label": "Mute Vol 1, No. 20 - Digital Commons? (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI021",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2020%20-%20Digital%20Commons.jpg"
+  },
+  "object/MC022": {
+   "label": "Mute Vol 1, No. 21 - Total Paranoia (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI022",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2021%20-%20Total%20Paranoia.jpg"
+  },
+  "object/MC023": {
+   "label": "Mute Vol 1, No. 22 - The Art Issue (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI023",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2022%20-%20The%20Art%20Issue.jpg"
+  },
+  "object/MC024": {
+   "label": "Mute Vol 1, No. 23 - Info-War V.2.0 (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI024",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2023%20-%20Info-War%20V.2.0.jpg"
+  },
+  "object/MC025": {
+   "label": "Mute Vol 1, No. 24 - Beach or Border? (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI025",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2024%20-%20Beach%20or%20Border.jpg"
+  },
+  "object/MC026": {
+   "label": "Mute Vol 1, No. 25 - (Winter/Spring 2003) (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI026",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2025%20-%20%28Winter-Spring%202003%29.jpg"
+  },
+  "object/MC027": {
+   "label": "Mute Vol 1, No. 26 - (Summer/Autumn 2003) (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI027",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2026%20-%20%28Summer-Autumn%202003%29.jpg"
+  },
+  "object/MC028": {
+   "label": "Mute Vol 1, No. 27 - (Winter/Spring 2004) (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI028",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2027%20-%20%28Winter-Spring%202004%29.jpg"
+  },
+  "object/MC029": {
+   "label": "Mute Vol 1, No. 28 - (Summer/Autumn 2004) (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI029",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2028%20-%20%28Summer-Autumn%202004%29.jpg"
+  },
+  "object/MC030": {
+   "label": "Mute Vol 1, No. 29 - The Precarious Issue (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI030",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2029%20-%20The%20Precarious%20Issue.jpg"
+  },
+  "object/MC031": {
+   "label": "Mute Vol 2, No. 0 - Precarious Reader (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI031",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%200%20-%20Precarious%20Reader.jpg"
+  },
+  "object/MC032": {
+   "label": "Mute Vol 2, No. 1 - Underneath The Knowledge Commons (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI032",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%201%20-%20Underneath%20The%20Knowledge%20Commons.jpg"
+  },
+  "object/MC033": {
+   "label": "Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI033",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%202%20-%20Dis-Integrating%20Multiculturalism.jpg"
+  },
+  "object/MC034": {
+   "label": "Mute Vol 2, No. 3 - Naked Cities: Struggle in the Global Slums (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI034",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%203%20-%20Naked%20Cities%20-%20Struggle%20in%20the%20Global%20Slums.jpg"
+  },
+  "object/MC035": {
+   "label": "Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI035",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%204%20-%20Web%202.0%20Man%27s%20Best%20Friendster.jpg"
+  },
+  "object/MC036": {
+   "label": "Mute Vol 2, No. 5 - It's Not Easy being Green: The Climate Change Issue (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI036",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%205%20-%20It%27s%20Not%20Easy%20being%20Green%20-%20The%20Climate%20Change%20Issue.jpg"
+  },
+  "object/MC037": {
+   "label": "Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt & Crisis (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI037",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%206%20-%20Living%20In%20A%20Bubble%20-%20Credit%2C%20Debt%20%26%20Crisis.jpg"
+  },
+  "object/MC038": {
+   "label": "Mute Vol 2, No. 7 - Show Invisibles? Migration/Data/Work (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI038",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%207%20-%20Show%20Invisibles%20Migration-Data-Work.jpg"
+  },
+  "object/MC039": {
+   "label": "Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI039",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%208%20-%20Zero%20Critical%20Content-No%20Added%20Aesthetics.jpg"
+  },
+  "object/MC040": {
+   "label": "Mute Vol 2, No. 9 - Your Five A Day (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI040",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%209%20-%20Your%20Five%20A%20Day.jpg"
+  },
+  "object/MC041": {
+   "label": "Mute Vol 2, No. 10 - We Don't Need Another Hero (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI041",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2010%20-%20We%20Don%27t%20Need%20Another%20Hero.jpg"
+  },
+  "object/MC042": {
+   "label": "Mute Vol 2, No. 11 - Exhuming The Human (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI042",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2011%20-%20Exhuming%20The%20Human.jpg"
+  },
+  "object/MC043": {
+   "label": "Mute Vol 2, No. 12 - The Creative City in Ruins (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI043",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2012%20-%20The%20Creative%20City%20in%20Ruins.jpg"
+  },
+  "object/MC044": {
+   "label": "Mute Vol 2, No. 13 - Out of Time (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI044",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2013%20-%20Out%20of%20Time.jpg"
+  },
+  "object/MC045": {
+   "label": "Mute Vol 2, No. 14 - Disorder/Colony/Collapse (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI045",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2014%20-%20Disorder-Colony-Collapse.jpg"
+  },
+  "object/MC046": {
+   "label": "Mute Vol 2, No. 15 - Grey Goo Grimoire (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI046",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2015%20-%20Grey%20Goo%20Grimoire.jpg"
+  },
+  "object/MC047": {
+   "label": "Mute Vol 2, No. 16 - Real Life Training (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI047",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2016%20-%20Real%20Life%20Training.jpg"
+  },
+  "object/MC048": {
+   "label": "Mute Vol 3, No. 1 - Double Negative Feedback (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI048",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%201%20-%20Double%20Negative%20Feedback.jpg"
+  },
+  "object/MC049": {
+   "label": "Mute Vol 3, No. 2 - Politics my Arse (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI049",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%202%20-%20Politics%20my%20Arse.jpg"
+  },
+  "object/MC050": {
+   "label": "Mute Vol 3, No. 3 - Becoming Impersonal (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI050",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%203%20-%20Becoming%20Impersonal.jpg"
+  },
+  "object/MC051": {
+   "label": "Mute Vol 3, No. 4 - Slave to the Algorithm (magazine copy)",
+   "member_of": [
+    "set/EXH002-objects"
+   ],
+   "issue": "text/MI051",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%204%20-%20Slave%20to%20the%20Algorithm.jpg"
+  },
+  "person/PER001": {
+   "label": "Pauline van Mourik Broekman"
+  },
+  "person/PER002": {
+   "label": "Simon Worthington"
+  },
+  "place/PLC001": {
+   "label": "UCL East"
+  },
+  "place/PLC002": {
+   "label": "Slade Studio, One Pool Street"
+  },
+  "place/PLC003": {
+   "label": "Slade Studio corridor, One Pool Street"
+  },
+  "set/EXH002-objects": {
+   "label": "Objects in Shelf Life: Mute magazine shelf display"
+  },
+  "set/EXH003-objects": {
+   "label": "Objects in Shelf Life: exhibition of Mute magazine covers"
+  },
+  "text/MI001": {
+   "label": "Mute Vol 1, No. 0 - Can Art Survive the 20th Century?",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%200%20-%20Can%20Art%20Survive%20the%2020th%20Century.jpg"
+  },
+  "text/MI002": {
+   "label": "Mute Vol 1, No. 1 - Homo Ludens",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%201%20-%20Homo%20Ludens.jpg"
+  },
+  "text/MI003": {
+   "label": "Mute Vol 1, No. 2 - The Chocolate Covered Highway",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%202%20-%20The%20Chocolate%20Covered%20Highway.jpg"
+  },
+  "text/MI004": {
+   "label": "Mute Vol 1, No. 3 - CODE",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%203%20-%20CODE.jpg"
+  },
+  "text/MI005": {
+   "label": "Mute Vol 1, No. 4 - Analogue City",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%204%20-%20Analogue%20City.jpg"
+  },
+  "text/MI006": {
+   "label": "Mute Vol 1, No. 5",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%205.jpg"
+  },
+  "text/MI007": {
+   "label": "Mute Vol 1, No. 6",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%206.jpg"
+  },
+  "text/MI008": {
+   "label": "Mute Vol 1, No. 7",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%207.jpg"
+  },
+  "text/MI009": {
+   "label": "Mute Vol 1, No. 8 - Cyberfeminism",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%208%20-%20Cyberfeminism.jpg"
+  },
+  "text/MI010": {
+   "label": "Mute Vol 1, No. 9",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%209.jpg"
+  },
+  "text/MI011": {
+   "label": "Mute Vol 1, No. 10 - Mongrel Culture",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2010%20-%20Mongrel%20Culture.jpg"
+  },
+  "text/MI012": {
+   "label": "Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2011%20-%20Vote%20Now%21%20Net.%20Sex%2C%20Net.%20Money%2C%20Net.%20Work.jpg"
+  },
+  "text/MI013": {
+   "label": "Mute Vol 1, No. 12 - Bringing It All Back Home",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2012%20-%20Bringing%20It%20All%20Back%20Home.jpg"
+  },
+  "text/MI014": {
+   "label": "Mute Vol 1, No. 13 - Next Five Minutes: Tactical Media",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2013%20-%20Next%20Five%20Minutes%20-%20Tactical%20Media.jpg"
+  },
+  "text/MI015": {
+   "label": "Mute Vol 1, No. 14 - Space: Intergalactic Overdrive",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2014%20-%20Space%20-%20Intergalactic%20Overdrive.jpg"
+  },
+  "text/MI016": {
+   "label": "Mute Vol 1, No. 15 - Y2K Positive: Bring Your Own Media",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2015%20-%20Y2K%20Positive%20-%20Bring%20Your%20Own%20Media.jpg"
+  },
+  "text/MI017": {
+   "label": "Mute Vol 1, No. 16 - Art Wars",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2016%20-%20Art%20Wars.jpg"
+  },
+  "text/MI018": {
+   "label": "Mute Vol 1, No. 17 - Europe Undone",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2017%20-%20Europe%20Undone.jpg"
+  },
+  "text/MI019": {
+   "label": "Mute Vol 1, No. 18 - I Am The Network",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2018%20-%20I%20Am%20The%20Network.jpg"
+  },
+  "text/MI020": {
+   "label": "Mute Vol 1, No. 19 - Global Systems Meltdown",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2019%20-%20Global%20Systems%20Meltdown.jpg"
+  },
+  "text/MI021": {
+   "label": "Mute Vol 1, No. 20 - Digital Commons?",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2020%20-%20Digital%20Commons.jpg"
+  },
+  "text/MI022": {
+   "label": "Mute Vol 1, No. 21 - Total Paranoia",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2021%20-%20Total%20Paranoia.jpg"
+  },
+  "text/MI023": {
+   "label": "Mute Vol 1, No. 22 - The Art Issue",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2022%20-%20The%20Art%20Issue.jpg"
+  },
+  "text/MI024": {
+   "label": "Mute Vol 1, No. 23 - Info-War V.2.0",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2023%20-%20Info-War%20V.2.0.jpg"
+  },
+  "text/MI025": {
+   "label": "Mute Vol 1, No. 24 - Beach or Border?",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2024%20-%20Beach%20or%20Border.jpg"
+  },
+  "text/MI026": {
+   "label": "Mute Vol 1, No. 25 - (Winter/Spring 2003)",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2025%20-%20%28Winter-Spring%202003%29.jpg"
+  },
+  "text/MI027": {
+   "label": "Mute Vol 1, No. 26 - (Summer/Autumn 2003)",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2026%20-%20%28Summer-Autumn%202003%29.jpg"
+  },
+  "text/MI028": {
+   "label": "Mute Vol 1, No. 27 - (Winter/Spring 2004)",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2027%20-%20%28Winter-Spring%202004%29.jpg"
+  },
+  "text/MI029": {
+   "label": "Mute Vol 1, No. 28 - (Summer/Autumn 2004)",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2028%20-%20%28Summer-Autumn%202004%29.jpg"
+  },
+  "text/MI030": {
+   "label": "Mute Vol 1, No. 29 - The Precarious Issue",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%201%2C%20No.%2029%20-%20The%20Precarious%20Issue.jpg"
+  },
+  "text/MI031": {
+   "label": "Mute Vol 2, No. 0 - Precarious Reader",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%200%20-%20Precarious%20Reader.jpg"
+  },
+  "text/MI032": {
+   "label": "Mute Vol 2, No. 1 - Underneath The Knowledge Commons",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%201%20-%20Underneath%20The%20Knowledge%20Commons.jpg"
+  },
+  "text/MI033": {
+   "label": "Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%202%20-%20Dis-Integrating%20Multiculturalism.jpg"
+  },
+  "text/MI034": {
+   "label": "Mute Vol 2, No. 3 - Naked Cities: Struggle in the Global Slums",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%203%20-%20Naked%20Cities%20-%20Struggle%20in%20the%20Global%20Slums.jpg"
+  },
+  "text/MI035": {
+   "label": "Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%204%20-%20Web%202.0%20Man%27s%20Best%20Friendster.jpg"
+  },
+  "text/MI036": {
+   "label": "Mute Vol 2, No. 5 - It's Not Easy being Green: The Climate Change Issue",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%205%20-%20It%27s%20Not%20Easy%20being%20Green%20-%20The%20Climate%20Change%20Issue.jpg"
+  },
+  "text/MI037": {
+   "label": "Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt & Crisis",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%206%20-%20Living%20In%20A%20Bubble%20-%20Credit%2C%20Debt%20%26%20Crisis.jpg"
+  },
+  "text/MI038": {
+   "label": "Mute Vol 2, No. 7 - Show Invisibles? Migration/Data/Work",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%207%20-%20Show%20Invisibles%20Migration-Data-Work.jpg"
+  },
+  "text/MI039": {
+   "label": "Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%208%20-%20Zero%20Critical%20Content-No%20Added%20Aesthetics.jpg"
+  },
+  "text/MI040": {
+   "label": "Mute Vol 2, No. 9 - Your Five A Day",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%209%20-%20Your%20Five%20A%20Day.jpg"
+  },
+  "text/MI041": {
+   "label": "Mute Vol 2, No. 10 - We Don't Need Another Hero",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2010%20-%20We%20Don%27t%20Need%20Another%20Hero.jpg"
+  },
+  "text/MI042": {
+   "label": "Mute Vol 2, No. 11 - Exhuming The Human",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2011%20-%20Exhuming%20The%20Human.jpg"
+  },
+  "text/MI043": {
+   "label": "Mute Vol 2, No. 12 - The Creative City in Ruins",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2012%20-%20The%20Creative%20City%20in%20Ruins.jpg"
+  },
+  "text/MI044": {
+   "label": "Mute Vol 2, No. 13 - Out of Time",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2013%20-%20Out%20of%20Time.jpg"
+  },
+  "text/MI045": {
+   "label": "Mute Vol 2, No. 14 - Disorder/Colony/Collapse",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2014%20-%20Disorder-Colony-Collapse.jpg"
+  },
+  "text/MI046": {
+   "label": "Mute Vol 2, No. 15 - Grey Goo Grimoire",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2015%20-%20Grey%20Goo%20Grimoire.jpg"
+  },
+  "text/MI047": {
+   "label": "Mute Vol 2, No. 16 - Real Life Training",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%202%2C%20No.%2016%20-%20Real%20Life%20Training.jpg"
+  },
+  "text/MI048": {
+   "label": "Mute Vol 3, No. 1 - Double Negative Feedback",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%201%20-%20Double%20Negative%20Feedback.jpg"
+  },
+  "text/MI049": {
+   "label": "Mute Vol 3, No. 2 - Politics my Arse",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%202%20-%20Politics%20my%20Arse.jpg"
+  },
+  "text/MI050": {
+   "label": "Mute Vol 3, No. 3 - Becoming Impersonal",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%203%20-%20Becoming%20Impersonal.jpg"
+  },
+  "text/MI051": {
+   "label": "Mute Vol 3, No. 4 - Slave to the Algorithm",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mute%20Vol%203%2C%20No.%204%20-%20Slave%20to%20the%20Algorithm.jpg"
+  }
+ }
+}

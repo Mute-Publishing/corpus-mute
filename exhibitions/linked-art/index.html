@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpus Mute: Linked Art records</title>
+<!-- Shows the Linked Art records in this folder in readable form. The list of records is index.json, written by
+     exhibitions/scripts/build_linked_art.py. Address of a record: index.html#event/EXH001 -->
+<style>
+  :root { color-scheme: light; --ink: #111; --muted: #595959; --line: #d8d8d8; --link: #0645ad; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  header, main, footer { max-width: 68rem; margin: 0 auto; padding: 1rem 1.25rem; }
+  header { border-bottom: 3px solid var(--ink); }
+  header a.home { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  a { color: var(--link); }
+  .draft { background: #fff3c4; border: 1px solid #b58900; padding: .6rem .9rem; margin: 1rem 0; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 1rem 0 .25rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; border-bottom: 1px solid var(--line); }
+  .kind { color: var(--muted); margin: 0 0 1rem; }
+  dl { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: .5rem 1.25rem; margin: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  dd > div + div { margin-top: .25rem; }
+  .nested { border-left: 3px solid var(--line); padding-left: .9rem; }
+  .note { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.25rem 1rem; padding: 0; list-style: none; }
+  .grid img { width: 100%; height: 12rem; object-fit: contain; object-position: bottom left; display: block; margin-bottom: .35rem; }
+  .grid a { font-size: .85rem; line-height: 1.3; display: block; }
+  img.cover { max-width: 100%; max-height: 26rem; border: 1px solid var(--line); }
+  pre { background: #f6f6f6; border: 1px solid var(--line); padding: 1rem; overflow: auto; font-size: .8rem; }
+  summary { cursor: pointer; font-weight: 600; margin-top: 2rem; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; margin-top: 3rem; }
+  @media (max-width: 36rem) { dl { grid-template-columns: 1fr; gap: .1rem; } dd { margin-bottom: .75rem; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="#">Corpus Mute: Linked Art records</a>
+</header>
+<main>
+  <p class="draft"><strong>DRAFT.</strong> These records may still change.</p>
+  <div id="view" aria-live="polite"><p>Loading…</p></div>
+  <noscript><p>This page needs JavaScript. The records themselves are JSON files, for example
+    <a href="event/EXH001.json">event/EXH001.json</a>.</p></noscript>
+</main>
+<footer>
+  Records in the <a href="https://linked.art/">Linked Art</a> format, from
+  <a href="https://corpus.metamute.org/">Corpus Mute</a>.
+  Cover images: Mrchristian and Mute magazine, CC BY-SA 4.0, from
+  <a href="https://commons.wikimedia.org/wiki/Category:Mute_(magazine)_covers">Wikimedia Commons</a>.
+</footer>
+
+<script>
+"use strict";
+const view = document.getElementById("view");
+const TYPES = { Activity: "Exhibition", HumanMadeObject: "Exhibited object", Person: "Person", Group: "Organization",
+  Place: "Place", Type: "Object type", Set: "Group of exhibited objects", LinguisticObject: "Magazine issue",
+  VisualItem: "Magazine cover" };
+const FIELDS = { identified_by: "Names and identifiers", classified_as: "Type", timespan: "Date", took_place_at: "Place",
+  carried_out_by: "Carried out by", part_of: "Part of", member_of: "Belongs to", used_specific_object: "Objects shown",
+  produced_by: "Production", carries: "Copy of", shows: "Shows", represents: "Cover of", referred_to_by: "Notes",
+  subject_of: "Web pages", equivalent: "Same as", representation: "Image" };
+let index = {}, base = "";
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c !== null && c !== undefined));
+  return node;
+}
+const list = value => Array.isArray(value) ? value : [value];
+const thumb = (url, width) => url + "?width=" + width;
+const safeUrl = url => /^https?:\/\//.test(url) ? url : "#";
+
+function localKey(id) {
+  const key = id && id.startsWith(base) ? id.slice(base.length).replace(/\.json$/, "") : "";
+  return index[key] ? key : "";
+}
+
+function link(id, label) {
+  const key = localKey(id);
+  return key ? el("a", { href: "#" + key }, label || index[key].label) : el("a", { href: safeUrl(id) }, label || id);
+}
+
+function date(iso) {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+function timespan(span) {
+  const from = span.begin_of_the_begin && date(span.begin_of_the_begin);
+  const to = span.end_of_the_end && date(span.end_of_the_end);
+  return from === to ? from : from && to ? from + " to " + to : from ? "from " + from : "until " + to;
+}
+
+function show(node) {
+  if (node.type === "TimeSpan") return timespan(node);
+  if (node.digitally_shown_by) {
+    const url = safeUrl(node.digitally_shown_by[0].access_point[0].id);
+    return el("a", { href: url }, el("img", { className: "cover", src: thumb(url, 500), alt: node._label || "" }));
+  }
+  if (node.digitally_carried_by) return link(node.digitally_carried_by[0].access_point[0].id, node._label);
+  if (node.content) {
+    const kind = node.type === "Identifier" ? ((node.classified_as || [{}])[0]._label === "ORCID" ? "ORCID: " : "Record ID: ") : "";
+    return kind + node.content;
+  }
+  if (node.id) return link(node.id, node._label);
+  const nested = el("div", { className: "nested" }, node._label || node.type);
+  nested.append(fields(node));
+  return nested;
+}
+
+function fields(record) {
+  const dl = el("dl");
+  for (const [key, label] of Object.entries(FIELDS)) {
+    if (!record[key]) continue;
+    dl.append(el("dt", {}, label), el("dd", {}, ...list(record[key]).map(v => el("div", {}, show(v)))));
+  }
+  return dl;
+}
+
+function grid(keys) {
+  return el("ul", { className: "grid" }, ...keys.map(key => el("li", {}, el("a", { href: "#" + key },
+    index[key].image ? el("img", { src: thumb(index[key].image, 250), alt: "", loading: "lazy" }) : null, index[key].label))));
+}
+
+const plain = keys => el("ul", {}, ...keys.map(key => el("li", {}, el("a", { href: "#" + key }, index[key].label))));
+const where = test => Object.keys(index).filter(key => test(index[key], key));
+
+function home() {
+  document.title = "Corpus Mute: Linked Art records";
+  view.replaceChildren(
+    el("h1", {}, "Linked Art records"),
+    el("p", {}, "Linked open data about exhibitions of Mute magazine. Choose a record to read it, follow its links or see its data."),
+    el("h2", {}, "Exhibitions"), plain(where((r, k) => k.startsWith("event/"))),
+    el("h2", {}, "People, organizations and places"), plain(where((r, k) => /^(person|group|place)\//.test(k))),
+    el("h2", {}, "Magazine issues"), grid(where((r, k) => k.startsWith("text/"))));
+}
+
+async function record(key) {
+  const response = await fetch(key + ".json");
+  if (!response.ok) throw new Error(key + ".json: " + response.status);
+  const data = await response.json();
+  if (location.hash.slice(1) !== key) return;  // another record was opened in the meantime
+  document.title = data._label + " | Corpus Mute";
+  view.replaceChildren(el("h1", {}, data._label), el("p", { className: "kind" }, TYPES[data.type] || data.type), fields(data));
+  const parts = where(r => r.part_of === key);
+  if (parts.length) view.append(el("h2", {}, "Parts"), plain(parts));
+  const sets = key.startsWith("set/") ? [key] : list(data.used_specific_object || []).map(s => localKey(s.id));
+  const shown = where(r => (r.member_of || []).some(s => sets.includes(s)));
+  if (shown.length) view.append(el("h2", {}, "Objects shown (" + shown.length + ")"), grid(shown));
+  const about = where(r => r.issue === key);
+  if (about.length) view.append(el("h2", {}, "Exhibited copies and prints"), plain(about));
+  view.append(el("details", {}, el("summary", {}, "Data (JSON-LD)"),
+    el("p", {}, el("a", { href: key + ".json" }, data.id)), el("pre", {}, JSON.stringify(data, null, 2))));
+}
+
+async function route() {
+  const key = location.hash.slice(1);
+  try {
+    if (!key) home();
+    else if (index[key]) await record(key);
+    else view.replaceChildren(el("h1", {}, "Record not found"), el("p", {}, el("a", { href: "#" }, "Show all records")));
+  } catch (error) {
+    view.replaceChildren(el("h1", {}, "The record could not be loaded"), el("p", { className: "note" }, error.message));
+  }
+  window.scrollTo(0, 0);
+}
+
+fetch("index.json").then(r => r.ok ? r.json() : Promise.reject(new Error("index.json: " + r.status))).then(data => {
+  ({ base, records: index } = data);
+  addEventListener("hashchange", route);
+  return route();
+}).catch(error => view.replaceChildren(el("h1", {}, "The records could not be loaded"), el("p", { className: "note" }, error.message)));
+</script>
+</body>
+</html>
