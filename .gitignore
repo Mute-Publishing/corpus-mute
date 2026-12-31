@@ -8,3 +8,5 @@
 __pycache__/
 /mute-er-model/output/bootstrap.*.json
 /mute-er-model/output/upload_log.*.json
+/exhibitions/.cache/
+/.venv-exhibitions/

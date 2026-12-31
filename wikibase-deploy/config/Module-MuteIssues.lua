@@ -3,13 +3,15 @@
 -- when the page is next parsed/purged). Used by the Main Page: {{#invoke:MuteIssues|list}}
 --
 -- Issue items are those with "instance of" (P1) = Q1. There is no query function in wikitext, so the
--- module probes item IDs from Q4 upwards and stops after a run of IDs that do not exist.
+-- module probes item IDs from Q4 upwards and stops after a run of IDs that are not issues (other items, such
+-- as the exhibition records from Q57, or IDs that do not exist).
 -- Properties: P1 instance of, P4 title, P5 volume, P6 number, P7 publication date, P16 sort key.
 local p = {}
 
 local CLASS_ISSUE = 'Q1'
 local FIRST_ID = 4
-local MAX_GAP = 25       -- stop after this many consecutive missing IDs
+local MAX_GAP = 25       -- stop after this many consecutive IDs that are not issues. Every probe counts towards
+                         -- MediaWiki's limit of 100 expensive calls per page ($wgExpensiveParserFunctionLimit)
 local MAX_PROBES = 240   -- Wikibase limits entity loads per page (default 250); raise
                          -- $wgWBClientSettings['entityAccessLimit'] if the catalogue outgrows this
 
@@ -36,20 +38,18 @@ local function collect()
 	for n = FIRST_ID, FIRST_ID + MAX_PROBES - 1 do
 		local id = 'Q' .. n
 		local entity = mw.wikibase.getEntity( id )
-		if entity then
+		if entity and isIssue( entity ) then
 			gap = 0
-			if isIssue( entity ) then
-				local title = firstValue( entity, 'P4' )
-				local date = firstValue( entity, 'P7' )
-				table.insert( issues, {
-					id = id,
-					title = title and title.text or entity:getLabel( 'en' ) or id,
-					volume = tonumber( firstValue( entity, 'P5' ) ),
-					number = tonumber( firstValue( entity, 'P6' ) ),
-					date = date and date.time or nil,
-					sort = firstValue( entity, 'P16' ) or id,
-				} )
-			end
+			local title = firstValue( entity, 'P4' )
+			local date = firstValue( entity, 'P7' )
+			table.insert( issues, {
+				id = id,
+				title = title and title.text or entity:getLabel( 'en' ) or id,
+				volume = tonumber( firstValue( entity, 'P5' ) ),
+				number = tonumber( firstValue( entity, 'P6' ) ),
+				date = date and date.time or nil,
+				sort = firstValue( entity, 'P16' ) or id,
+			} )
 		else
 			gap = gap + 1
 			if gap >= MAX_GAP then

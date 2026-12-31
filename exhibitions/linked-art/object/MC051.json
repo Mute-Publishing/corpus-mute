@@ -1,0 +1,72 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC051.json",
+  "type": "HumanMadeObject",
+  "_label": "Mute Vol 3, No. 4 - Slave to the Algorithm (magazine copy)",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Mute Vol 3, No. 4 - Slave to the Algorithm (magazine copy)",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English"
+        }
+      ]
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "MC051"
+    }
+  ],
+  "classified_as": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json",
+      "type": "Type",
+      "_label": "magazine copy",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435443",
+          "type": "Type",
+          "_label": "Type of Work"
+        }
+      ]
+    }
+  ],
+  "carries": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI051.json",
+      "type": "LinguisticObject",
+      "_label": "Mute Vol 3, No. 4 - Slave to the Algorithm"
+    }
+  ],
+  "shows": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/image/MI051-cover.json",
+      "type": "VisualItem",
+      "_label": "Cover of Mute Vol 3, No. 4 - Slave to the Algorithm"
+    }
+  ],
+  "member_of": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/set/EXH002-objects.json",
+      "type": "Set",
+      "_label": "Objects in Shelf Life: Mute magazine shelf display"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/set/EXH003-objects.json",
+  "type": "Set",
+  "_label": "Objects in Shelf Life: exhibition of Mute magazine covers",
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300378926",
+      "type": "Type",
+      "_label": "Exhibition Collection"
+    }
+  ],
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Objects in Shelf Life: exhibition of Mute magazine covers",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English"
+        }
+      ]
+    }
+  ]
+}

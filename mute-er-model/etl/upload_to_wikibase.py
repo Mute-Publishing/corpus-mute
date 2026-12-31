@@ -243,10 +243,10 @@ def snak(pid: str, datatype: str, value) -> dict:
         base.update(datatype=datatype, datavalue={
             "value": {"text": value[0], "language": value[1]}, "type": "monolingualtext"})
     elif datatype == "time":
-        year, month = value.split("-")
+        year, month, day = (value.split("-") + ["00"])[:3]  # YYYY-MM or YYYY-MM-DD
         base.update(datatype=datatype, datavalue={
-            "value": {"time": f"+{year}-{month}-00T00:00:00Z", "timezone": 0, "before": 0,
-                      "after": 0, "precision": 10,
+            "value": {"time": f"+{year}-{month}-{day}T00:00:00Z", "timezone": 0, "before": 0,
+                      "after": 0, "precision": 10 if day == "00" else 11,
                       "calendarmodel": "http://www.wikidata.org/entity/Q1985727"},
             "type": "time"})
     else:

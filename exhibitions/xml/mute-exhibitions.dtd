@@ -1,0 +1,101 @@
+<!-- ================================================================== -->
+<!-- Mute exhibitions - Document Type Definition (v0.1)                   -->
+<!--                                                                      -->
+<!-- Source format for the exhibition records. Based on the Linked Open   -->
+<!-- Exhibition model, see ../model/exhibition-model.json and             -->
+<!-- ../../docs/slade-mute-exhibition.md.                                 -->
+<!--                                                                      -->
+<!-- One element with an id below = one Wikibase item, except <source>.   -->
+<!-- Child elements are statements, named after the model keys:           -->
+<!--   ref    points to another record in this file                       -->
+<!--   issue  points to an issue in mute-er-model/xml/mute-issues.xml     -->
+<!--   src    the sources that support the statement                      -->
+<!-- <label> and <description> are the Wikibase label and description.    -->
+<!-- ================================================================== -->
+
+<!ELEMENT mute-exhibitions (sources, organizations, persons, places,
+                            object_types, productions, exhibitions, works)>
+<!ATTLIST mute-exhibitions
+    version  CDATA #REQUIRED
+    updated  CDATA #REQUIRED>
+
+<!-- Sources become references. A source without a url is cited by its text. -->
+<!ELEMENT sources (source+)>
+<!ELEMENT source (#PCDATA)>
+<!ATTLIST source
+    id   ID    #REQUIRED
+    url  CDATA #IMPLIED>
+
+<!ELEMENT organizations (organization+)>
+<!ELEMENT organization (label, description, part_of?, wikidata_item?)>
+<!ATTLIST organization id ID #REQUIRED>
+
+<!ELEMENT persons (person+)>
+<!ELEMENT person (label, description, orcid_id?, wikidata_item?)>
+<!ATTLIST person id ID #REQUIRED>
+
+<!ELEMENT places (place+)>
+<!ELEMENT place (label, description, part_of?, wikidata_item?)>
+<!ATTLIST place id ID #REQUIRED>
+
+<!ELEMENT object_types (object_type+)>
+<!ELEMENT object_type (label, description, aat_id?)>
+<!ATTLIST object_type id ID #REQUIRED>
+
+<!ELEMENT productions (production+)>
+<!ELEMENT production (label, description, creator+, inception?)>
+<!ATTLIST production id ID #REQUIRED>
+
+<!-- <title> is left out when no title is confirmed; the label then only describes. -->
+<!-- <provenance_note> goes into the nanopublication, not into Wikibase.            -->
+<!ELEMENT exhibitions (exhibition+)>
+<!ELEMENT exhibition (label, description, title?, start_date?, end_date?, location?,
+                      organizer*, part_of?, official_website?, note?, provenance_note)>
+<!ATTLIST exhibition id ID #REQUIRED>
+
+<!-- The label of a work is built from the issue label and the object type. -->
+<!ELEMENT works (work+)>
+<!ELEMENT work (instance_of, produced_by?, (exemplar_of | reproduces_cover_of), exhibited_at+, note?)>
+<!ATTLIST work id ID #REQUIRED>
+
+<!ELEMENT label (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT provenance_note (#PCDATA)>
+
+<!ELEMENT title (#PCDATA)>
+<!ATTLIST title lang CDATA "en" src IDREFS #IMPLIED>
+
+<!-- Dates: YYYY-MM or YYYY-MM-DD -->
+<!ELEMENT start_date (#PCDATA)>
+<!ATTLIST start_date src IDREFS #IMPLIED>
+<!ELEMENT end_date (#PCDATA)>
+<!ATTLIST end_date src IDREFS #IMPLIED>
+<!ELEMENT inception (#PCDATA)>
+<!ATTLIST inception src IDREFS #IMPLIED>
+
+<!ELEMENT note (#PCDATA)>
+<!ATTLIST note src IDREFS #IMPLIED>
+<!ELEMENT official_website (#PCDATA)>
+<!ELEMENT orcid_id (#PCDATA)>
+<!ELEMENT aat_id (#PCDATA)>
+<!-- Wikidata Q number -->
+<!ELEMENT wikidata_item (#PCDATA)>
+
+<!ELEMENT part_of EMPTY>
+<!ATTLIST part_of ref IDREF #REQUIRED src IDREFS #IMPLIED>
+<!ELEMENT location EMPTY>
+<!ATTLIST location ref IDREF #REQUIRED src IDREFS #IMPLIED>
+<!ELEMENT organizer EMPTY>
+<!ATTLIST organizer ref IDREF #REQUIRED src IDREFS #IMPLIED>
+<!ELEMENT creator EMPTY>
+<!ATTLIST creator ref IDREF #REQUIRED src IDREFS #IMPLIED>
+<!ELEMENT instance_of EMPTY>
+<!ATTLIST instance_of ref IDREF #REQUIRED>
+<!ELEMENT produced_by EMPTY>
+<!ATTLIST produced_by ref IDREF #REQUIRED src IDREFS #IMPLIED>
+<!ELEMENT exhibited_at EMPTY>
+<!ATTLIST exhibited_at ref IDREF #REQUIRED src IDREFS #IMPLIED>
+<!ELEMENT exemplar_of EMPTY>
+<!ATTLIST exemplar_of issue NMTOKEN #REQUIRED>
+<!ELEMENT reproduces_cover_of EMPTY>
+<!ATTLIST reproduces_cover_of issue NMTOKEN #REQUIRED>

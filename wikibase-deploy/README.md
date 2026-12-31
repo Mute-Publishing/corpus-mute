@@ -212,6 +212,7 @@ From PowerShell on Windows:
 .\scripts\local-load.ps1 -Mode wikidata     # link every issue to its Wikidata item
 .\scripts\local-load.ps1 -Mode status       # QA status of existing issues = value in the XML
 .\scripts\local-load.ps1 -Mode covers       # image statement on each issue (qualifiers: license, creator x2, Commons categories)
+.\scripts\local-load.ps1 -Mode exhibitions  # exhibition records (P25-P41, Q57-Q179), see ../docs/exhibition-linked-data.md
 .\scripts\local-load.ps1 -Mode import -Dry # preview only
 ```
 

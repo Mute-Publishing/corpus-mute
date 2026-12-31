@@ -1,0 +1,114 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH003.json",
+  "type": "Activity",
+  "_label": "Shelf Life: exhibition of Mute magazine covers",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Shelf Life: exhibition of Mute magazine covers",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English"
+        }
+      ]
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "EXH003"
+    }
+  ],
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300054766",
+      "type": "Type",
+      "_label": "Exhibiting"
+    }
+  ],
+  "timespan": {
+    "type": "TimeSpan",
+    "begin_of_the_begin": "2026-11-30T00:00:00Z",
+    "end_of_the_end": "2026-12-31T23:59:59Z"
+  },
+  "took_place_at": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC003.json",
+      "type": "Place",
+      "_label": "Slade Studio corridor, One Pool Street"
+    }
+  ],
+  "carried_out_by": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json",
+      "type": "Group",
+      "_label": "Slade School of Fine Art"
+    },
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json",
+      "type": "Group",
+      "_label": "Slade Art+Tech Research Lab"
+    },
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER001.json",
+      "type": "Person",
+      "_label": "Pauline van Mourik Broekman"
+    },
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER002.json",
+      "type": "Person",
+      "_label": "Simon Worthington"
+    }
+  ],
+  "subject_of": [
+    {
+      "type": "LinguisticObject",
+      "_label": "Official website",
+      "digitally_carried_by": [
+        {
+          "type": "DigitalObject",
+          "classified_as": [
+            {
+              "id": "http://vocab.getty.edu/aat/300264578",
+              "type": "Type",
+              "_label": "Web Page"
+            }
+          ],
+          "access_point": [
+            {
+              "id": "https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive",
+              "type": "DigitalObject"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "part_of": {
+    "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json",
+    "type": "Activity",
+    "_label": "Shelf Life: Launching the Mute Magazine Archive"
+  },
+  "used_specific_object": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/set/EXH003-objects.json",
+      "type": "Set",
+      "_label": "Objects in Shelf Life: exhibition of Mute magazine covers"
+    }
+  ]
+}

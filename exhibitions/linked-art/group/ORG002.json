@@ -1,0 +1,44 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json",
+  "type": "Group",
+  "_label": "Slade Art+Tech Research Lab",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Slade Art+Tech Research Lab",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English"
+        }
+      ]
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "ORG002"
+    }
+  ],
+  "member_of": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json",
+      "type": "Group",
+      "_label": "Slade School of Fine Art"
+    }
+  ]
+}

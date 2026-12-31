@@ -1,0 +1,33 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/image/MI027-cover.json",
+  "type": "VisualItem",
+  "_label": "Cover of Mute Vol 1, No. 26 - (Summer/Autumn 2003)",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Cover of Mute Vol 1, No. 26 - (Summer/Autumn 2003)",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English"
+        }
+      ]
+    }
+  ],
+  "represents": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI027.json",
+      "type": "LinguisticObject",
+      "_label": "Mute Vol 1, No. 26 - (Summer/Autumn 2003)"
+    }
+  ]
+}

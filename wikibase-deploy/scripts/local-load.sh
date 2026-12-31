@@ -11,6 +11,7 @@
 #   bash scripts/local-load.sh covers           # add the image statement (license + Commons category qualifiers)
 #   bash scripts/local-load.sh status           # set the QA status of existing issues to the value in the XML
 #   bash scripts/local-load.sh wikidata         # link every issue to its Wikidata item (output/wikidata_items.csv)
+#   bash scripts/local-load.sh exhibitions      # exhibition records from exhibitions/xml/mute-exhibitions.xml (safe to re-run)
 #   bash scripts/local-load.sh pages            # Project:SPARQL/examples, Module:MuteIssues, Main Page
 #   bash scripts/local-load.sh import --dry     # print only
 #
@@ -21,6 +22,7 @@ deploy="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 repo="$(dirname -- "$deploy")"
 env_file="$deploy/wikibase-suite/.env"
 uploader="$repo/mute-er-model/etl/upload_to_wikibase.py"
+exhibitions="$repo/exhibitions/scripts/upload_exhibitions.py"
 state="$repo/mute-er-model/output/bootstrap.local.json"
 container=mute-wikibase-local-wikibase-1
 api=http://localhost:8091/w/api.php
@@ -31,20 +33,21 @@ mode=all
 dry=false
 for arg in "$@"; do
   case "$arg" in
-    bootstrap|extend|import|images|covers|status|wikidata|pages|all) mode="$arg" ;;
+    bootstrap|extend|import|images|covers|status|wikidata|exhibitions|pages|all) mode="$arg" ;;
     --dry) dry=true ;;
-    *) fail "unknown argument '$arg' (use bootstrap|extend|import|images|covers|status|wikidata|pages|all, --dry)" ;;
+    *) fail "unknown argument '$arg' (use bootstrap|extend|import|images|covers|status|wikidata|exhibitions|pages|all, --dry)" ;;
   esac
 done
 [ -f "$env_file" ] || fail "missing $env_file - create it first (README, 'Local')."
 
 env_value() { sed -n "s/^$1=//p" "$env_file" | head -n 1 | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'; }
 
-upload() {
+run_loader() {
   WB_TARGET=local WB_API="$api" DRY_RUN="$dry" \
     WB_USER="$(env_value MW_ADMIN_NAME)" WB_PASSWORD="$(env_value MW_ADMIN_PASS)" \
-    "${PYTHON:-python3}" "$uploader" "$1"
+    "${PYTHON:-python3}" "$@"
 }
+upload() { run_loader "$uploader" "$1"; }
 
 load_page() {
   local file="$1" title="$2" summary="$3"
@@ -58,6 +61,12 @@ load_pages() {
   # Module first, so the Main Page that calls it renders cleanly on first save.
   load_page config/Module-MuteIssues.lua "Module:MuteIssues" "Load issue-list module from repo"
   load_page config/main-page.wiki "Main Page" "Load home page from repo"
+  # Edits from the command line do not reach the web server's memory cache: without this it keeps running the
+  # old module. Module first, then the page that uses it.
+  local title
+  for title in Module:MuteIssues Main_Page; do
+    curl -fsS -o /dev/null --max-time 60 -d action=purge -d format=json --data-urlencode "titles=$title" "$api"
+  done
 }
 
 # OpenSearch starts more slowly than the wiki, and edits made before it is up can be missing from search.
@@ -89,8 +98,10 @@ case "$mode" in
     if $dry && [ ! -f "$state" ]; then echo "[dry] stopping here: the other steps need the IDs from bootstrap"; exit 0; fi
     # Import before extend: this keeps the issue item IDs the same as on production (MI001 = Q4).
     for step in import extend images covers wikidata; do upload "$step"; done
+    run_loader "$exhibitions"
     $dry || load_pages
     ;;
+  exhibitions) run_loader "$exhibitions" ;;
   pages) if $dry; then echo "[dry] would load 3 wiki pages"; else load_pages; fi ;;
   *) upload "$mode" ;;
 esac

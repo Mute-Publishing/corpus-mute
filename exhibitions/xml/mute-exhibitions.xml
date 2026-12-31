@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mute-exhibitions SYSTEM "mute-exhibitions.dtd">
+<!-- Edited by hand. This file is the source for Wikibase, Linked Art and the nanopublications. -->
+<mute-exhibitions version="0.1" updated="2026-12-31">
+
+  <sources>
+    <source id="SRC001" url="https://www.ucl.ac.uk/slade/project/slade-art-and-technology-research-lab/shelf-life-launching-the-mute-magazine-archive-20261130-1730/">Slade School of Fine Art, event page "Shelf Life: Launching the Mute Magazine Archive"</source>
+    <source id="SRC002" url="https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive">Slade School of Fine Art, news report on the launch</source>
+    <source id="SRC003">Statement by the Corpus Mute project team, 31 December 2026</source>
+  </sources>
+
+  <organizations>
+    <organization id="ORG001">
+      <label>Slade School of Fine Art</label>
+      <description>Art school of University College London</description>
+      <wikidata_item>Q1399299</wikidata_item>
+    </organization>
+    <organization id="ORG002">
+      <label>Slade Art+Tech Research Lab</label>
+      <description>Art and technology research lab at the Slade School of Fine Art</description>
+      <part_of ref="ORG001" src="SRC003"/>
+    </organization>
+    <organization id="ORG003">
+      <label>Bartlett Print Room</label>
+      <description>Print room at University College London that made the exhibition prints</description>
+    </organization>
+  </organizations>
+
+  <persons>
+    <person id="PER001">
+      <label>Pauline van Mourik Broekman</label>
+      <description>Co-founder of Mute magazine</description>
+      <wikidata_item>Q115716019</wikidata_item>
+    </person>
+    <person id="PER002">
+      <label>Simon Worthington</label>
+      <description>Co-founder of Mute magazine</description>
+      <orcid_id>0000-0002-8579-9717</orcid_id>
+      <wikidata_item>Q101244736</wikidata_item>
+    </person>
+  </persons>
+
+  <places>
+    <place id="PLC001">
+      <label>UCL East</label>
+      <description>Campus of University College London in Stratford, London</description>
+      <wikidata_item>Q123266314</wikidata_item>
+    </place>
+    <place id="PLC002">
+      <label>Slade Studio, One Pool Street</label>
+      <description>Ground-floor studio at 1 Pool Street, London E20 2AF</description>
+      <part_of ref="PLC001"/>
+    </place>
+    <place id="PLC003">
+      <label>Slade Studio corridor, One Pool Street</label>
+      <description>Corridor of the Slade Studio at 1 Pool Street, London E20 2AF</description>
+      <part_of ref="PLC001"/>
+    </place>
+  </places>
+
+  <object_types>
+    <object_type id="TYP001">
+      <label>magazine copy</label>
+      <description>Physical copy of a magazine issue</description>
+      <aat_id>300215389</aat_id>
+    </object_type>
+    <object_type id="TYP002">
+      <label>cover print</label>
+      <description>Print that reproduces the cover of a magazine issue</description>
+      <aat_id>300015643</aat_id>
+    </object_type>
+  </object_types>
+
+  <productions>
+    <production id="PRD001">
+      <label>Printing of the Mute cover prints</label>
+      <description>Production of the 51 cover prints shown at the Slade</description>
+      <creator ref="ORG003" src="SRC003"/>
+      <inception src="SRC003">2026-11-20</inception>
+    </production>
+  </productions>
+
+  <exhibitions>
+    <exhibition id="EXH001">
+      <label>Shelf Life: Launching the Mute Magazine Archive</label>
+      <description>Presentation of the Mute magazine archive at the Slade, UCL East, from November 2026</description>
+      <title lang="en" src="SRC001">Shelf Life: Launching the Mute Magazine Archive</title>
+      <start_date src="SRC001 SRC003">2026-11-30</start_date>
+      <location ref="PLC001" src="SRC002"/>
+      <organizer ref="ORG001" src="SRC003"/>
+      <organizer ref="ORG002" src="SRC003"/>
+      <organizer ref="PER001" src="SRC003"/>
+      <organizer ref="PER002" src="SRC003"/>
+      <official_website>https://www.ucl.ac.uk/slade/project/slade-art-and-technology-research-lab/shelf-life-launching-the-mute-magazine-archive-20261130-1730/</official_website>
+      <note src="SRC001">Also shown: copies of the earlier Slade-published magazine named Mute, on loan from the UCL Special Collections Little Magazines Collection. They are not itemised here.</note>
+      <provenance_note>Umbrella record for two displays that opened together. The title follows the Slade event page. The organizers and the opening date were confirmed by the project team. Copies of the earlier Slade-published magazine named Mute, on loan from UCL Special Collections, were also shown but are not listed.</provenance_note>
+    </exhibition>
+    <exhibition id="EXH002">
+      <label>Shelf Life: Mute magazine shelf display</label>
+      <description>Permanent display of a complete run of Mute magazine in the Slade Studio, from November 2026</description>
+      <start_date src="SRC001 SRC003">2026-11-30</start_date>
+      <location ref="PLC002" src="SRC002"/>
+      <organizer ref="ORG001" src="SRC003"/>
+      <organizer ref="ORG002" src="SRC003"/>
+      <organizer ref="PER001" src="SRC003"/>
+      <organizer ref="PER002" src="SRC003"/>
+      <part_of ref="EXH001" src="SRC002"/>
+      <official_website>https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive</official_website>
+      <note src="SRC002">Permanent display on a dedicated shelf, so there is no end date.</note>
+      <provenance_note>The name of this display is descriptive, not an official title. The Slade describes a complete run of Mute magazine on permanent display on a dedicated shelf in the Slade studio. The organizers and the number of issues (51) were confirmed by the project team. There is no end date because the display is permanent.</provenance_note>
+    </exhibition>
+    <exhibition id="EXH003">
+      <label>Shelf Life: exhibition of Mute magazine covers</label>
+      <description>Temporary exhibition of 51 Mute cover prints in the Slade Studio corridor, November to December 2026</description>
+      <start_date src="SRC001 SRC003">2026-11-30</start_date>
+      <end_date src="SRC002 SRC003">2026-12-31</end_date>
+      <location ref="PLC003" src="SRC002"/>
+      <organizer ref="ORG001" src="SRC003"/>
+      <organizer ref="ORG002" src="SRC003"/>
+      <organizer ref="PER001" src="SRC003"/>
+      <organizer ref="PER002" src="SRC003"/>
+      <part_of ref="EXH001" src="SRC002"/>
+      <official_website>https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive</official_website>
+      <provenance_note>The name of this exhibition is descriptive, not an official title. The Slade describes an exhibition of magazine covers in the Slade Studio corridor until the end of the year; the project team recorded 31 December 2026 as the closing date. The project team also confirmed the organizers, that all 51 covers were shown, and that they were new prints made by the Bartlett Print Room on 20 November 2026.</provenance_note>
+    </exhibition>
+  </exhibitions>
+
+  <works>
+    <!-- Magazine copies on the shelf. MC001 is a copy of issue MI001, and so on. -->
+    <work id="MC001">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI001"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC002">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI002"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC003">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI003"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC004">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI004"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC005">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI005"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC006">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI006"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC007">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI007"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC008">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI008"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC009">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI009"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC010">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI010"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC011">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI011"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC012">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI012"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC013">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI013"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC014">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI014"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC015">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI015"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC016">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI016"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC017">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI017"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC018">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI018"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC019">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI019"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC020">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI020"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC021">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI021"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC022">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI022"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC023">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI023"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC024">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI024"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC025">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI025"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC026">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI026"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC027">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI027"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC028">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI028"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC029">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI029"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC030">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI030"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC031">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI031"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC032">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI032"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC033">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI033"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC034">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI034"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC035">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI035"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC036">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI036"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC037">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI037"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC038">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI038"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC039">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI039"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC040">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI040"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC041">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI041"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC042">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI042"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC043">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI043"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC044">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI044"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC045">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI045"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC046">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI046"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC047">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI047"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC048">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI048"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC049">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI049"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC050">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI050"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+    <work id="MC051">
+      <instance_of ref="TYP001"/>
+      <exemplar_of issue="MI051"/>
+      <exhibited_at ref="EXH002" src="SRC002 SRC003"/>
+    </work>
+
+    <!-- Cover prints in the corridor. CP001 reproduces the cover of issue MI001, and so on. -->
+    <work id="CP001">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI001"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP002">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI002"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP003">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI003"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP004">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI004"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP005">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI005"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP006">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI006"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP007">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI007"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP008">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI008"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP009">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI009"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP010">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI010"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP011">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI011"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP012">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI012"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP013">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI013"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP014">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI014"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP015">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI015"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP016">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI016"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP017">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI017"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP018">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI018"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP019">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI019"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP020">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI020"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP021">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI021"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP022">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI022"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP023">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI023"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP024">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI024"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP025">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI025"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP026">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI026"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP027">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI027"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP028">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI028"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP029">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI029"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP030">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI030"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP031">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI031"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP032">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI032"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP033">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI033"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP034">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI034"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP035">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI035"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP036">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI036"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP037">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI037"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP038">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI038"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP039">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI039"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP040">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI040"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP041">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI041"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP042">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI042"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP043">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI043"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP044">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI044"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP045">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI045"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP046">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI046"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP047">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI047"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP048">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI048"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP049">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI049"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP050">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI050"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+    <work id="CP051">
+      <instance_of ref="TYP002"/>
+      <produced_by ref="PRD001" src="SRC003"/>
+      <reproduces_cover_of issue="MI051"/>
+      <exhibited_at ref="EXH003" src="SRC003"/>
+    </work>
+  </works>
+</mute-exhibitions>

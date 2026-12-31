@@ -1,0 +1,94 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/CP026.json",
+  "type": "HumanMadeObject",
+  "_label": "Mute Vol 1, No. 25 - (Winter/Spring 2003) (cover print)",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Mute Vol 1, No. 25 - (Winter/Spring 2003) (cover print)",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English"
+        }
+      ]
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "CP026"
+    }
+  ],
+  "classified_as": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP002.json",
+      "type": "Type",
+      "_label": "cover print",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435443",
+          "type": "Type",
+          "_label": "Type of Work"
+        }
+      ]
+    }
+  ],
+  "produced_by": {
+    "type": "Production",
+    "_label": "Printing of the Mute cover prints",
+    "identified_by": [
+      {
+        "type": "Identifier",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300435704",
+            "type": "Type",
+            "_label": "System-Assigned Number"
+          }
+        ],
+        "content": "PRD001"
+      }
+    ],
+    "timespan": {
+      "type": "TimeSpan",
+      "begin_of_the_begin": "2026-11-20T00:00:00Z",
+      "end_of_the_end": "2026-11-20T23:59:59Z"
+    },
+    "carried_out_by": [
+      {
+        "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG003.json",
+        "type": "Group",
+        "_label": "Bartlett Print Room"
+      }
+    ]
+  },
+  "shows": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/image/MI026-cover.json",
+      "type": "VisualItem",
+      "_label": "Cover of Mute Vol 1, No. 25 - (Winter/Spring 2003)"
+    }
+  ],
+  "member_of": [
+    {
+      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/set/EXH003-objects.json",
+      "type": "Set",
+      "_label": "Objects in Shelf Life: exhibition of Mute magazine covers"
+    }
+  ]
+}

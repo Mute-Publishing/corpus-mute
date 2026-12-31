@@ -1,0 +1,42 @@
+{
+  "model": "Corpus Mute exhibition model",
+  "version": "0.1",
+  "based_on": "https://github.com/NFDI4Culture/linked-open-exhibition/blob/main/data-models/wikibase-model.json",
+  "notes": [
+    "Keys, meanings and equivalents follow the Linked Open Exhibition model unless 'differs' says otherwise.",
+    "'state_key' names a property that Corpus Mute already had; it is reused, never created again.",
+    "Wikidata IDs checked live on 2026-12-31."
+  ],
+  "classes": [
+    {"key": "exhibition", "label": "exhibition", "description": "An organized presentation of objects at a venue", "wikidata": "Q464980", "cidoc": "E7_Activity", "linked_art": "Activity"},
+    {"key": "work", "label": "work", "description": "A human-made item in an exhibition that is not an artwork, for example a publication or a non-art print", "wikidata": "Q8205328", "cidoc": "E22_Human-Made_Object", "linked_art": "HumanMadeObject"},
+    {"key": "production", "label": "production", "description": "The activity in which a work was made: who made it, when and where", "wikidata": "", "cidoc": "E12_Production", "linked_art": "Production"},
+    {"key": "person", "label": "person", "description": "A human being", "wikidata": "Q5", "cidoc": "E21_Person", "linked_art": "Person"},
+    {"key": "organization", "label": "organization", "description": "An institution or a unit of one", "wikidata": "Q43229", "cidoc": "E74_Group", "linked_art": "Group"},
+    {"key": "place", "label": "place", "description": "A venue or other place where objects are shown", "wikidata": "Q17334923", "cidoc": "E53_Place", "linked_art": "Place"},
+    {"key": "object_type", "label": "object type", "description": "A type of object, for example magazine copy or cover print", "wikidata": "", "cidoc": "E55_Type", "linked_art": "Type"}
+  ],
+  "properties": [
+    {"key": "record_id", "label": "exhibition record ID", "description": "Identifier of the record in exhibitions/xml/mute-exhibitions.xml (EXH001, MC001...); makes loads repeatable", "datatype": "external-id", "wikidata": "", "cidoc": "P1_is_identified_by", "linked_art": "identified_by", "differs": "local_id in LOE. Separate from 'Mute issue ID' (P2), which identifies issues only."},
+    {"key": "instance_of", "state_key": "instance_of", "label": "instance of", "datatype": "wikibase-item", "wikidata": "P31", "cidoc": "P2_has_type", "linked_art": "classified_as"},
+    {"key": "title", "state_key": "title", "label": "title", "datatype": "monolingualtext", "wikidata": "P1476", "cidoc": "P102_has_title", "linked_art": "identified_by", "single": true},
+    {"key": "start_date", "label": "start date", "description": "Date the exhibition opened", "datatype": "time", "wikidata": "P580", "cidoc": "P4_has_time-span > P82a_begin_of_the_begin", "linked_art": "timespan.begin_of_the_begin", "single": true},
+    {"key": "end_date", "label": "end date", "description": "Date the exhibition closed; absent for a permanent display", "datatype": "time", "wikidata": "P582", "cidoc": "P4_has_time-span > P82b_end_of_the_end", "linked_art": "timespan.end_of_the_end", "single": true},
+    {"key": "location", "label": "location", "description": "Venue of an exhibition", "datatype": "wikibase-item", "wikidata": "P276", "cidoc": "P7_took_place_at", "linked_art": "took_place_at", "single": true},
+    {"key": "organizer", "label": "organizer", "description": "Organization or person that organized the exhibition; the venue is given by 'location'", "datatype": "wikibase-item", "wikidata": "P664", "cidoc": "P14_carried_out_by", "linked_art": "carried_out_by"},
+    {"key": "part_of", "label": "part of", "description": "Larger exhibition, organization or place that this one belongs to", "datatype": "wikibase-item", "wikidata": "P361", "cidoc": "exhibition: P9i_forms_part_of; organization: P107i_is_current_or_former_member_of; place: P89_falls_within", "linked_art": "exhibition, place: part_of; organization: member_of", "single": true, "differs": "part_of_exhibition in LOE. Widened to organizations and places; the parent exhibition is an umbrella record, not a touring exhibition."},
+    {"key": "official_website", "label": "official website", "description": "Official web page of the exhibition", "datatype": "url", "wikidata": "P856", "cidoc": "P129i_is_subject_of", "linked_art": "subject_of"},
+    {"key": "produced_by", "label": "produced by", "description": "Production in which the work was made; maker and date are recorded there", "datatype": "wikibase-item", "wikidata": "", "cidoc": "P108i_was_produced_by", "linked_art": "produced_by", "single": true},
+    {"key": "creator", "state_key": "creator", "label": "creator", "datatype": "wikibase-item", "wikidata": "P170", "cidoc": "P14_carried_out_by", "linked_art": "carried_out_by"},
+    {"key": "inception", "label": "date of creation", "description": "Date of the production", "datatype": "time", "wikidata": "P571", "cidoc": "P4_has_time-span", "linked_art": "timespan", "single": true},
+    {"key": "exhibited_at", "label": "exhibited at", "description": "Exhibition in which the work was shown", "datatype": "wikibase-item", "wikidata": "P608", "cidoc": "P16i_was_used_for", "linked_art": "member_of (Set used by the exhibition)"},
+    {"key": "exemplar_of", "label": "exemplar of", "description": "Issue of which this object is a physical copy", "datatype": "wikibase-item", "wikidata": "P1574", "cidoc": "P128_carries", "linked_art": "carries", "single": true, "differs": "Not in LOE. Links a magazine copy to the catalogued issue."},
+    {"key": "reproduces_cover_of", "label": "reproduces cover of", "description": "Issue whose cover is reproduced on this print", "datatype": "wikibase-item", "wikidata": "P144", "cidoc": "P65_shows_visual_item", "linked_art": "shows", "single": true, "differs": "Not in LOE. Links a cover print to the catalogued issue. 'Based on' (P144) is the nearest Wikidata property, not an exact match."},
+    {"key": "note", "label": "note", "description": "Free-text note about the record", "datatype": "string", "wikidata": "", "cidoc": "P3_has_note", "linked_art": "referred_to_by", "single": true},
+    {"key": "orcid_id", "label": "ORCID iD", "description": "ORCID identifier of a person, without the https://orcid.org/ prefix", "datatype": "external-id", "wikidata": "P496", "cidoc": "P1_is_identified_by", "linked_art": "identified_by", "single": true},
+    {"key": "aat_id", "label": "AAT ID", "description": "Identifier in the Getty Art & Architecture Thesaurus", "datatype": "external-id", "wikidata": "P1014", "cidoc": "P1_is_identified_by", "linked_art": "equivalent", "single": true},
+    {"key": "wikidata_item", "state_key": "wikidata_item", "label": "Wikidata item", "datatype": "url", "wikidata": "", "cidoc": "P1_is_identified_by", "linked_art": "equivalent", "single": true},
+    {"key": "reference_url", "label": "reference URL", "description": "Web page that supports a statement; used in references", "datatype": "url", "wikidata": "P854", "cidoc": "", "linked_art": "", "use": "reference"},
+    {"key": "reference_note", "label": "reference note", "description": "Source of a statement that has no web page; used in references", "datatype": "string", "wikidata": "", "cidoc": "", "linked_art": "", "use": "reference"}
+  ]
+}

@@ -1,0 +1,165 @@
+# Exhibition records: load, export and publish
+
+Step-by-step guide for the exhibition records in [`exhibitions/`](../exhibitions/README.md). What the records contain and
+why: [slade-mute-exhibition.md](slade-mute-exhibition.md).
+
+```text
+exhibitions/xml/mute-exhibitions.xml
+        |-- upload_exhibitions.py --> Wikibase (local, then synced to production)
+        |-- build_linked_art.py ----> exhibitions/linked-art/*.json
+        '-- build_nanopub.py -------> exhibitions/nanopub/*.trig (unsigned drafts)
+```
+
+The XML is the source. Correct it there and run the steps again; edits made in the exported files are overwritten.
+
+## 1. Set up (once)
+
+Only the checks and exports need Python packages (Python 3.12). Loading into Wikibase does not.
+
+```powershell
+python -m venv .venv-exhibitions
+.\.venv-exhibitions\Scripts\python.exe -m pip install -r exhibitions\requirements.txt
+```
+
+Use that `python.exe` for the commands below.
+
+## 2. Edit and check the XML
+
+Edit [mute-exhibitions.xml](../exhibitions/xml/mute-exhibitions.xml), then:
+
+```powershell
+python exhibitions\scripts\exhibition_data.py
+```
+
+This checks the DTD, links, dates and identifiers, and counts the objects per exhibition. `src` names the sources of a
+statement; they become references in Wikibase. Dates are `YYYY-MM` or `YYYY-MM-DD`.
+
+## 3. Load the local Wikibase
+
+The wiki must be running (see the [deployment README](../wikibase-deploy/README.md)). From `wikibase-deploy`:
+
+```powershell
+.\scripts\local-load.ps1 -Mode exhibitions -Dry    # preview
+.\scripts\local-load.ps1 -Mode exhibitions
+```
+
+In WSL or Linux: `bash scripts/local-load.sh exhibitions [--dry]`.
+
+- It can be run again at any time: records are found by their `exhibition record ID`, and only differences are sent.
+- A corrected date, place or other single value replaces the old one. Labels and descriptions follow the XML.
+- **Nothing is deleted.** A value that is on the wiki but not in the XML, for example a removed organizer, is reported as
+  "only on the wiki". Remove it by hand.
+- On a new, empty wiki load the issues first (`-Mode all` does everything in the right order).
+
+## 4. Export Linked Art and nanopublications
+
+```powershell
+python exhibitions\scripts\build_linked_art.py
+python exhibitions\scripts\build_nanopub.py
+```
+
+**Linked Art:** 219 records. Nothing is written unless all are valid against the official Linked Art 1.0 schemas and all
+links between them work.
+
+| Folder | Content |
+|---|---|
+| `event/`, `set/` | the exhibitions, and the group of objects shown in each |
+| `object/` | magazine copies (`MC`) and cover prints (`CP`), with the production of the prints |
+| `text/`, `image/` | the 51 issues and their covers, linked to Wikidata, Corpus Mute and Wikimedia Commons |
+| `person/`, `group/`, `place/`, `concept/` | people, organizations, places, object types |
+
+**Nanopublications:** one per exhibition. Each has the assertion in CIDOC CRM, its provenance (sources, and what only the
+project team confirmed) and publication information (creator Simon Worthington, licence CC0).
+
+## 5. Publish
+
+Do these in order. Each one is public.
+
+### Wikibase, local to production
+
+The sync **replaces all production content** with the local content. Anything edited only on production is lost.
+
+```powershell
+.\scripts\sync-env.ps1 -Direction LocalToProd -DryRun
+.\scripts\sync-env.ps1 -Direction LocalToProd
+```
+
+Then clear the cached copy of the issue list, or the Main Page may show a Lua error (see "Main Page" below):
+
+```powershell
+foreach ($page in "Module:MuteIssues", "Main_Page") {
+    Invoke-RestMethod -Method Post "https://corpus.metamute.org/w/api.php?action=purge&titles=$page&format=json"
+}
+```
+
+### Linked Art on GitHub Pages
+
+The records use addresses under `https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/`. **They do not work
+yet:** [publish-book.yml](../.github/workflows/publish-book.yml) publishes only the book. To put them online, add this step
+after "Render book", and `"exhibitions/linked-art/**"` to its `paths` list:
+
+```yaml
+      - name: Add Linked Art records
+        run: |
+          mkdir -p quarto-book/_book/exhibitions
+          cp -r exhibitions/linked-art quarto-book/_book/exhibitions/
+```
+
+For another address, change `DEFAULT_BASE` in `build_linked_art.py` and run both exports again. Decide this before
+publishing nanopublications, because they contain the addresses.
+
+### Nanopublications
+
+The `.trig` files are unsigned drafts with a temporary address; the scripts here cannot sign or publish. A published
+nanopublication **cannot be changed**, only superseded or retracted. So first settle the points under "To confirm" in the
+[data model](slade-mute-exhibition.md#to-confirm) and put the Linked Art online. Signing and the test server are described
+in the [Linked Open Exhibition guide](https://github.com/NFDI4Culture/linked-open-exhibition/blob/main/Documentation/linked-art-nanopub.qmd).
+
+The RDF files can also be deposited as a dataset, for example on [Zenodo](https://help.zenodo.org/docs/deposit/). A deposit
+does not publish them to the nanopublication network.
+
+## Example queries
+
+For the Query UI at <http://localhost:8091/query/>. After a sync the same numbers apply on production.
+
+Exhibitions:
+
+```sparql
+SELECT ?exhibition ?exhibitionLabel ?start ?end ?venueLabel ?partOfLabel WHERE {
+  ?exhibition wdt:P1 wd:Q57 .
+  OPTIONAL { ?exhibition wdt:P26 ?start }
+  OPTIONAL { ?exhibition wdt:P27 ?end }
+  OPTIONAL { ?exhibition wdt:P28 ?venue }
+  OPTIONAL { ?exhibition wdt:P30 ?partOf }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en" }
+}
+ORDER BY ?exhibition
+```
+
+Cover prints in the exhibition, with the issue and its cover image, in order of publication:
+
+```sparql
+#defaultView:ImageGrid
+SELECT ?object ?objectLabel ?issue ?issueLabel ?image ?date WHERE {
+  ?object wdt:P34 wd:Q77 ; wdt:P36 ?issue .
+  ?issue wdt:P7 ?date ; wdt:P16 ?sort .
+  OPTIONAL { ?issue wdt:P21 ?image }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en" }
+}
+ORDER BY ?sort
+```
+
+## Main Page
+
+The issue list on the Main Page checks item IDs one by one from Q4, and MediaWiki allows 100 such lookups per page. The
+exhibition items (Q57-Q179) took it over that limit, so
+[Module-MuteIssues.lua](../wikibase-deploy/config/Module-MuteIssues.lua) now stops after 25 items in a row that are not
+issues. It uses 76 lookups. **Issues added from now on get IDs after Q179 and will not appear in the list** until the
+module is changed.
+
+## Undo
+
+The local wiki was saved in full before the first load:
+`wikibase-deploy/backups/sync/local-pre-exhibitions-20261231-194756.sql` (not in git). It can be restored with `sync-db.sh
+restore`. After that, reset the search index and SPARQL store as `sync-env.sh` does, and run `upload_to_wikibase.py
+reconcile`, which removes the new IDs from `bootstrap.local.json`.

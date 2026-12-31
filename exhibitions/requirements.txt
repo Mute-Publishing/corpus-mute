@@ -1,0 +1,6 @@
+# For checking the XML and building the Linked Art and nanopublication files.
+# Loading into Wikibase needs none of these.
+lxml
+jsonschema[format-nongpl]
+referencing
+rdflib

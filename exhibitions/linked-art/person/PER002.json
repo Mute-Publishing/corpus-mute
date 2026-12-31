@@ -1,0 +1,54 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER002.json",
+  "type": "Person",
+  "_label": "Simon Worthington",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Simon Worthington",
+      "language": [
+        {
+          "id": "http://vocab.getty.edu/aat/300388277",
+          "type": "Language",
+          "_label": "English"
+        }
+      ]
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "PER002"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://www.wikidata.org/entity/Q51044",
+          "type": "Type",
+          "_label": "ORCID"
+        }
+      ],
+      "content": "0000-0002-8579-9717"
+    }
+  ],
+  "equivalent": [
+    {
+      "id": "http://www.wikidata.org/entity/Q101244736",
+      "type": "Person"
+    }
+  ]
+}
