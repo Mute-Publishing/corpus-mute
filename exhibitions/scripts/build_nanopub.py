@@ -6,14 +6,22 @@ Output: exhibitions/nanopub/<id>.trig, from the same records as build_linked_art
 
 Adapted from data-models/portability/build_nanopub.py of the Linked Open Exhibition project
 (https://github.com/NFDI4Culture/linked-open-exhibition, MIT License). The files are drafts with a
-temporary address. This script cannot sign or publish: a published nanopublication cannot be
-changed, and the Linked Art records it points to must be online first.
+temporary address.
 
-  python exhibitions/scripts/build_nanopub.py
+  python exhibitions/scripts/build_nanopub.py                  build the unsigned drafts
+  python exhibitions/scripts/build_nanopub.py --publish-test   build, sign, send to the TEST server;
+                                                               signed copies go to exhibitions/nanopub/test/
+
+Signing uses the key and profile in .nanopub in the home folder (made once with --setup of the Linked
+Open Exhibition script). The private key (id_rsa) must never be shared or added to the repository.
+
+There is no option for the real network on purpose: a published nanopublication cannot be changed,
+and the Linked Art records it points to must be online first.
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,6 +40,7 @@ LICENSE = URIRef("https://creativecommons.org/publicdomain/zero/1.0/")
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 LA = Namespace("https://linked.art/ns/terms/")
 NP = Namespace("http://www.nanopub.org/nschema#")
+NPX = Namespace("http://purl.org/nanopub/x/")
 # Temporary address, replaced by the permanent one (with a checksum of the content) when signing.
 THIS = Namespace("http://purl.org/nanopub/temp/np/")
 NANOPUB = URIRef(str(THIS))
@@ -183,7 +192,35 @@ def write_unsigned(rec: Record, record: dict, by_id: dict[str, dict], data: Data
     return path
 
 
+def publish_test(path: Path) -> None:
+    from nanopub import Nanopub, NanopubConf, load_profile
+    from nanopub.profile import ProfileError
+
+    try:
+        profile = load_profile()
+    except ProfileError:
+        raise ExportError("no nanopub profile found; see the notes at the top of this script") from None
+    if str(profile.agent_id) != str(CREATOR):
+        raise ExportError(f"the nanopub profile belongs to {profile.agent_id}, but the creator is {CREATOR}")
+    signed = Nanopub(rdf=read(path.read_text(encoding="utf-8")), conf=NanopubConf(profile=profile, use_test_server=True))
+    if "test." not in signed.conf.use_server:
+        raise ExportError(f"expected a test server, got {signed.conf.use_server}; nothing was sent")
+    signed.pubinfo.add((NANOPUB, RDF.type, NPX["ExampleNanopub"]))  # marks it as a test for everyone who finds it
+    signed.sign()
+    if not signed.is_valid:
+        raise ExportError(f"{path.stem}: the signed nanopublication is not valid")
+    target = OUT / "test" / path.name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(signed.serialize(format="trig"), encoding="utf-8", newline="\n")
+    signed.publish()
+    print(f"sent {path.stem} to the test server as {signed.source_uri}")
+    print(f"  view: {signed.conf.use_server}{str(signed.source_uri).rsplit('/', 1)[-1]}")
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Build nanopublications for the Mute exhibitions")
+    parser.add_argument("--publish-test", action="store_true", help="also sign them and send them to the test server")
+    args = parser.parse_args()
     data = load()
     problems = check(data)
     try:
@@ -194,9 +231,12 @@ def main() -> int:
         if problems := validate(records, exporter.base):
             raise ExportError("\n  ".join(problems[:50]))
         by_id = {r["id"]: r for r in records.values()}
-        for rec in data.records.values():
-            if rec.cls == "exhibition":
-                write_unsigned(rec, records[("event", rec.id)], by_id, data)
+        # Write all drafts first: importing nanopub changes how rdflib writes dates, so later drafts would look different.
+        paths = [write_unsigned(rec, records[("event", rec.id)], by_id, data)
+                 for rec in data.records.values() if rec.cls == "exhibition"]
+        if args.publish_test:
+            for path in paths:
+                publish_test(path)
     except ExportError as e:
         print(f"Stopped, no further files written:\n  {e}")
         return 1

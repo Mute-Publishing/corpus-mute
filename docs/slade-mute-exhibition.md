@@ -1,6 +1,7 @@
 # Slade Mute exhibition: data model
 
-Status: **version 0.1, 31 December 2026. Loaded in the local Wikibase only**, not yet on production or Wikidata.
+Status: **version 0.1, 31 December 2026. In the local and the production Wikibase** (<https://corpus.metamute.org>), not on
+Wikidata. The nanopublications are on the test server only.
 How to change, load, export and publish the records: [exhibition-linked-data.md](exhibition-linked-data.md).
 
 *Shelf Life: Launching the Mute Magazine Archive* opened on 30 November 2026 at the Slade School of Fine Art, UCL East,
@@ -9,7 +10,7 @@ prints of the 51 covers.
 
 ## Records
 
-| ID | Local item | Record | Dates | Place | Objects |
+| ID | Item | Record | Dates | Place | Objects |
 |---|---|---|---|---|---|
 | `EXH001` | Q75 | Shelf Life: Launching the Mute Magazine Archive (umbrella record) | from 2026-11-30 | UCL East | through its two parts |
 | `EXH002` | Q76 | Shelf Life: Mute magazine shelf display | from 2026-11-30, permanent | Slade Studio | 51 magazine copies, `MC001`-`MC051` |
@@ -57,7 +58,7 @@ production date of a print apart from the publication date of the issue.
 
 ### Properties
 
-| Property | Local | Wikidata | CIDOC CRM |
+| Property | Corpus Mute | Wikidata | CIDOC CRM |
 |---|---|---|---|
 | instance of | P1 (existing) | P31 | P2 has type |
 | title | P4 (existing) | P1476 | P102 has title |
@@ -79,8 +80,8 @@ production date of a print apart from the publication date of the issue.
 | reference URL, reference note | P40, P41 | P854, none | used in references |
 
 Classes: exhibition Q57, work Q58, production Q59, person Q60, organization Q61, place Q62, object type Q63.
-The machine-readable version is [exhibition-model.json](../exhibitions/model/exhibition-model.json). Local and Wikidata
-numbers are unrelated: local P31 is `official website`, Wikidata P31 is `instance of`.
+The machine-readable version is [exhibition-model.json](../exhibitions/model/exhibition-model.json). Corpus Mute and
+Wikidata numbers are unrelated: P31 here is `official website`, Wikidata P31 is `instance of`.
 
 ## Sources
 

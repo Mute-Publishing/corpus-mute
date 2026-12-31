@@ -4,3 +4,5 @@ lxml
 jsonschema[format-nongpl]
 referencing
 rdflib
+# only for build_nanopub.py --publish-test
+nanopub; python_version >= "3.12"

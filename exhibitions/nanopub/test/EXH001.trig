@@ -1,0 +1,92 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix la: <https://linked.art/ns/terms/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sub: <https://w3id.org/np/RATXLZor65Qqi5bkM69TlFDxwV9Opt4y1c90usuVbddkA/> .
+@prefix this1: <https://w3id.org/np/RATXLZor65Qqi5bkM69TlFDxwV9Opt4y1c90usuVbddkA> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sub:Head {
+    this1: a np:Nanopublication ;
+        np:hasAssertion sub:assertion ;
+        np:hasProvenance sub:provenance ;
+        np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json> a crm:E7_Activity ;
+        rdfs:label "Shelf Life: Launching the Mute Magazine Archive" ;
+        crm:P129i_is_subject_of <https://www.ucl.ac.uk/slade/project/slade-art-and-technology-research-lab/shelf-life-launching-the-mute-magazine-archive-20261130-1730/> ;
+        crm:P14_carried_out_by <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER001.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER002.json> ;
+        crm:P2_has_type <http://vocab.getty.edu/aat/300054766> ;
+        crm:P4_has_time-span sub:timespan ;
+        crm:P7_took_place_at <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC001.json> ;
+        crm:P9_consists_of <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH002.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH003.json> .
+
+    <http://vocab.getty.edu/aat/300054766> a crm:E55_Type ;
+        rdfs:label "Exhibiting" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH002.json> a crm:E7_Activity ;
+        rdfs:label "Shelf Life: Mute magazine shelf display" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH003.json> a crm:E7_Activity ;
+        rdfs:label "Shelf Life: exhibition of Mute magazine covers" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json> a crm:E74_Group ;
+        rdfs:label "Slade School of Fine Art" ;
+        la:equivalent <http://www.wikidata.org/entity/Q1399299> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json> a crm:E74_Group ;
+        rdfs:label "Slade Art+Tech Research Lab" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER001.json> a crm:E21_Person ;
+        rdfs:label "Pauline van Mourik Broekman" ;
+        la:equivalent <http://www.wikidata.org/entity/Q115716019> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER002.json> a crm:E21_Person ;
+        rdfs:label "Simon Worthington" ;
+        la:equivalent <http://www.wikidata.org/entity/Q101244736> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC001.json> a crm:E53_Place ;
+        rdfs:label "UCL East" ;
+        la:equivalent <http://www.wikidata.org/entity/Q123266314> .
+
+    sub:timespan a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "2026-11-30T00:00:00+00:00"^^xsd:dateTime .
+
+    <https://www.ucl.ac.uk/slade/project/slade-art-and-technology-research-lab/shelf-life-launching-the-mute-magazine-archive-20261130-1730/> a crm:E73_Information_Object ;
+        rdfs:label "Official website" .
+}
+
+sub:provenance {
+    sub:assertion rdfs:comment "Umbrella record for two displays that opened together. The title follows the Slade event page. The organizers and the opening date were confirmed by the project team. Copies of the earlier Slade-published magazine named Mute, on loan from UCL Special Collections, were also shown but are not listed."@en ;
+        prov:wasAttributedTo orcid:0000-0002-8579-9717 ;
+        prov:wasDerivedFrom <https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive>,
+            <https://www.ucl.ac.uk/slade/project/slade-art-and-technology-research-lab/shelf-life-launching-the-mute-magazine-archive-20261130-1730/> .
+}
+
+sub:pubinfo {
+    sub:sig npx:hasAlgorithm "RSA" ;
+        npx:hasPublicKey "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwp+mNG7xEAd9XP0cFpsXYrioSa+im60qlKCseBjDHlITmFGrPNwRUVafVMuQh3GMzPTt9McpzRf7lWD/VkDkFAtGR+Fi3ebWtP2bWhELls3m0OXVfHYfGQxbZFYQ7MPxKHhTMznpZklfYezBr7gjDl7+rGmkO4E60uJ4lHKx0LNSWZYynKDnMwQ1FYugE5aJ+6862DQPKSu2udb5fj3N63v2j5iM96Oo/hkh0gYbN7uegpVwTC3mzS1DYGG7EYjPmT1IbimWgcKeBobvw50Bl3xfDKhx4Nz+rjkkhtVhfADzWPRlKJDDHAxJ2B3RS25qX1HUR1uj37iWZnhrjkneeQIDAQAB" ;
+        npx:hasSignature "joQSH/nr09I7/5cG1ZuDeJB2a5dmRhdYTyyNUw+s46f+FfsdcUgNlrm4J1zEmyIVOX1vmyWr03x92sVDy6J5A6ar4yKYOGzpgINfmgccxGSdFbVt0hrvJ5tGGTAgTBEw2S1UTFT/U6sRW9KZ8szyxzLBkFnKIVCeMi9IijKEK9bhTNH+i3LgVMRLNjutPrHUxwiRTuJRaZMiUGrKAGzbpH9jNLmcitea8Bl6bmLVWPodLjAD62fA9ziIq4iZRKwRCGR7g/uepwGGLdnnX0kqIJNb619LeXCutloPMvW1m1epifY3xQTynqJm8tGcWxlunthhF+QC+7oprvTg5J1fvQ==" ;
+        npx:hasSignatureTarget this1: ;
+        npx:signedBy orcid:0000-0002-8579-9717 .
+
+    this1: a npx:ExampleNanopub ;
+        rdfs:label "Exhibition: Shelf Life: Launching the Mute Magazine Archive" ;
+        dcterms:created "2026-12-31T19:06:34+00:00"^^xsd:dateTime ;
+        dcterms:creator orcid:0000-0002-8579-9717 ;
+        dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> .
+
+    orcid:0000-0002-8579-9717 foaf:name "Simon Worthington" .
+}
+

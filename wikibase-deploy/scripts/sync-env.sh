@@ -162,6 +162,7 @@ else
   docker cp "$dump" "$local_mysql:/tmp/mute-sync.sql"
   local_sync_db restore /tmp/mute-sync.sql
   docker exec "$local_mysql" rm -f /tmp/mute-sync.sql
+  docker exec "$local_wb" apachectl graceful  # clear revisions cached in memory, see server-sync.sh
 
   step "4. Rebuild recent changes + search index"
   docker exec "$local_wb" php /var/www/html/maintenance/run.php rebuildrecentchanges

@@ -2,15 +2,21 @@
 
 ## 2026-12-31
 
-### Slade exhibition as linked data (local only)
+### Slade exhibition as linked data
 
 - New folder `exhibitions/`: XML source, model, scripts, 219 Linked Art records and 3 unsigned nanopublications for
   *Shelf Life* at the Slade. See `docs/slade-mute-exhibition.md` (model) and `docs/exhibition-linked-data.md` (guide).
 - Local wiki: 17 properties (P25-P41), 7 classes (Q57-Q63) and 116 records (Q64-Q179) with the new
-  `local-load.sh exhibitions`. The 51 issue items were not changed. Not yet on production.
+  `local-load.sh exhibitions`. The 51 issue items were not changed.
 - `upload_to_wikibase.py` also accepts full dates (`YYYY-MM-DD`).
 - Main Page: with the new items the issue list needed more than the 100 lookups MediaWiki allows and showed a Lua error.
   `Module:MuteIssues` now stops after 25 items that are not issues, and `local-load.sh pages` purges the cached module.
+- Synced to production (`sync-env.sh local-to-prod`); production had no edits of its own. Backup taken first:
+  `/var/backups/mute-wikibase/pre-sync-20261231-200854.sql.gz`. Verified: all 220 entities match local, SPARQL has 179 items.
+- After the sync the new item pages failed for up to 25 minutes (`DivergingEntityIdException`): the web server still had
+  old revisions in memory, and SPARQL skipped the failing items. Fixed by reloading Apache and resetting SPARQL again. Both
+  sync directions now reload Apache right after the restore.
+- The 3 nanopublications were signed and sent to the nanopub **test** server (`build_nanopub.py --publish-test`).
 
 ## 2026-12-24
 

@@ -54,6 +54,9 @@ case "${1:?usage: server-sync.sh dump|restore [FILE]|counts}" in
     docker cp "$IN" "$MYSQL:/tmp/mute-sync.sql"
     docker exec "$MYSQL" sh /tmp/sync-db.sh restore /tmp/mute-sync.sql
     docker exec "$MYSQL" rm -f /tmp/mute-sync.sql
+    # The web server keeps revisions in memory by number, and after the restore those numbers can belong to other
+    # pages: items then fail with DivergingEntityIdException. Reload it before WDQS starts reading the items.
+    docker exec "$WB" apachectl graceful
 
     echo "[3/5] rebuild recent changes"
     docker exec "$WB" php /var/www/html/maintenance/run.php rebuildrecentchanges | tail -n 1

@@ -1,0 +1,601 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix la: <https://linked.art/ns/terms/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sub: <https://w3id.org/np/RAfqOVTq9bHE0ETWmnLlsQH-AYfwSKfMAd6P5ecIk1yQY/> .
+@prefix this1: <https://w3id.org/np/RAfqOVTq9bHE0ETWmnLlsQH-AYfwSKfMAd6P5ecIk1yQY> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sub:Head {
+    this1: a np:Nanopublication ;
+        np:hasAssertion sub:assertion ;
+        np:hasProvenance sub:provenance ;
+        np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH002.json> a crm:E7_Activity ;
+        rdfs:label "Shelf Life: Mute magazine shelf display" ;
+        crm:P129i_is_subject_of <https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive> ;
+        crm:P14_carried_out_by <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER001.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER002.json> ;
+        crm:P16_used_specific_object <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC001.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC002.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC003.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC004.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC005.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC006.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC007.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC008.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC009.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC010.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC011.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC012.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC013.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC014.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC015.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC016.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC017.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC018.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC019.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC020.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC021.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC022.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC023.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC024.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC025.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC026.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC027.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC028.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC029.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC030.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC031.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC032.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC033.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC034.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC035.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC036.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC037.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC038.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC039.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC040.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC041.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC042.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC043.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC044.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC045.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC046.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC047.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC048.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC049.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC050.json>,
+            <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC051.json> ;
+        crm:P2_has_type <http://vocab.getty.edu/aat/300054766> ;
+        crm:P4_has_time-span sub:timespan ;
+        crm:P7_took_place_at <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC002.json> ;
+        crm:P9i_forms_part_of <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json> .
+
+    <http://vocab.getty.edu/aat/300054766> a crm:E55_Type ;
+        rdfs:label "Exhibiting" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json> a crm:E7_Activity ;
+        rdfs:label "Shelf Life: Launching the Mute Magazine Archive" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json> a crm:E74_Group ;
+        rdfs:label "Slade School of Fine Art" ;
+        la:equivalent <http://www.wikidata.org/entity/Q1399299> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json> a crm:E74_Group ;
+        rdfs:label "Slade Art+Tech Research Lab" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC001.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 0 - Can Art Survive the 20th Century? (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI001.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC002.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 1 - Homo Ludens (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI002.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC003.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 2 - The Chocolate Covered Highway (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI003.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC004.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 3 - CODE (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI004.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC005.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 4 - Analogue City (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI005.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC006.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 5 (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI006.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC007.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 6 (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI007.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC008.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 7 (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI008.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC009.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 8 - Cyberfeminism (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI009.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC010.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 9 (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI010.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC011.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 10 - Mongrel Culture (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI011.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC012.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI012.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC013.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 12 - Bringing It All Back Home (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI013.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC014.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 13 - Next Five Minutes: Tactical Media (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI014.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC015.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 14 - Space: Intergalactic Overdrive (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI015.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC016.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 15 - Y2K Positive: Bring Your Own Media (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI016.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC017.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 16 - Art Wars (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI017.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC018.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 17 - Europe Undone (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI018.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC019.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 18 - I Am The Network (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI019.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC020.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 19 - Global Systems Meltdown (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI020.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC021.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 20 - Digital Commons? (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI021.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC022.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 21 - Total Paranoia (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI022.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC023.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 22 - The Art Issue (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI023.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC024.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 23 - Info-War V.2.0 (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI024.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC025.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 24 - Beach or Border? (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI025.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC026.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 25 - (Winter/Spring 2003) (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI026.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC027.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 26 - (Summer/Autumn 2003) (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI027.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC028.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 27 - (Winter/Spring 2004) (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI028.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC029.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 28 - (Summer/Autumn 2004) (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI029.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC030.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 1, No. 29 - The Precarious Issue (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI030.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC031.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 0 - Precarious Reader (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI031.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC032.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 1 - Underneath The Knowledge Commons (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI032.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC033.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI033.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC034.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 3 - Naked Cities: Struggle in the Global Slums (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI034.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC035.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI035.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC036.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 5 - It's Not Easy being Green: The Climate Change Issue (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI036.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC037.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt & Crisis (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI037.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC038.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 7 - Show Invisibles? Migration/Data/Work (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI038.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC039.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI039.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC040.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 9 - Your Five A Day (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI040.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC041.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 10 - We Don't Need Another Hero (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI041.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC042.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 11 - Exhuming The Human (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI042.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC043.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 12 - The Creative City in Ruins (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI043.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC044.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 13 - Out of Time (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI044.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC045.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 14 - Disorder/Colony/Collapse (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI045.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC046.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 15 - Grey Goo Grimoire (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI046.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC047.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 2, No. 16 - Real Life Training (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI047.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC048.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 3, No. 1 - Double Negative Feedback (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI048.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC049.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 3, No. 2 - Politics my Arse (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI049.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC050.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 3, No. 3 - Becoming Impersonal (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI050.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC051.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Mute Vol 3, No. 4 - Slave to the Algorithm (magazine copy)" ;
+        crm:P128_carries <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI051.json> ;
+        crm:P2_has_type <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER001.json> a crm:E21_Person ;
+        rdfs:label "Pauline van Mourik Broekman" ;
+        la:equivalent <http://www.wikidata.org/entity/Q115716019> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER002.json> a crm:E21_Person ;
+        rdfs:label "Simon Worthington" ;
+        la:equivalent <http://www.wikidata.org/entity/Q101244736> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC002.json> a crm:E53_Place ;
+        rdfs:label "Slade Studio, One Pool Street" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI001.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 0 - Can Art Survive the 20th Century?" ;
+        la:equivalent <http://www.wikidata.org/entity/Q115859890> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI002.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 1 - Homo Ludens" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142953870> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI003.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 2 - The Chocolate Covered Highway" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959249> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI004.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 3 - CODE" ;
+        la:equivalent <http://www.wikidata.org/entity/Q136720524> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI005.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 4 - Analogue City" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959250> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI006.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 5" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959251> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI007.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 6" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959253> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI008.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 7" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959255> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI009.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 8 - Cyberfeminism" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959256> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI010.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 9" ;
+        la:equivalent <http://www.wikidata.org/entity/Q115486489> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI011.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 10 - Mongrel Culture" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959265> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI012.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 11 - Vote Now! Net. Sex, Net. Money, Net. Work" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959266> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI013.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 12 - Bringing It All Back Home" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959268> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI014.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 13 - Next Five Minutes: Tactical Media" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959269> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI015.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 14 - Space: Intergalactic Overdrive" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959270> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI016.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 15 - Y2K Positive: Bring Your Own Media" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959272> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI017.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 16 - Art Wars" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959273> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI018.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 17 - Europe Undone" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959274> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI019.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 18 - I Am The Network" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959275> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI020.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 19 - Global Systems Meltdown" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959279> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI021.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 20 - Digital Commons?" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959280> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI022.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 21 - Total Paranoia" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959282> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI023.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 22 - The Art Issue" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959283> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI024.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 23 - Info-War V.2.0" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959284> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI025.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 24 - Beach or Border?" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959285> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI026.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 25 - (Winter/Spring 2003)" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959287> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI027.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 26 - (Summer/Autumn 2003)" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959288> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI028.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 27 - (Winter/Spring 2004)" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959289> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI029.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 28 - (Summer/Autumn 2004)" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959293> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI030.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 1, No. 29 - The Precarious Issue" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959295> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI031.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 0 - Precarious Reader" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959298> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI032.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 1 - Underneath The Knowledge Commons" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959299> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI033.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959300> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI034.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 3 - Naked Cities: Struggle in the Global Slums" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959303> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI035.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 4 - Web 2.0 Man's Best Friendster" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959308> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI036.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 5 - It's Not Easy being Green: The Climate Change Issue" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959314> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI037.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt & Crisis" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959320> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI038.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 7 - Show Invisibles? Migration/Data/Work" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959345> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI039.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959346> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI040.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 9 - Your Five A Day" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959347> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI041.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 10 - We Don't Need Another Hero" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959350> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI042.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 11 - Exhuming The Human" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142953874> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI043.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 12 - The Creative City in Ruins" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959351> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI044.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 13 - Out of Time" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959353> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI045.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 14 - Disorder/Colony/Collapse" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142953877> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI046.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 15 - Grey Goo Grimoire" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959355> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI047.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 2, No. 16 - Real Life Training" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959356> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI048.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 3, No. 1 - Double Negative Feedback" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959357> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI049.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 3, No. 2 - Politics my Arse" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959363> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI050.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 3, No. 3 - Becoming Impersonal" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959365> .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI051.json> a crm:E33_Linguistic_Object ;
+        rdfs:label "Mute Vol 3, No. 4 - Slave to the Algorithm" ;
+        la:equivalent <http://www.wikidata.org/entity/Q142959366> .
+
+    sub:timespan a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "2026-11-30T00:00:00Z"^^xsd:dateTime .
+
+    <https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive> a crm:E73_Information_Object ;
+        rdfs:label "Official website" .
+
+    <https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json> a crm:E55_Type ;
+        rdfs:label "magazine copy" ;
+        la:equivalent <http://vocab.getty.edu/aat/300215389> .
+}
+
+sub:provenance {
+    sub:assertion rdfs:comment "The name of this display is descriptive, not an official title. The Slade describes a complete run of Mute magazine on permanent display on a dedicated shelf in the Slade studio. The organizers and the number of issues (51) were confirmed by the project team. There is no end date because the display is permanent."@en ;
+        prov:wasAttributedTo orcid:0000-0002-8579-9717 ;
+        prov:wasDerivedFrom <https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive>,
+            <https://www.ucl.ac.uk/slade/project/slade-art-and-technology-research-lab/shelf-life-launching-the-mute-magazine-archive-20261130-1730/> .
+}
+
+sub:pubinfo {
+    sub:sig npx:hasAlgorithm "RSA" ;
+        npx:hasPublicKey "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwp+mNG7xEAd9XP0cFpsXYrioSa+im60qlKCseBjDHlITmFGrPNwRUVafVMuQh3GMzPTt9McpzRf7lWD/VkDkFAtGR+Fi3ebWtP2bWhELls3m0OXVfHYfGQxbZFYQ7MPxKHhTMznpZklfYezBr7gjDl7+rGmkO4E60uJ4lHKx0LNSWZYynKDnMwQ1FYugE5aJ+6862DQPKSu2udb5fj3N63v2j5iM96Oo/hkh0gYbN7uegpVwTC3mzS1DYGG7EYjPmT1IbimWgcKeBobvw50Bl3xfDKhx4Nz+rjkkhtVhfADzWPRlKJDDHAxJ2B3RS25qX1HUR1uj37iWZnhrjkneeQIDAQAB" ;
+        npx:hasSignature "eeZ62Yp+HLEcmrOgYSJkGrXoucBxF/+fOQm9TVoV86ifOsDCl+QlJKum+oIrMNCTnQl27iNc9T4dx8+wduiv7o+JMc2vLTpYjSBXd6tZ43se+drbkAZz+chEL9kx9f+Hw9AI+7NiUoAQQENtes4PZ2AHvNAhBeu5+eNESuu3gaUezY2/ssx79fHKu6J5GbtOGy2j1CEmPur3dC1XkaoY2gH+Ei/J2duD0mVQPXFky0R9GiZUZxQVveCb3NmVJKzJse0FMnCsIdBN6D4pAcQqzVSI8V1NzIN60P1qlm3haOPcOgP87g1jWGD04Qxy1yh0rd4g6cAe4WHZ9tBImG30sg==" ;
+        npx:hasSignatureTarget this1: ;
+        npx:signedBy orcid:0000-0002-8579-9717 .
+
+    this1: a npx:ExampleNanopub ;
+        rdfs:label "Exhibition: Shelf Life: Mute magazine shelf display" ;
+        dcterms:created "2026-12-31T20:36:22+00:00"^^xsd:dateTime ;
+        dcterms:creator orcid:0000-0002-8579-9717 ;
+        dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> .
+
+    orcid:0000-0002-8579-9717 foaf:name "Simon Worthington" .
+}
+

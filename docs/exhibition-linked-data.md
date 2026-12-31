@@ -84,13 +84,18 @@ The sync **replaces all production content** with the local content. Anything ed
 .\scripts\sync-env.ps1 -Direction LocalToProd
 ```
 
-Then clear the cached copy of the issue list, or the Main Page may show a Lua error (see "Main Page" below):
+Then check that item pages open and that the Main Page lists the issues. If the Main Page shows an old version, purge it:
 
 ```powershell
 foreach ($page in "Module:MuteIssues", "Main_Page") {
     Invoke-RestMethod -Method Post "https://corpus.metamute.org/w/api.php?action=purge&titles=$page&format=json"
 }
 ```
+
+If items fail with `DivergingEntityIdException`, the web server still has old revisions in memory. This happened at the
+first sync of the exhibitions; the sync scripts now reload the web server themselves. To do it by hand, on the server:
+`docker exec mute-wikibase-prod-wikibase-1 apachectl graceful`. Items that were failing while SPARQL reloaded are then
+missing from query results: repeat step 5 of `server-sync.sh restore` (reset SPARQL).
 
 ### Linked Art on GitHub Pages
 
@@ -110,17 +115,35 @@ publishing nanopublications, because they contain the addresses.
 
 ### Nanopublications
 
-The `.trig` files are unsigned drafts with a temporary address; the scripts here cannot sign or publish. A published
-nanopublication **cannot be changed**, only superseded or retracted. So first settle the points under "To confirm" in the
-[data model](slade-mute-exhibition.md#to-confirm) and put the Linked Art online. Signing and the test server are described
-in the [Linked Open Exhibition guide](https://github.com/NFDI4Culture/linked-open-exhibition/blob/main/Documentation/linked-art-nanopub.qmd).
+**Test server.** This signs the drafts and sends them to the public test server, marked as examples. Signed copies are kept in
+`exhibitions/nanopub/test/`.
+
+```powershell
+python exhibitions\scripts\build_nanopub.py --publish-test
+```
+
+It needs the `nanopub` package and the signing key in `.nanopub` in the home folder. The private key `id_rsa` must never be
+shared or added to the repository. Every run creates new test copies if the content has changed. Sent on 31 December 2026:
+
+| Exhibition | Test copy |
+|---|---|
+| `EXH001` | [RATXLZor65Qq...](https://test.registry.knowledgepixels.com/np/RATXLZor65Qqi5bkM69TlFDxwV9Opt4y1c90usuVbddkA) |
+| `EXH002` | [RAfqOVTq9bHE...](https://test.registry.knowledgepixels.com/np/RAfqOVTq9bHE0ETWmnLlsQH-AYfwSKfMAd6P5ecIk1yQY) |
+| `EXH003` | [RAIMmBo07RDB...](https://test.registry.knowledgepixels.com/np/RAIMmBo07RDBajsAIQnjb5q1aH5JorXed9ytQDbiazOuE) |
+
+The Linked Art addresses in them do not open yet (see above).
+
+**Final publication.** The script has no option for it. A published nanopublication **cannot be changed**, only superseded or
+retracted. So first settle the points under "To confirm" in the [data model](slade-mute-exhibition.md#to-confirm) and put
+the Linked Art online. See also the
+[Linked Open Exhibition guide](https://github.com/NFDI4Culture/linked-open-exhibition/blob/main/Documentation/linked-art-nanopub.qmd).
 
 The RDF files can also be deposited as a dataset, for example on [Zenodo](https://help.zenodo.org/docs/deposit/). A deposit
 does not publish them to the nanopublication network.
 
 ## Example queries
 
-For the Query UI at <http://localhost:8091/query/>. After a sync the same numbers apply on production.
+For the Query UI at <https://corpus.metamute.org/query/> or <http://localhost:8091/query/>; the numbers are the same.
 
 Exhibitions:
 

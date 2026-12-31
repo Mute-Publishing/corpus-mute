@@ -9,7 +9,7 @@ of Fine Art, UCL East, from 30 November 2026.
 | [`model/`](model/exhibition-model.json) | Classes and properties, with Wikidata, CIDOC CRM and Linked Art equivalents |
 | `scripts/` | Check, load into Wikibase, export |
 | `linked-art/` | Linked Art JSON-LD, generated |
-| `nanopub/` | Nanopublications, generated, unsigned drafts |
+| `nanopub/` | Nanopublications, generated, unsigned drafts; `test/` has the signed copies sent to the test server |
 
 - Data model and open points: [docs/slade-mute-exhibition.md](../docs/slade-mute-exhibition.md)
 - How to load, export and publish: [docs/exhibition-linked-data.md](../docs/exhibition-linked-data.md)
