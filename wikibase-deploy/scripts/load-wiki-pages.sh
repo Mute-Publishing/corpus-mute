@@ -18,3 +18,10 @@ load_page "config/sparql-examples.wiki" "Project:SPARQL/examples" "Load Query UI
 # Module first, so the Main Page that calls it renders cleanly on first save.
 load_page "config/Module-MuteIssues.lua" "Module:MuteIssues" "Load issue-list module from repo"
 load_page "config/main-page.wiki" "Main Page" "Load home page from repo"
+
+# Edits from the command line do not reach the web server's memory cache, so purge through the web.
+# Module first, then the page that uses it.
+host="$(grep -E '^WIKIBASE_PUBLIC_HOST=' "$ROOT/wikibase-suite/.env" | head -1 | cut -d= -f2-)"
+for title in Module:MuteIssues Main_Page; do
+  curl -fsS -o /dev/null --max-time 60 -d action=purge -d format=json --data-urlencode "titles=$title" "https://$host/w/api.php"
+done

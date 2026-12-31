@@ -17,6 +17,8 @@
   old revisions in memory, and SPARQL skipped the failing items. Fixed by reloading Apache and resetting SPARQL again. Both
   sync directions now reload Apache right after the restore.
 - The 3 nanopublications were signed and sent to the nanopub **test** server (`build_nanopub.py --publish-test`).
+- Main Page: new section `Exhibitions` with links to the three records, local and production. `load-wiki-pages.sh` now also
+  purges the cached pages.
 
 ## 2026-12-24
 

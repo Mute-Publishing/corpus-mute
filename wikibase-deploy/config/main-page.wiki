@@ -1,7 +1,12 @@
-'''Corpus Mute''' is the catalogue of [https://www.metamute.org Mute] magazine: its issues, articles and contributors, held as linked open data in Wikibase.
+'''Corpus Mute''' is the catalogue of [https://www.metamute.org Mute] magazine: its issues, articles, contributors and exhibitions, held as linked open data in Wikibase.
 
 * [[Special:Search|Search the catalogue]]
 * [{{SERVER}}/query/ Query the data with SPARQL] (see the ''Examples'' list in the Query UI)
+
+== Exhibitions ==
+'''[[Item:Q75|Shelf Life: Launching the Mute Magazine Archive]]''', Slade School of Fine Art, UCL East, London, from 30 November 2026. In two parts:
+* [[Item:Q76|Shelf display of all 51 issues]] (permanent)
+* [[Item:Q77|Exhibition of the 51 magazine covers]] (30 November to 31 December 2026)
 
 == Mute magazine issues ==
 {{#invoke:MuteIssues|list}}
