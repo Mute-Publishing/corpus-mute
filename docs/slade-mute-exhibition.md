@@ -91,18 +91,25 @@ Wikidata numbers are unrelated: P31 here is `official website`, Wikidata P31 is 
 | `SRC002` | [Slade news report](https://www.ucl.ac.uk/slade/news/13968/shelf-life-launching-the-mute-magazine-archive) | the two displays, places, "until the end of the year" |
 | `SRC003` | Statement by the Corpus Mute project team, 31 December 2026 | organizers, that all 51 were shown, prints and their maker, dates |
 
+## Confirmed
+
+By the project team on 31 December 2026:
+
+- The covers exhibition closed on 31 December 2026.
+- All 51 prints were made on 20 November 2026.
+- The names of the two displays stay as they are. They are descriptive, not official titles.
+- The loaned copies of the earlier Slade-published *Mute* (UCL Special Collections) stay a note on `EXH001`; they are not
+  listed one by one.
+
+The Linked Art records may be published, marked as DRAFT. The nanopublications are **not** to be published yet.
+
 ## To confirm
 
-1. **Closing date.** The Slade says "until the end of the year"; 31 December 2026 is recorded.
-2. **Print date.** 20 November 2026 is recorded for all 51 prints.
-3. **Names of the two displays.** They are descriptive. If there were official titles, add a `<title>`.
-4. **Loans.** Copies of the earlier Slade-published *Mute* from UCL Special Collections were also shown. They are only
-   mentioned in a note on `EXH001`, until there is a list of them and of the display they were in.
-5. **Type of the prints.** They are typed as [reproductions](http://vocab.getty.edu/aat/300015643) because the printing
+1. **Type of the prints.** They are typed as [reproductions](http://vocab.getty.edu/aat/300015643) because the printing
    technique is not recorded. Technique and size could be added.
-6. **Credits.** The [exhibition book](../quarto-book/index.qmd) thanks Lily Chasioti and Amin Haghpanah for designing and
+2. **Credits.** The [exhibition book](../quarto-book/index.qmd) thanks Lily Chasioti and Amin Haghpanah for designing and
    installing the shelf. They are not recorded; LOE has a `participant` property that could be used.
-7. **Simon Worthington and Mrchristian.** The new item for Simon Worthington (Q68) is not linked to Q56 (Mrchristian, the
+3. **Simon Worthington and Mrchristian.** The new item for Simon Worthington (Q68) is not linked to Q56 (Mrchristian, the
    Commons user credited for the cover images). Decide whether they should be.
 
 ## Wikidata

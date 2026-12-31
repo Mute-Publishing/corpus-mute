@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "quarto-book/**"
+      - "exhibitions/linked-art/**"
       - ".github/workflows/publish-book.yml"
   schedule:
     - cron: "0 6 * * 1" # weekly, refreshes the live SPARQL data
@@ -40,6 +41,12 @@ jobs:
       - name: Render book (HTML, PDF, DOCX, EPUB)
         run: quarto render
         working-directory: quarto-book
+
+      # The record addresses (exhibitions/scripts/build_linked_art.py, DEFAULT_BASE) depend on this path.
+      - name: Add Linked Art records
+        run: |
+          mkdir -p quarto-book/_book/exhibitions
+          cp -r exhibitions/linked-art quarto-book/_book/exhibitions/
 
       - uses: actions/upload-pages-artifact@v3
         with:

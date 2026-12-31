@@ -19,6 +19,8 @@
 - The 3 nanopublications were signed and sent to the nanopub **test** server (`build_nanopub.py --publish-test`).
 - Main Page: new section `Exhibitions` with links to the three records, local and production. `load-wiki-pages.sh` now also
   purges the cached pages.
+- GitHub Pages: `publish-book.yml` now also publishes `exhibitions/linked-art/`, so the record addresses work.
+- Main Page: links to the Linked Art records and the nanopublications, both marked DRAFT. The nanopublications stay unpublished.
 
 ## 2026-12-24
 

@@ -8,6 +8,10 @@
 * [[Item:Q76|Shelf display of all 51 issues]] (permanent)
 * [[Item:Q77|Exhibition of the 51 magazine covers]] (30 November to 31 December 2026)
 
+The exhibition records are also available as linked data for reuse. '''Both versions are DRAFTS and may still change.'''
+* [https://github.com/Mute-Publishing/corpus-mute/tree/main/exhibitions/linked-art Linked Art] (DRAFT): the exhibitions, exhibited objects, people and places as JSON-LD files, in the [https://linked.art/ Linked Art] format used by museums.
+* [https://github.com/Mute-Publishing/corpus-mute/tree/main/exhibitions/nanopub Nanopublications] (DRAFT, not yet published): one short, machine-readable statement (RDF) for each exhibition, together with its sources. See [https://nanopub.net/ nanopub.net].
+
 == Mute magazine issues ==
 {{#invoke:MuteIssues|list}}
 {{DISPLAYTITLE:}}

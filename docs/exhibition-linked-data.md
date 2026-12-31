@@ -99,19 +99,14 @@ missing from query results: repeat step 5 of `server-sync.sh restore` (reset SPA
 
 ### Linked Art on GitHub Pages
 
-The records use addresses under `https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/`. **They do not work
-yet:** [publish-book.yml](../.github/workflows/publish-book.yml) publishes only the book. To put them online, add this step
-after "Render book", and `"exhibitions/linked-art/**"` to its `paths` list:
+The records use addresses under `https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/`, for example
+<https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json>.
+[publish-book.yml](../.github/workflows/publish-book.yml) publishes them together with the book. It runs when a change to
+`quarto-book/` or `exhibitions/linked-art/` is pushed to `main`, and once a week. There is no index page: the folder address
+itself gives a 404.
 
-```yaml
-      - name: Add Linked Art records
-        run: |
-          mkdir -p quarto-book/_book/exhibitions
-          cp -r exhibitions/linked-art quarto-book/_book/exhibitions/
-```
-
-For another address, change `DEFAULT_BASE` in `build_linked_art.py` and run both exports again. Decide this before
-publishing nanopublications, because they contain the addresses.
+Do not move the files or change the base address (`DEFAULT_BASE` in `build_linked_art.py`) once nanopublications are
+published, because they contain the addresses.
 
 ### Nanopublications
 
@@ -131,11 +126,9 @@ shared or added to the repository. Every run creates new test copies if the cont
 | `EXH002` | [RAfqOVTq9bHE...](https://test.registry.knowledgepixels.com/np/RAfqOVTq9bHE0ETWmnLlsQH-AYfwSKfMAd6P5ecIk1yQY) |
 | `EXH003` | [RAIMmBo07RDB...](https://test.registry.knowledgepixels.com/np/RAIMmBo07RDBajsAIQnjb5q1aH5JorXed9ytQDbiazOuE) |
 
-The Linked Art addresses in them do not open yet (see above).
-
 **Final publication.** The script has no option for it. A published nanopublication **cannot be changed**, only superseded or
-retracted. So first settle the points under "To confirm" in the [data model](slade-mute-exhibition.md#to-confirm) and put
-the Linked Art online. See also the
+retracted. So first settle the points under "To confirm" in the [data model](slade-mute-exhibition.md#to-confirm) and check
+that the Linked Art addresses open. See also the
 [Linked Open Exhibition guide](https://github.com/NFDI4Culture/linked-open-exhibition/blob/main/Documentation/linked-art-nanopub.qmd).
 
 The RDF files can also be deposited as a dataset, for example on [Zenodo](https://help.zenodo.org/docs/deposit/). A deposit

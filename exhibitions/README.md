@@ -3,6 +3,9 @@
 Linked open data for exhibitions of Mute magazine. So far: *Shelf Life: Launching the Mute Magazine Archive*, Slade School
 of Fine Art, UCL East, from 30 November 2026.
 
+> **DRAFT.** The Linked Art records and the nanopublications are drafts and may still change. The nanopublications are not
+> published; signed test copies are on the nanopub test server only.
+
 | Path | Content |
 |---|---|
 | [`xml/`](xml/mute-exhibitions.xml) | The source data and its DTD. **Edit here.** |
