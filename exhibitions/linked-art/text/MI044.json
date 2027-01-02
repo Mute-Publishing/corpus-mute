@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI044.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/text/MI044",
   "type": "LinguisticObject",
   "_label": "Mute Vol 2, No. 13 - Out of Time",
   "classified_as": [

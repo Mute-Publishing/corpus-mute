@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/concept/TYP001",
   "type": "Type",
   "_label": "magazine copy",
   "identified_by": [

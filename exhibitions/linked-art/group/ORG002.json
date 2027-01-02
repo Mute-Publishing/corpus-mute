@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/group/ORG002",
   "type": "Group",
   "_label": "Slade Art+Tech Research Lab",
   "identified_by": [
@@ -36,7 +36,7 @@
   ],
   "member_of": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/group/ORG001",
       "type": "Group",
       "_label": "Slade School of Fine Art"
     }

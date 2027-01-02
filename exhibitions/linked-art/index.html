@@ -73,7 +73,7 @@ const thumb = (url, width) => url + "?width=" + width;
 const safeUrl = url => /^https?:\/\//.test(url) ? url : "#";
 
 function localKey(id) {
-  const key = id && id.startsWith(base) ? id.slice(base.length).replace(/\.json$/, "") : "";
+  const key = id && id.startsWith(base) ? id.slice(base.length) : "";
   return index[key] ? key : "";
 }
 

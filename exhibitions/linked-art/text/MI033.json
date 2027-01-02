@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI033.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/text/MI033",
   "type": "LinguisticObject",
   "_label": "Mute Vol 2, No. 2 - Dis-Integrating Multiculturalism",
   "classified_as": [

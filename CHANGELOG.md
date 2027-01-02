@@ -2,6 +2,12 @@
 
 ## 2027-01-02
 
+### Permanent addresses for the Linked Art records
+
+- The 219 records and the nanopublication drafts now use `https://w3id.org/corpus-mute/linked-art/...` instead of `github.io`
+  addresses, without `.json` at the end. w3id.org redirects to GitHub Pages, so the files can move without changing the records.
+- The test nanopublications of 31 December still contain the old addresses.
+
 ### Codeberg mirror
 
 - `main` is now copied to <https://codeberg.org/Mute/Corpus-Mute> after every push (`mirror-codeberg.yml`). The old content

@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/CP015.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/object/CP015",
   "type": "HumanMadeObject",
   "_label": "Mute Vol 1, No. 14 - Space: Intergalactic Overdrive (cover print)",
   "identified_by": [
@@ -36,7 +36,7 @@
   ],
   "classified_as": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP002.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/concept/TYP002",
       "type": "Type",
       "_label": "cover print",
       "classified_as": [
@@ -71,7 +71,7 @@
     },
     "carried_out_by": [
       {
-        "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG003.json",
+        "id": "https://w3id.org/corpus-mute/linked-art/group/ORG003",
         "type": "Group",
         "_label": "Bartlett Print Room"
       }
@@ -79,14 +79,14 @@
   },
   "shows": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/image/MI015-cover.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/image/MI015-cover",
       "type": "VisualItem",
       "_label": "Cover of Mute Vol 1, No. 14 - Space: Intergalactic Overdrive"
     }
   ],
   "member_of": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/set/EXH003-objects.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/set/EXH003-objects",
       "type": "Set",
       "_label": "Objects in Shelf Life: exhibition of Mute magazine covers"
     }

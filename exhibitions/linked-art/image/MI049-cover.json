@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/image/MI049-cover.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/image/MI049-cover",
   "type": "VisualItem",
   "_label": "Cover of Mute Vol 3, No. 2 - Politics my Arse",
   "identified_by": [
@@ -25,7 +25,7 @@
   ],
   "represents": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI049.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/text/MI049",
       "type": "LinguisticObject",
       "_label": "Mute Vol 3, No. 2 - Politics my Arse"
     }

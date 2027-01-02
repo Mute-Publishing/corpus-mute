@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI039.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/text/MI039",
   "type": "LinguisticObject",
   "_label": "Mute Vol 2, No. 8 - Zero Critical Content/No Added Aesthetics",
   "classified_as": [

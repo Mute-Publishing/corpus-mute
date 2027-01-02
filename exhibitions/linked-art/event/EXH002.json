@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH002.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/event/EXH002",
   "type": "Activity",
   "_label": "Shelf Life: Mute magazine shelf display",
   "identified_by": [
@@ -67,29 +67,29 @@
   },
   "took_place_at": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC002.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/place/PLC002",
       "type": "Place",
       "_label": "Slade Studio, One Pool Street"
     }
   ],
   "carried_out_by": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG001.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/group/ORG001",
       "type": "Group",
       "_label": "Slade School of Fine Art"
     },
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/group/ORG002.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/group/ORG002",
       "type": "Group",
       "_label": "Slade Art+Tech Research Lab"
     },
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER001.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/person/PER001",
       "type": "Person",
       "_label": "Pauline van Mourik Broekman"
     },
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/person/PER002.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/person/PER002",
       "type": "Person",
       "_label": "Simon Worthington"
     }
@@ -119,13 +119,13 @@
     }
   ],
   "part_of": {
-    "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json",
+    "id": "https://w3id.org/corpus-mute/linked-art/event/EXH001",
     "type": "Activity",
     "_label": "Shelf Life: Launching the Mute Magazine Archive"
   },
   "used_specific_object": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/set/EXH002-objects.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/set/EXH002-objects",
       "type": "Set",
       "_label": "Objects in Shelf Life: Mute magazine shelf display"
     }

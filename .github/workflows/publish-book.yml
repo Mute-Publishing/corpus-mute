@@ -42,7 +42,7 @@ jobs:
         run: quarto render
         working-directory: quarto-book
 
-      # The record addresses (exhibitions/scripts/build_linked_art.py, DEFAULT_BASE) depend on this path.
+      # The record addresses (https://w3id.org/corpus-mute/linked-art/) redirect to this path.
       - name: Add Linked Art records
         run: |
           mkdir -p quarto-book/_book/exhibitions

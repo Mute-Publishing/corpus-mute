@@ -29,5 +29,6 @@ To replace the key: `ssh-keygen -t ed25519 -N "" -f codeberg_deploy`, update bot
 3. In each local copy: `git remote set-url origin https://codeberg.org/Mute/Corpus-Mute.git`
 4. Delete `mirror-codeberg.yml` and the deploy key, and update this page.
 
-Keep the GitHub repository: GitHub Pages publishes the book and the Linked Art records, and the
-`mute-publishing.github.io` addresses are used in the published records.
+Keep the GitHub repository: GitHub Pages publishes the book and the Linked Art records, and the permanent record addresses
+(`https://w3id.org/corpus-mute/linked-art/`) redirect there. To host the records elsewhere, change that redirect first; see
+[exhibition-linked-data.md](exhibition-linked-data.md#linked-art-on-github-pages).

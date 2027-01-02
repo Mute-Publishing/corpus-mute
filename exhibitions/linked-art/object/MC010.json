@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/object/MC010.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/object/MC010",
   "type": "HumanMadeObject",
   "_label": "Mute Vol 1, No. 9 (magazine copy)",
   "identified_by": [
@@ -36,7 +36,7 @@
   ],
   "classified_as": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/concept/TYP001.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/concept/TYP001",
       "type": "Type",
       "_label": "magazine copy",
       "classified_as": [
@@ -50,21 +50,21 @@
   ],
   "carries": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI010.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/text/MI010",
       "type": "LinguisticObject",
       "_label": "Mute Vol 1, No. 9"
     }
   ],
   "shows": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/image/MI010-cover.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/image/MI010-cover",
       "type": "VisualItem",
       "_label": "Cover of Mute Vol 1, No. 9"
     }
   ],
   "member_of": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/set/EXH002-objects.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/set/EXH002-objects",
       "type": "Set",
       "_label": "Objects in Shelf Life: Mute magazine shelf display"
     }

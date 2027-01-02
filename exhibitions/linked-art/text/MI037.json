@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/text/MI037.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/text/MI037",
   "type": "LinguisticObject",
   "_label": "Mute Vol 2, No. 6 - Living In A Bubble: Credit, Debt & Crisis",
   "classified_as": [

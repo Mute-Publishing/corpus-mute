@@ -100,15 +100,21 @@ missing from query results: repeat step 5 of `server-sync.sh restore` (reset SPA
 
 ### Linked Art on GitHub Pages
 
-The records use addresses under `https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/`, for example
-<https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/event/EXH001.json>.
+**Addresses.** Each record has a permanent address, for example <https://w3id.org/corpus-mute/linked-art/event/EXH001>.
+[w3id.org](https://w3id.org/) redirects it to the files on GitHub Pages: browsers get the viewer page, programs get the JSON.
+Always cite the w3id.org address, not the `github.io` one.
+
+If the files move to another host, change the targets in
+[`ids/corpus-mute/.htaccess`](https://github.com/perma-id/w3id.org/blob/master/ids/corpus-mute/.htaccess) with a pull request
+to `perma-id/w3id.org`. The records stay as they are.
+
 [publish-book.yml](../.github/workflows/publish-book.yml) publishes them together with the book. It runs when a change to
 `quarto-book/` or `exhibitions/linked-art/` is pushed to `main`, and once a week.
 
 **Viewer.** Linked Art has no shared network or viewer like that of nanopublications. The page
 [index.html](../exhibitions/linked-art/index.html) shows the records in readable form, with cover images, links between records
-and the JSON-LD. Each record has its own address, for example
-<https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/#event/EXH003>. It reads the JSON files and `index.json`,
+and the JSON-LD. It opens at a record when you follow the record's address in a browser, for example
+<https://w3id.org/corpus-mute/linked-art/event/EXH003>. It reads the JSON files and `index.json`,
 which `build_linked_art.py` writes; the page itself is edited by hand. To try it before publishing:
 
 ```powershell
@@ -117,7 +123,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory exhibitions\linked-art
 
 Then open <http://127.0.0.1:8765/>. The DRAFT note is in `index.html`; remove it there when the records are final.
 
-Do not move the files or change the base address (`DEFAULT_BASE` in `build_linked_art.py`) once nanopublications are
+Do not change the base address (`DEFAULT_BASE` in `build_linked_art.py`) or the record IDs once nanopublications are
 published, because they contain the addresses.
 
 ### Nanopublications

@@ -1,6 +1,6 @@
 {
   "@context": "https://linked.art/ns/v1/linked-art.json",
-  "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC002.json",
+  "id": "https://w3id.org/corpus-mute/linked-art/place/PLC002",
   "type": "Place",
   "_label": "Slade Studio, One Pool Street",
   "identified_by": [
@@ -36,7 +36,7 @@
   ],
   "part_of": [
     {
-      "id": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/place/PLC001.json",
+      "id": "https://w3id.org/corpus-mute/linked-art/place/PLC001",
       "type": "Place",
       "_label": "UCL East"
     }

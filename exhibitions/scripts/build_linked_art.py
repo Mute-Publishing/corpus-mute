@@ -35,7 +35,8 @@ OUT = EXHIBITIONS / "linked-art"
 SCHEMA_CACHE = Path(os.getenv("LINKED_ART_SCHEMA_DIR", str(EXHIBITIONS / ".cache" / "linked-art-schema")))
 SCHEMA_URL = "https://linked.art/api/1.0/schema/"
 CONTEXT = "https://linked.art/ns/v1/linked-art.json"
-DEFAULT_BASE = "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/"
+# Permanent addresses. w3id.org redirects them to the files on GitHub Pages, see docs/exhibition-linked-data.md.
+DEFAULT_BASE = "https://w3id.org/corpus-mute/linked-art/"
 
 AAT = "http://vocab.getty.edu/aat/"
 WIKIDATA = "http://www.wikidata.org/entity/"
@@ -115,7 +116,7 @@ class Exporter:
         return [value for _, value in found]
 
     def uri(self, folder: str, local_id: str) -> str:
-        return f"{self.base}{folder}/{local_id}.json"
+        return f"{self.base}{folder}/{local_id}"
 
     def ref(self, local_id: str) -> dict:
         rec = self.data.records[local_id]
@@ -276,7 +277,7 @@ def validate(records: dict[tuple[str, str], dict], base: str) -> list[str]:
 def viewer_index(records: dict[tuple[str, str], dict], base: str) -> dict:
     """What the viewer needs to list records and to follow links backwards."""
     def key(node: dict) -> str:
-        return node["id"].removeprefix(base).removesuffix(".json")
+        return node["id"].removeprefix(base)
 
     images = {f"text/{local_id}": r["representation"][0]["digitally_shown_by"][0]["access_point"][0]["id"]
               for (folder, local_id), r in records.items() if folder == "text"}

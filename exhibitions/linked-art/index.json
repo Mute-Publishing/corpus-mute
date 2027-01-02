@@ -1,5 +1,5 @@
 {
- "base": "https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/",
+ "base": "https://w3id.org/corpus-mute/linked-art/",
  "records": {
   "concept/TYP001": {
    "label": "magazine copy"
