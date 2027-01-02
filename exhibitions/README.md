@@ -16,6 +16,7 @@ of Fine Art, UCL East, from 30 November 2026.
 
 - Data model and open points: [docs/slade-mute-exhibition.md](../docs/slade-mute-exhibition.md)
 - How to load, export and publish: [docs/exhibition-linked-data.md](../docs/exhibition-linked-data.md)
+- Permanent addresses for the records, **decision open**: [docs/permanent-addresses.md](../docs/permanent-addresses.md)
 
 The model and the two export scripts are adapted from
 [Linked Open Exhibition](https://github.com/NFDI4Culture/linked-open-exhibition) (MIT, see
