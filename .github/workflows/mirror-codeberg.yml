@@ -1,0 +1,38 @@
+name: Mirror to Codeberg
+
+# Pushes main to https://codeberg.org/Mute/Corpus-Mute after every change. See docs/codeberg-mirror.md.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-codeberg
+
+jobs:
+  mirror:
+    # The repository check stops this from running on Codeberg, which can also read .github/workflows.
+    if: github.repository == 'Mute-Publishing/corpus-mute' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Not a force push: if Codeberg has commits that GitHub lacks, this fails instead of deleting them.
+      - name: Push main to Codeberg
+        env:
+          DEPLOY_KEY: ${{ secrets.CODEBERG_DEPLOY_KEY }}
+          # Checked against https://docs.codeberg.org/security/ssh-fingerprint/
+          HOST_KEY: codeberg.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB
+        run: |
+          test -n "$DEPLOY_KEY" || { echo "::error::Secret CODEBERG_DEPLOY_KEY is not set"; exit 1; }
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
+          printf '%s\n' "$HOST_KEY" > "$RUNNER_TEMP/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
+          git push git@codeberg.org:Mute/Corpus-Mute.git HEAD:refs/heads/main

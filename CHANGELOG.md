@@ -2,6 +2,11 @@
 
 ## 2027-01-02
 
+### Codeberg mirror
+
+- `main` is now copied to <https://codeberg.org/Mute/Corpus-Mute> after every push (`mirror-codeberg.yml`). The old content
+  there was replaced. GitHub stays the main repository for now. See `docs/codeberg-mirror.md`.
+
 ### Local stack: query updater not started
 
 - `wdqs` took about 2 min 15 s to start on a laptop, longer than its health check allowed, so `up -d` never started
