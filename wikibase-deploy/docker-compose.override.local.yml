@@ -51,6 +51,10 @@ services:
   wdqs:
     environment:
       WIKIBASE_CONCEPT_URI_PARAM: "-DwikibaseConceptUri=http://${WIKIBASE_PUBLIC_HOST}:8091"
+    # Blazegraph can need over 2 minutes to start on a laptop; with the base file's 2m, `up -d` gives up
+    # on wdqs and never starts wdqs-updater.
+    healthcheck:
+      start_period: 5m
 
   wdqs-frontend:
     volumes:

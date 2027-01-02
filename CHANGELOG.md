@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-02
+
+### Local stack: query updater not started
+
+- `wdqs` took about 2 min 15 s to start on a laptop, longer than its health check allowed, so `up -d` never started
+  `wdqs-updater` and new edits did not reach SPARQL. `docker-compose.override.local.yml` now allows 5 minutes.
+- Production is not affected (`wdqs` starts there in about 5 seconds) and was not changed.
+
 ## 2026-12-31
 
 ### Slade exhibition as linked data
